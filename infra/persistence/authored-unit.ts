@@ -2,12 +2,15 @@ import {isDeepStrictEqual} from 'node:util';
 import type pg from 'pg';
 import {compileAuthoredUnit,verifyAuthoredMedia} from '../../packages/content-tools/src/authored-unit.js';
 import {ContractError} from '../../packages/domain/src/identity.js';
+import {compileAuthoredModule} from '../../packages/content-tools/src/authored-module.js';
 import {transaction} from './database.js';
 
 /** Atomic authoring import. Replay checks the entire closure and never repairs or approves it. */
 export async function importAuthoredUnit(pool:pg.Pool,actor:string,input:unknown){
-  const {unit,lesson,payloads,maps,sourceHash}=compileAuthoredUnit(input);
-  return transaction(pool,async db=>{
+  const compiled=compileAuthoredUnit(input);
+  return transaction(pool,db=>writeUnit(db,actor,compiled));
+}
+async function writeUnit(db:pg.PoolClient,actor:string,{unit,lesson,payloads,maps,sourceHash}:ReturnType<typeof compileAuthoredUnit>){
     if(!(await db.query("SELECT p2_has_role($1,'content_editor') AS allowed",[actor])).rows[0]?.allowed)throw new ContractError('FORBIDDEN','Content editor required');
     await db.query('SELECT 1 FROM languages WHERE id=$1 FOR UPDATE',[unit.language_id]);
     const ids=unit.entities.map(e=>e.version_id);
@@ -39,7 +42,7 @@ export async function importAuthoredUnit(pool:pg.Pool,actor:string,input:unknown
       }
     }
     for(const p of payloads){
-      if(!replay)await db.query("INSERT INTO content_versions(id,entity_id,language_id,version_code,schema_version,payload,source_kind,created_by) VALUES($1,$2,$3,$4,'1.7',$5,'imported',$6)",[p.content_version_id,p.entity_id,unit.language_id,p.version_code,p,actor]);
+      if(!replay)await db.query("INSERT INTO content_versions(id,entity_id,language_id,version_code,schema_version,payload,source_kind,created_by) VALUES($1,$2,$3,$4,$7,$5,'imported',$6)",[p.content_version_id,p.entity_id,unit.language_id,p.version_code,p,actor,p.schema_version]);
       const actual=(await db.query('SELECT entity_id,language_id,version_code,payload FROM content_versions WHERE id=$1',[p.content_version_id])).rows[0];
       if(!actual||actual.entity_id!==p.entity_id||actual.language_id!==unit.language_id||actual.version_code!==p.version_code||!isDeepStrictEqual(actual.payload,p))throw new ContractError('CONFLICT','Immutable authored content version changed');
     }
@@ -71,5 +74,32 @@ export async function importAuthoredUnit(pool:pg.Pool,actor:string,input:unknown
     ] as const)if(Number((await db.query(`SELECT count(*) FROM ${table} WHERE ${column}=ANY($1::uuid[])`,[value])).rows[0].count)!==expected)throw new ContractError('CONFLICT','Extraneous authored binding');
     if(!replay)await db.query("INSERT INTO audit_events(actor_id,action,payload) VALUES($1,'content.authored_unit_imported',$2)",[actor,{source_hash:sourceHash,lesson_version_id:lesson.version_id,version_ids:ids}]);
     return {status:replay?'unchanged' as const:'loaded' as const,version_ids:ids,source_hash:sourceHash};
+}
+
+/** Import the entire module in one transaction. Existing unit pins remain separately replayable. */
+export async function importAuthoredModule(pool:pg.Pool,actor:string,raw:readonly unknown[]){
+  const compiled=compileAuthoredModule(raw);
+  const {units,parents,languageId,hash,versionIds,versionCode,courseId}=compiled;
+  return transaction(pool,async db=>{
+    for(const unit of units)await writeUnit(db,actor,unit);
+    const existing=(await db.query('SELECT id,payload,schema_version FROM content_versions WHERE id=ANY($1::uuid[])',
+      [parents.map(p=>p.content_version_id)])).rows;
+    const replay=existing.length>0;
+    for(const p of parents){
+      if(!replay){
+        await db.query(`INSERT INTO content_versions(id,entity_id,language_id,version_code,schema_version,payload,source_kind,created_by)
+          VALUES($1,$2,$3,$4,$5,$6,'imported',$7)`,[p.content_version_id,p.entity_id,languageId,versionCode,p.schema_version,p,actor]);
+        for(const r of p.refs)await db.query(`INSERT INTO content_version_refs(source_version_id,language_id,target_entity_id,target_version_id,relation)
+          VALUES($1,$2,$3,$4,$5)`,[p.content_version_id,languageId,r.entity_id,r.content_version_id,r.relation]);
+      }else{
+        const old=existing.find(v=>v.id===p.content_version_id);
+        if(old?.schema_version!==p.schema_version||!isDeepStrictEqual(old.payload,p))throw new ContractError('CONFLICT','Module parent pin changed');
+      }
+      const refs=await db.query('SELECT relation,target_entity_id,target_version_id FROM content_version_refs WHERE source_version_id=$1',[p.content_version_id]);
+      if(refs.rows.length!==p.refs.length||!p.refs.every(r=>refs.rows.some(v=>v.relation===r.relation&&v.target_entity_id===r.entity_id&&v.target_version_id===r.content_version_id)))
+        throw new ContractError('CONFLICT','Module parent references differ');
+    }
+    if(!replay)await db.query("INSERT INTO audit_events(actor_id,action,payload) VALUES($1,'content.authored_module_imported',$2)",[actor,{source_hash:hash,version_ids:versionIds}]);
+    return {status:replay?'unchanged':'loaded',courseId,languageId,versionIds,versionCode,hash};
   });
 }

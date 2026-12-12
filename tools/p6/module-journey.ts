@@ -1,0 +1,117 @@
+import assert from 'node:assert/strict';
+import {randomUUID} from 'node:crypto';
+import type pg from 'pg';
+import type {ContentRepository} from '../../infra/persistence/content.js';
+import type {MediaRepository} from '../../infra/persistence/media.js';
+import type {SpeechRepository} from '../../infra/persistence/speech.js';
+import type {AuthoredUnit} from '../../packages/content-tools/src/authored-unit.js';
+import {LessonRepository} from '../../infra/persistence/lessons.js';
+import {importAuthoredModule} from '../../infra/persistence/authored-unit.js';
+import {command} from '../../tests/support/p4-fixtures.js';
+
+export async function moduleJourney(pool:pg.Pool,content:ContentRepository,author:string,reviewer:string,
+  user:string,profile:string,units:AuthoredUnit[],media?:MediaRepository,speech?:SpeechRepository){
+  const lessons=new LessonRepository(pool);
+  const plan=await importAuthoredModule(pool,author,units);
+  assert.equal(plan.status,'loaded');
+  assert.deepEqual(await importAuthoredModule(pool,author,units),{...plan,status:'unchanged'});
+  await assert.rejects(importAuthoredModule(pool,user,units),{code:'FORBIDDEN'});
+  const changed=structuredClone(units);
+  changed.at(-1)!.activities[0]!.presentation.prompt+=' Altered';
+  await assert.rejects(importAuthoredModule(pool,author,changed),{code:'CONFLICT'});
+  for(const id of plan.versionIds){
+    const v=(await pool.query(`SELECT checksum,revision,EXISTS(SELECT 1 FROM approvals WHERE target_content_version_id=$1) AS reviewed
+      FROM content_versions WHERE id=$1`,[id])).rows[0];
+    if(v.reviewed)continue; // L01 may be reused unchanged; the publish trigger checks all gates again.
+    await content.validateVersion(id);
+    for(const gate of ['linguistic','pedagogical','technical','accessibility','media','originality'])
+      await content.approve(reviewer,id,v.checksum,v.revision,gate,'approved','DISPOSABLE_TEST_PERMISSION_ONLY; no owner approval.');
+  }
+  const publication_id=randomUUID();
+  const {courseId,languageId,versionCode,versionIds}=plan;
+  await content.publish({id:publication_id,actorId:reviewer,courseId,languageId,channel:'test',versionCode,versionIds});
+  const pointer=(await pool.query("SELECT revision FROM publication_pointers WHERE course_id=$1 AND channel='test'",[courseId])).rows[0];
+  await content.activate(reviewer,publication_id,pointer?.revision??null);
+  assert.equal((await content.catalog(languageId,'test'))[0].id,publication_id);
+  const pinCount=new Set(units.flatMap(u=>u.media_pins.map(p=>p.asset_id))).size;
+  assert.equal(Number((await pool.query('SELECT count(*) FROM publication_assets WHERE publication_id=$1',[publication_id])).rows[0].count),pinCount);
+  let activities=0,contractions=0,guarded=0,unavailable=0;
+  for(const unit of units){
+    const start={publication_id,lesson_id:unit.lesson_id,language_profile_id:profile};
+    let run=await lessons.start(user,start);
+    for(const a of unit.activities){
+      assert.equal(run.current_activity_id,a.id);
+      const pos=run.position,view=run.manifest.activities[pos]!;
+      if(a.response.kind==='speech'){
+        assert(speech);
+        const job=await speech.create(user,randomUUID(),{attempt_id:randomUUID(),language_profile_id:profile,lesson_run_id:run.id,item_id:a.id,content_version_id:run.content_version_id});
+        assert.equal(job.outcome,'speech_unavailable');
+        run=await speech.next(user,run.id,job.job_id);unavailable++;activities++;continue;
+      }
+      if(a.runtime.transcript_policy){
+        assert(media);guarded++;
+        assert.equal(view.transcript_access?.state,'locked');
+        assert.equal(view.stable_code,undefined);
+        assert.equal(view.presentation.accessibility.transcript,undefined);
+        assert(view.presentation.media_refs.every(r=>!r.asset_stable_code));
+        const locked=await media.forRun(user,run.id,a.id);
+        assert(locked.every(m=>!m.transcript&&!m.turns?.some(t=>t.text)));
+        await assert.rejects(media.recordTranscriptSupport(user,run.id,a.id),{code:'FORBIDDEN'});
+        await assert.rejects(lessons.hint(user,run.id),{code:'FORBIDDEN'});
+        await assert.rejects(lessons.submit(user,run.id,command(run,a,{kind:'single',option_id:'INVALID'})),{code:'INVALID_INPUT'});
+        if(!a.runtime.transcript_policy.allow_accessibility_override)
+          await assert.rejects(media.recordTranscriptSupport(user,run.id,a.id,'accessibility_override'),{code:'FORBIDDEN'});
+        if(guarded===1){
+          await Promise.all([1,2].map(()=>media.recordTranscriptSupport(user,run.id,a.id,'accessibility_override')));
+          assert.equal((await lessons.start(user,start)).manifest.activities[pos]!.transcript_access?.reason,'accessibility_override');
+          assert.equal((await pool.query("SELECT count(*) FROM audit_events WHERE actor_id=$1 AND target_id=$2 AND action='media.transcript_accessibility_override'",[user,run.id])).rows[0].count,'1');
+        }
+        if(guarded===2){
+          const answer=a.presentation.options!.find(o=>!a.response.answer_policy.accepted_option_ids!.includes(o.id))!;
+          const bad=command(run,a,{kind:'single',option_id:answer.id});
+          await assert.rejects(lessons.submit(user,run.id,bad,'after_attempt'),/P3_FAULT/);
+          assert.equal((await lessons.get(user,run.id)).manifest.activities[pos]!.transcript_access?.state,'locked');
+          assert.equal((await lessons.submit(user,run.id,bad)).outcome,'incorrect');
+          run=await lessons.get(user,run.id);
+          assert.equal(run.manifest.activities[pos]!.transcript_access?.reason,'answer_submitted');
+        }
+      }
+      const other=a.response.answer_policy.recognized_non_target;
+      if(other){
+        contractions++;
+        const wrong=command(run,a,{kind:'text',text:other.texts[0]!});
+        const receipt=await lessons.submit(user,run.id,wrong);
+        assert.equal(receipt.feedback_code,'target_form_needed');
+        assert.equal(receipt.outcome,'incorrect');assert.equal(receipt.feedback,other.feedback);
+        assert.equal(receipt.run.current_activity_id,a.id);assert(receipt.run.retry_available);
+        assert.deepEqual(await lessons.submit(user,run.id,wrong),{...receipt,replayed:true});
+        const rows=await pool.query(`SELECT a.content_schema_version,a.feedback_code,a.error_category,e.result_class,e.skill
+          FROM activity_attempts a JOIN evidence_events e ON e.attempt_id=a.attempt_id AND e.user_id=a.user_id WHERE a.attempt_id=$1`,[wrong.attempt_id]);
+        assert.equal(rows.rows.length,a.learning.evidence_map.length);
+        for(const row of rows.rows){
+          assert.equal(row.content_schema_version,'1.8');assert.equal(row.feedback_code,'target_form_needed');
+          assert.equal(row.error_category,'form');assert.equal(row.result_class,'negative');assert.notEqual(row.skill,'vocabulary');
+        }
+        run=await lessons.get(user,run.id);
+      }
+      const accepted=await lessons.submit(user,run.id,command(run,a));
+      assert.equal(accepted.outcome,a.response.kind==='none'?'accepted':'correct');
+      run=await lessons.get(user,run.id);activities++;
+      if(a.runtime.transcript_policy){
+        assert(media);
+        assert.equal(run.manifest.activities[pos]!.transcript_access?.state,'available');
+        const available=await media.forRun(user,run.id,a.id);
+        assert(available.some(m=>m.kind==='audio'&&m.transcript));
+        for(const m of available)assert(m.turns?.every(t=>t.text)??true);
+        const stored=(await pool.query('SELECT assistance FROM activity_attempts WHERE attempt_id=$1',[accepted.attempt_id])).rows[0].assistance;
+        assert.equal(stored.transcript_access_before_attempt.reason,guarded===1?'accessibility_override':guarded===2?'answer_submitted':'attempt_required');
+      }
+    }
+    assert.equal(run.state,'completed');assert.equal(run.unresolved_count,0);
+  }
+  assert.equal(contractions,media?4:3);
+  assert.equal(guarded,media?15:0);assert.equal(unavailable,media?6:0);
+  assert.equal((await pool.query("SELECT count(*) FROM evidence_events WHERE language_profile_id=$1 AND skill IN ('speaking','pronunciation')",[profile])).rows[0].count,'0');
+  assert(Number((await pool.query('SELECT count(*) FROM review_schedules WHERE language_profile_id=$1',[profile])).rows[0].count)>0);
+  return {publication_id,hash:plan.hash,versions:versionIds.length,units:units.length,activities,contractions,guarded,unavailable,media_pins:pinCount};
+}

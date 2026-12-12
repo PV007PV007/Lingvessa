@@ -2,11 +2,11 @@ import { z } from 'zod';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { startLessonRunSchema, attemptCommandSchema, exitLessonRunSchema } from '../../packages/application/src/lesson.js';
-import { learnerRunSchema, attemptResultSchema, problemSchema } from '../../packages/activity-schemas/src/learner.js';
+import { assignedLessonsSchema, learnerRunSchema, attemptResultSchema, problemSchema } from '../../packages/activity-schemas/src/learner.js';
 
 export function p3RuntimeSchemas() {
   return Object.fromEntries(Object.entries({ StartLessonRun:startLessonRunSchema,AttemptCommand:attemptCommandSchema,ExitLessonRun:exitLessonRunSchema,
-    LearnerRun:learnerRunSchema,AttemptResult:attemptResultSchema,Problem:problemSchema }).map(([name,schema])=>{
+    AssignedLessons:assignedLessonsSchema,LearnerRun:learnerRunSchema,AttemptResult:attemptResultSchema,Problem:problemSchema }).map(([name,schema])=>{
     const result=z.toJSONSchema(schema,{target:'draft-2020-12'});delete result.$schema;return [name,result];
   }));
 }
@@ -16,6 +16,8 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
   const response=(name:string)=>({description:name,content:{'application/json':{schema:{$ref:`#/components/schemas/${name}`}}}});
   api.paths['/lesson-runs'].post.responses['201']=response('LearnerRun');
   api.paths['/lesson-runs'].get.responses['200']={description:'Owned lesson runs',content:{'application/json':{schema:{type:'array',items:{$ref:'#/components/schemas/LearnerRun'}}}}};
+  api.paths['/lesson-runs/assigned']={get:{operationId:'assignedLessons',security:[{sessionCookie:[]}],
+    responses:{'200':response('AssignedLessons'),'401':{$ref:'#/components/responses/Problem'}}}};
   api.paths['/lesson-runs/{id}'].get.responses['200']=response('LearnerRun');
   api.paths['/lesson-runs/{id}/attempts'].post.responses['200']=response('AttemptResult');
   api.paths['/lesson-runs/{id}/exit'].post.responses['200']=response('LearnerRun');

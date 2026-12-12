@@ -17,6 +17,7 @@ export type AttemptResult = {
   attempt_id: string;
   outcome: AuthoritativeOutcome;
   feedback: string;
+  feedback_code?: 'target_form_needed' | undefined;
   evaluator_version: string;
   answer_policy_version: string;
   run: { id: string; state: 'active' | 'remediation' | 'completed'; position: number; revision: number; current_activity_id: string | null; unresolved_count: number; retry_available: boolean };

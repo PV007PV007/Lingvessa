@@ -956,7 +956,10 @@
             "properties": {
               "schema_version": {
                 "type": "string",
-                "const": "1.7"
+                "enum": [
+                  "1.7",
+                  "1.8"
+                ]
               },
               "publication_id": {
                 "type": "string",
@@ -1001,7 +1004,10 @@
                   "properties": {
                     "schema_version": {
                       "type": "string",
-                      "const": "1.7"
+                      "enum": [
+                        "1.7",
+                        "1.8"
+                      ]
                     },
                     "id": {
                       "type": "string",
@@ -1117,7 +1123,6 @@
                             },
                             "required": [
                               "asset_id",
-                              "asset_stable_code",
                               "asset_version",
                               "role"
                             ],
@@ -1312,10 +1317,44 @@
                         }
                       },
                       "required": [
-                        "instruction_key",
                         "prompt",
                         "media_refs",
                         "accessibility"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "transcript_access": {
+                      "type": "object",
+                      "properties": {
+                        "policy_version": {
+                          "type": "string",
+                          "const": "after-attempt-1"
+                        },
+                        "state": {
+                          "type": "string",
+                          "enum": [
+                            "locked",
+                            "available"
+                          ]
+                        },
+                        "reason": {
+                          "type": "string",
+                          "enum": [
+                            "attempt_required",
+                            "answer_submitted",
+                            "answer_revealed",
+                            "accessibility_override"
+                          ]
+                        },
+                        "accessibility_override_allowed": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "policy_version",
+                        "state",
+                        "reason",
+                        "accessibility_override_allowed"
                       ],
                       "additionalProperties": false
                     },
@@ -1334,6 +1373,23 @@
                     "runtime": {
                       "type": "object",
                       "properties": {
+                        "transcript_policy": {
+                          "type": "object",
+                          "properties": {
+                            "version": {
+                              "type": "string",
+                              "const": "after-attempt-1"
+                            },
+                            "allow_accessibility_override": {
+                              "type": "boolean"
+                            }
+                          },
+                          "required": [
+                            "version",
+                            "allow_accessibility_override"
+                          ],
+                          "additionalProperties": false
+                        },
                         "completion_policy": {
                           "type": "string",
                           "enum": [
@@ -1402,7 +1458,6 @@
                   "required": [
                     "schema_version",
                     "id",
-                    "stable_code",
                     "type",
                     "language",
                     "variety",

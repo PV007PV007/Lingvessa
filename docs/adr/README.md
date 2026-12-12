@@ -22,3 +22,5 @@ All records below materialize fixed decisions; none is an open question. Source 
 - [ADR-D18 — PostgreSQL relational knowledge graph](adr-d18.md)
 - [ADR-D19 — Governance precedence and execution lock](adr-d19.md)
 - [ADR-D20 — Pinned API and reviewed contract evolution](adr-d20.md)
+
+- [P6 — approved shared learning policies](adr-p6-shared-learning-policies.md)

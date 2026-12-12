@@ -1,4 +1,5 @@
 import {Body,Controller,Get,Post,Header,HttpCode,HttpException,Inject,Param,Req,Res} from '@nestjs/common';
+import {transcriptSupportSchema} from '../../../packages/activity-schemas/src/media-delivery.js';
 import {z} from 'zod';
 import {UUID_PATTERN,ContractError} from '../../../packages/domain/src/identity.js';
 import type {IdentityRepository} from '../../../infra/persistence/identity.js';
@@ -23,8 +24,8 @@ export class MediaController {
   const principal=await this.identity.authenticate(cookies.length===1?cookies[0]?.[1]??'':'');
   const csrf=r.headers['x-csrf-token'];if(!csrf)throw new ContractError('FORBIDDEN','CSRF token required');this.identity.checkCsrf(principal,csrf);
   if(!await this.identity.allowLearningAction(principal.userId))throw new ContractError('RATE_LIMITED','Learning action rate limit reached');
-  const input=z.object({item_id:uuid,kind:z.literal('transcript')}).strict().parse(body);
-  await this.media.recordTranscriptSupport(principal.userId,uuid.parse(id),input.item_id);
+  const input=transcriptSupportSchema.parse(body);
+  await this.media.recordTranscriptSupport(principal.userId,uuid.parse(id),input.item_id,input.kind);
  }
  @Get(':assetId/:version')
  @Header('Cache-Control','private, no-store')

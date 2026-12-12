@@ -107,6 +107,8 @@ jobs:
       - name: Build pinned standalone S3 protocol test server
         run: go install github.com/minio/minio@9e49d5e7a648f00e26f2246f4dc28e6b07f8c84a
       - run: pnpm bootstrap:local
+      - name: Verify all five text practice units and learner navigation
+        run: P6_TEXT_BROWSER=true node --env-file=.local/runtime.env --import tsx --test tests/integration/p6-module.test.ts
       - name: Execute nine complete authored SVG/text activities with PostgreSQL S3 and browser
         run: MINIO_BINARY="$(go env GOPATH)/bin/minio" node --env-file=.local/runtime.env --import tsx tools/p6/l01-postgres.ts --svg-text-slice
       # The isolated successful dependency supplies exact same-source/run/attempt input.
@@ -128,7 +130,7 @@ jobs:
           MINIO_BINARY="$(go env GOPATH)/bin/minio" node --env-file=.local/runtime.env --import tsx tools/p5/verify-m01-s3-import.ts --real-m01
           cp artifacts/p5/m01-publication-bindings.json artifacts/p6/m01-publication-bindings.json
           cp artifacts/p5/m01-library-import-validation.json artifacts/p6/m01-library-import-validation.json
-      - name: Execute the full 29-activity audio lesson on accepted input
+      - name: Execute L01 and all five practice units with approved media
         if: steps.full_input.outcome == 'success'
         env:
           P5_M01_AUDIO_ROOT: ${{ runner.temp }}/p6-approved-input/audio

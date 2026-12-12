@@ -2,7 +2,7 @@
   "phase": "P6",
   "status": "IN_PROGRESS",
   "source_rows": 97,
-  "scope": "All 97 source/task assignments preserved; full L01 runtime evidence is scoped separately and does not close complete-module or objective-review requirements",
+  "scope": "All 97 source assignments preserved. Scoped practice evidence does not close compound objectives.",
   "requirements": [
     {
       "requirement_id": "CUR-A1-011",
@@ -521,13 +521,21 @@
       "status": "PENDING",
       "followup_tasks": "Regression at applicable later milestone gates",
       "planned_code_schema": "content/english; assets/specs; tests/e2e/reference",
-      "actual_code_schema": [],
-      "implementation_status": "P6_STARTED_NOT_VERIFIED",
+      "actual_code_schema": [
+        "content/english/m01/l01.json",
+        "packages/content-tools/src/authored-module.ts",
+        "infra/persistence/authored-unit.ts"
+      ],
+      "implementation_status": "PRACTICE_BOUND_NOT_ACCEPTED",
       "milestone_evidence": null,
       "ADR_or_exception": "docs/adr/adr-d04.md; no exception",
       "test_or_gate": "CHK-N-REF-P09-T02-R02",
       "applicability": "Baseline requirement within its stated scope; canonical annex controls names and eligibility.",
-      "actual_test_files": [],
+      "actual_test_files": [
+        "tests/unit/p6-authored-unit.test.ts",
+        "tests/integration/p6-module.test.ts",
+        "tests/browser/p6-module.spec.ts"
+      ],
       "actual_gate_ids": [],
       "verified_implementation_sha": null,
       "preparation_status": "L01_AUTHORED_FULL_CLAUSE_PENDING",
@@ -535,7 +543,15 @@
         "content/english/m01/l01.json",
         "docs/p6/l01.md",
         "tools/p6/l01-postgres.ts"
-      ]
+      ],
+      "practice_binding": {
+        "unit": "L01",
+        "source_step": 1,
+        "activity_ids": [
+          "18ece803-c2b0-580c-bfae-ca91a0ff53f1"
+        ],
+        "scope": "docs/p6/module-practice.md"
+      }
     },
     {
       "requirement_id": "N-REF-P09-T02-R03",
@@ -558,13 +574,21 @@
       "status": "PENDING",
       "followup_tasks": "Regression at applicable later milestone gates",
       "planned_code_schema": "content/english; assets/specs; tests/e2e/reference",
-      "actual_code_schema": [],
-      "implementation_status": "P6_STARTED_NOT_VERIFIED",
+      "actual_code_schema": [
+        "content/english/m01/l01.json",
+        "packages/content-tools/src/authored-module.ts",
+        "infra/persistence/authored-unit.ts"
+      ],
+      "implementation_status": "PRACTICE_BOUND_NOT_ACCEPTED",
       "milestone_evidence": null,
       "ADR_or_exception": "docs/adr/adr-d19.md; no exception",
       "test_or_gate": "CHK-N-REF-P09-T02-R03",
       "applicability": "Binding when the named optional capability is enabled; default-off/fallback restrictions always apply.",
-      "actual_test_files": [],
+      "actual_test_files": [
+        "tests/unit/p6-authored-unit.test.ts",
+        "tests/integration/p6-module.test.ts",
+        "tests/browser/p6-module.spec.ts"
+      ],
       "actual_gate_ids": [],
       "verified_implementation_sha": null,
       "preparation_status": "L01_AUTHORED_FULL_CLAUSE_PENDING",
@@ -572,7 +596,20 @@
         "content/english/m01/l01.json",
         "docs/p6/l01.md",
         "tools/p6/l01-postgres.ts"
-      ]
+      ],
+      "practice_binding": {
+        "unit": "L01",
+        "source_step": 2,
+        "activity_ids": [
+          "618bd287-aa10-573c-a06f-81cc816adbd3",
+          "54aa630a-6b62-576e-82b3-525fef42ca69",
+          "6c9e1937-5015-5ac6-bd87-a92f03aa230a",
+          "a9461f2e-0510-55e8-8b5e-66687d519665",
+          "f808352a-1ff7-56da-b7d0-b33d5be2e7c5",
+          "67a9c3b0-872b-5cec-b8c2-7108dded1c12"
+        ],
+        "scope": "docs/p6/module-practice.md"
+      }
     },
     {
       "requirement_id": "N-REF-P09-T02-R04",
@@ -595,13 +632,21 @@
       "status": "PENDING",
       "followup_tasks": "Regression at applicable later milestone gates",
       "planned_code_schema": "content/english; assets/specs; tests/e2e/reference",
-      "actual_code_schema": [],
-      "implementation_status": "P6_STARTED_NOT_VERIFIED",
+      "actual_code_schema": [
+        "content/english/m01/l01.json",
+        "packages/content-tools/src/authored-module.ts",
+        "infra/persistence/authored-unit.ts"
+      ],
+      "implementation_status": "PRACTICE_BOUND_NOT_ACCEPTED",
       "milestone_evidence": null,
       "ADR_or_exception": "docs/adr/adr-d19.md; no exception",
       "test_or_gate": "CHK-N-REF-P09-T02-R04",
       "applicability": "Baseline requirement within its stated scope; canonical annex controls names and eligibility.",
-      "actual_test_files": [],
+      "actual_test_files": [
+        "tests/unit/p6-authored-unit.test.ts",
+        "tests/integration/p6-module.test.ts",
+        "tests/browser/p6-module.spec.ts"
+      ],
       "actual_gate_ids": [],
       "verified_implementation_sha": null,
       "preparation_status": "L01_AUTHORED_FULL_CLAUSE_PENDING",
@@ -628,7 +673,16 @@
           "observed": "morning/evening choices on mobile and desktop in nine-activity test publication",
           "full_requirement_accepted": false
         }
-      ]
+      ],
+      "practice_binding": {
+        "unit": "L01",
+        "source_step": 3,
+        "activity_ids": [
+          "87e50011-c680-593f-baa3-6253455ba0f3",
+          "f6daca42-bc5d-5ed7-a73f-e27084395c2a"
+        ],
+        "scope": "docs/p6/module-practice.md"
+      }
     },
     {
       "requirement_id": "N-REF-P09-T02-R05",
@@ -651,13 +705,23 @@
       "status": "PENDING",
       "followup_tasks": "Regression at applicable later milestone gates",
       "planned_code_schema": "content/english; assets/specs; tests/e2e/reference",
-      "actual_code_schema": [],
-      "implementation_status": "P6_STARTED_NOT_VERIFIED",
+      "actual_code_schema": [
+        "content/english/m01/l01.json",
+        "packages/content-tools/src/authored-module.ts",
+        "infra/persistence/authored-unit.ts",
+        "infra/persistence/transcripts.ts",
+        "infra/persistence/media.ts"
+      ],
+      "implementation_status": "PRACTICE_BOUND_NOT_ACCEPTED",
       "milestone_evidence": null,
-      "ADR_or_exception": "docs/adr/adr-d19.md; no exception",
+      "ADR_or_exception": "docs/adr/adr-p6-shared-learning-policies.md; no exception",
       "test_or_gate": "CHK-N-REF-P09-T02-R05",
       "applicability": "Baseline requirement within its stated scope; canonical annex controls names and eligibility.",
-      "actual_test_files": [],
+      "actual_test_files": [
+        "tests/unit/p6-authored-unit.test.ts",
+        "tests/integration/p6-module.test.ts",
+        "tests/browser/p6-module.spec.ts"
+      ],
       "actual_gate_ids": [],
       "verified_implementation_sha": null,
       "preparation_status": "L01_AUTHORED_FULL_CLAUSE_PENDING",
@@ -665,7 +729,18 @@
         "content/english/m01/l01.json",
         "docs/p6/l01.md",
         "tools/p6/l01-postgres.ts"
-      ]
+      ],
+      "practice_binding": {
+        "unit": "L01",
+        "source_step": 4,
+        "activity_ids": [
+          "27cb7c2d-b505-5eb7-ac7a-fc622f69deba",
+          "fcd214ca-25e1-5839-9983-a501c2eb11af",
+          "9ab72a0c-7a5b-552c-a9ba-7901bfd9a0fc",
+          "056355db-0ebd-5ac4-a147-516a9f6696b9"
+        ],
+        "scope": "docs/p6/module-practice.md"
+      }
     },
     {
       "requirement_id": "N-REF-P09-T02-R06",
@@ -688,13 +763,21 @@
       "status": "PENDING",
       "followup_tasks": "Regression at applicable later milestone gates",
       "planned_code_schema": "content/english; assets/specs; tests/e2e/reference",
-      "actual_code_schema": [],
-      "implementation_status": "P6_STARTED_NOT_VERIFIED",
+      "actual_code_schema": [
+        "content/english/m01/l01.json",
+        "packages/content-tools/src/authored-module.ts",
+        "infra/persistence/authored-unit.ts"
+      ],
+      "implementation_status": "PRACTICE_BOUND_NOT_ACCEPTED",
       "milestone_evidence": null,
       "ADR_or_exception": "docs/adr/adr-d04.md; no exception",
       "test_or_gate": "CHK-N-REF-P09-T02-R06",
       "applicability": "Baseline requirement within its stated scope; canonical annex controls names and eligibility.",
-      "actual_test_files": [],
+      "actual_test_files": [
+        "tests/unit/p6-authored-unit.test.ts",
+        "tests/integration/p6-module.test.ts",
+        "tests/browser/p6-module.spec.ts"
+      ],
       "actual_gate_ids": [],
       "verified_implementation_sha": null,
       "preparation_status": "L01_AUTHORED_FULL_CLAUSE_PENDING",
@@ -721,7 +804,15 @@
           "observed": "staged register note on mobile and desktop in nine-activity test publication",
           "full_requirement_accepted": false
         }
-      ]
+      ],
+      "practice_binding": {
+        "unit": "L01",
+        "source_step": 5,
+        "activity_ids": [
+          "fd2d4820-8f34-5eee-be64-a09450b99d10"
+        ],
+        "scope": "docs/p6/module-practice.md"
+      }
     },
     {
       "requirement_id": "N-REF-P09-T02-R07",
@@ -744,13 +835,21 @@
       "status": "PENDING",
       "followup_tasks": "Regression at applicable later milestone gates",
       "planned_code_schema": "content/english; assets/specs; tests/e2e/reference",
-      "actual_code_schema": [],
-      "implementation_status": "P6_STARTED_NOT_VERIFIED",
+      "actual_code_schema": [
+        "content/english/m01/l01.json",
+        "packages/content-tools/src/authored-module.ts",
+        "infra/persistence/authored-unit.ts"
+      ],
+      "implementation_status": "PRACTICE_BOUND_NOT_ACCEPTED",
       "milestone_evidence": null,
       "ADR_or_exception": "docs/adr/adr-d19.md; no exception",
       "test_or_gate": "CHK-N-REF-P09-T02-R07",
       "applicability": "Baseline requirement within its stated scope; canonical annex controls names and eligibility.",
-      "actual_test_files": [],
+      "actual_test_files": [
+        "tests/unit/p6-authored-unit.test.ts",
+        "tests/integration/p6-module.test.ts",
+        "tests/browser/p6-module.spec.ts"
+      ],
       "actual_gate_ids": [],
       "verified_implementation_sha": null,
       "preparation_status": "L01_AUTHORED_FULL_CLAUSE_PENDING",
@@ -758,7 +857,15 @@
         "content/english/m01/l01.json",
         "docs/p6/l01.md",
         "tools/p6/l01-postgres.ts"
-      ]
+      ],
+      "practice_binding": {
+        "unit": "L01",
+        "source_step": 6,
+        "activity_ids": [
+          "710ae3d4-4ae2-5711-a488-2e1eec0d4429"
+        ],
+        "scope": "docs/p6/module-practice.md"
+      }
     },
     {
       "requirement_id": "N-REF-P09-T02-R08",
@@ -781,13 +888,21 @@
       "status": "PENDING",
       "followup_tasks": "Regression at applicable later milestone gates",
       "planned_code_schema": "content/english; assets/specs; tests/e2e/reference",
-      "actual_code_schema": [],
-      "implementation_status": "P6_STARTED_NOT_VERIFIED",
+      "actual_code_schema": [
+        "content/english/m01/l01.json",
+        "packages/content-tools/src/authored-module.ts",
+        "infra/persistence/authored-unit.ts"
+      ],
+      "implementation_status": "PRACTICE_BOUND_NOT_ACCEPTED",
       "milestone_evidence": null,
       "ADR_or_exception": "docs/adr/adr-d06.md; no exception",
       "test_or_gate": "CHK-N-REF-P09-T02-R08",
       "applicability": "Baseline requirement within its stated scope; canonical annex controls names and eligibility.",
-      "actual_test_files": [],
+      "actual_test_files": [
+        "tests/unit/p6-authored-unit.test.ts",
+        "tests/integration/p6-module.test.ts",
+        "tests/browser/p6-module.spec.ts"
+      ],
       "actual_gate_ids": [],
       "verified_implementation_sha": null,
       "preparation_status": "L01_AUTHORED_FULL_CLAUSE_PENDING",
@@ -795,7 +910,16 @@
         "content/english/m01/l01.json",
         "docs/p6/l01.md",
         "tools/p6/l01-postgres.ts"
-      ]
+      ],
+      "practice_binding": {
+        "unit": "L01",
+        "source_step": 7,
+        "activity_ids": [
+          "90305c5e-2340-5cf0-8d42-0e57ffbbf0fc",
+          "cae35845-0204-5832-ada7-7f8f746afe3d"
+        ],
+        "scope": "docs/p6/module-practice.md"
+      }
     },
     {
       "requirement_id": "N-REF-P09-T02-R09",
@@ -818,13 +942,21 @@
       "status": "PENDING",
       "followup_tasks": "Regression at applicable later milestone gates",
       "planned_code_schema": "content/english; assets/specs; tests/e2e/reference",
-      "actual_code_schema": [],
-      "implementation_status": "P6_STARTED_NOT_VERIFIED",
+      "actual_code_schema": [
+        "content/english/m01/l01.json",
+        "packages/content-tools/src/authored-module.ts",
+        "infra/persistence/authored-unit.ts"
+      ],
+      "implementation_status": "PRACTICE_BOUND_NOT_ACCEPTED",
       "milestone_evidence": null,
       "ADR_or_exception": "docs/adr/adr-d19.md; no exception",
       "test_or_gate": "CHK-N-REF-P09-T02-R09",
       "applicability": "Baseline requirement within its stated scope; canonical annex controls names and eligibility.",
-      "actual_test_files": [],
+      "actual_test_files": [
+        "tests/unit/p6-authored-unit.test.ts",
+        "tests/integration/p6-module.test.ts",
+        "tests/browser/p6-module.spec.ts"
+      ],
       "actual_gate_ids": [],
       "verified_implementation_sha": null,
       "preparation_status": "L01_AUTHORED_FULL_CLAUSE_PENDING",
@@ -832,7 +964,18 @@
         "content/english/m01/l01.json",
         "docs/p6/l01.md",
         "tools/p6/l01-postgres.ts"
-      ]
+      ],
+      "practice_binding": {
+        "unit": "L01",
+        "source_step": 8,
+        "activity_ids": [
+          "f4d443be-acec-57ca-bbdc-944966d19ef2",
+          "cf167b56-202c-5517-b659-8f92646c19f8",
+          "88d0aa02-acb5-589c-a4a6-2465dd6e7849",
+          "630a583e-6f80-570a-960a-7ee84f17d469"
+        ],
+        "scope": "docs/p6/module-practice.md"
+      }
     },
     {
       "requirement_id": "N-REF-P09-T02-R10",
@@ -855,13 +998,21 @@
       "status": "PENDING",
       "followup_tasks": "Regression at applicable later milestone gates",
       "planned_code_schema": "content/english; assets/specs; tests/e2e/reference",
-      "actual_code_schema": [],
-      "implementation_status": "P6_STARTED_NOT_VERIFIED",
+      "actual_code_schema": [
+        "content/english/m01/l01.json",
+        "packages/content-tools/src/authored-module.ts",
+        "infra/persistence/authored-unit.ts"
+      ],
+      "implementation_status": "PRACTICE_BOUND_NOT_ACCEPTED",
       "milestone_evidence": null,
       "ADR_or_exception": "docs/adr/adr-d19.md; no exception",
       "test_or_gate": "CHK-N-REF-P09-T02-R10",
       "applicability": "Baseline requirement within its stated scope; canonical annex controls names and eligibility.",
-      "actual_test_files": [],
+      "actual_test_files": [
+        "tests/unit/p6-authored-unit.test.ts",
+        "tests/integration/p6-module.test.ts",
+        "tests/browser/p6-module.spec.ts"
+      ],
       "actual_gate_ids": [],
       "verified_implementation_sha": null,
       "preparation_status": "L01_AUTHORED_FULL_CLAUSE_PENDING",
@@ -888,7 +1039,17 @@
           "observed": "three classifications on mobile and desktop in nine-activity test publication",
           "full_requirement_accepted": false
         }
-      ]
+      ],
+      "practice_binding": {
+        "unit": "L01",
+        "source_step": 9,
+        "activity_ids": [
+          "f3e938c2-4b47-5ed3-b68d-1a305bbc7b46",
+          "3298c166-428d-5cb6-9d57-273d5683bfa2",
+          "1dac1065-81ec-5924-9541-986ce8c654ce"
+        ],
+        "scope": "docs/p6/module-practice.md"
+      }
     },
     {
       "requirement_id": "N-REF-P10-T01-R02",
@@ -911,13 +1072,21 @@
       "status": "PENDING",
       "followup_tasks": "Regression at applicable later milestone gates",
       "planned_code_schema": "content/english; assets/specs; tests/e2e/reference",
-      "actual_code_schema": [],
-      "implementation_status": "P6_STARTED_NOT_VERIFIED",
+      "actual_code_schema": [
+        "content/english/m01/l01.json",
+        "packages/content-tools/src/authored-module.ts",
+        "infra/persistence/authored-unit.ts"
+      ],
+      "implementation_status": "PRACTICE_BOUND_NOT_ACCEPTED",
       "milestone_evidence": null,
       "ADR_or_exception": "docs/adr/adr-d08.md; no exception",
       "test_or_gate": "CHK-N-REF-P10-T01-R02",
       "applicability": "Baseline requirement within its stated scope; canonical annex controls names and eligibility.",
-      "actual_test_files": [],
+      "actual_test_files": [
+        "tests/unit/p6-authored-unit.test.ts",
+        "tests/integration/p6-module.test.ts",
+        "tests/browser/p6-module.spec.ts"
+      ],
       "actual_gate_ids": [],
       "verified_implementation_sha": null,
       "preparation_status": "L01_AUTHORED_FULL_CLAUSE_PENDING",
@@ -925,7 +1094,16 @@
         "content/english/m01/l01.json",
         "docs/p6/l01.md",
         "tools/p6/l01-postgres.ts"
-      ]
+      ],
+      "practice_binding": {
+        "unit": "L01",
+        "source_step": 10,
+        "activity_ids": [
+          "bd5276b6-05d4-5d16-8339-b998f8405a9f",
+          "099ef391-5847-5ae9-bdcf-cab61c20635e"
+        ],
+        "scope": "docs/p6/module-practice.md"
+      }
     },
     {
       "requirement_id": "N-REF-P10-T01-R03",
@@ -948,13 +1126,21 @@
       "status": "PENDING",
       "followup_tasks": "Regression at applicable later milestone gates",
       "planned_code_schema": "content/english; assets/specs; tests/e2e/reference",
-      "actual_code_schema": [],
-      "implementation_status": "P6_STARTED_NOT_VERIFIED",
+      "actual_code_schema": [
+        "content/english/m01/l01.json",
+        "packages/content-tools/src/authored-module.ts",
+        "infra/persistence/authored-unit.ts"
+      ],
+      "implementation_status": "PRACTICE_BOUND_NOT_ACCEPTED",
       "milestone_evidence": null,
       "ADR_or_exception": "docs/adr/adr-d19.md; no exception",
       "test_or_gate": "CHK-N-REF-P10-T01-R03",
       "applicability": "Baseline requirement within its stated scope; canonical annex controls names and eligibility.",
-      "actual_test_files": [],
+      "actual_test_files": [
+        "tests/unit/p6-authored-unit.test.ts",
+        "tests/integration/p6-module.test.ts",
+        "tests/browser/p6-module.spec.ts"
+      ],
       "actual_gate_ids": [],
       "verified_implementation_sha": null,
       "preparation_status": "L01_AUTHORED_FULL_CLAUSE_PENDING",
@@ -981,7 +1167,17 @@
           "observed": "three retrieval items on mobile and desktop in nine-activity test publication",
           "full_requirement_accepted": false
         }
-      ]
+      ],
+      "practice_binding": {
+        "unit": "L01",
+        "source_step": 11,
+        "activity_ids": [
+          "4c8d2784-64fe-59d6-857f-193c9172b390",
+          "be9afb6f-45b8-539c-a8f6-a4419bfa3881",
+          "eb559e04-11f7-5da4-8d5e-501da8db9cf8"
+        ],
+        "scope": "docs/p6/module-practice.md"
+      }
     },
     {
       "requirement_id": "N-REF-P10-T01-R04",
@@ -1004,13 +1200,20 @@
       "status": "PENDING",
       "followup_tasks": "Regression at applicable later milestone gates",
       "planned_code_schema": "content/english; assets/specs; tests/e2e/reference",
-      "actual_code_schema": [],
-      "implementation_status": "P6_STARTED_NOT_VERIFIED",
+      "actual_code_schema": [
+        "apps/web/src/lesson/player.tsx",
+        "infra/persistence/lessons.ts"
+      ],
+      "implementation_status": "NATIVE_RESULT_PENDING_REVIEW",
       "milestone_evidence": null,
       "ADR_or_exception": "docs/adr/adr-d14.md; no exception",
       "test_or_gate": "CHK-N-REF-P10-T01-R04",
       "applicability": "Baseline requirement within its stated scope; canonical annex controls names and eligibility.",
-      "actual_test_files": [],
+      "actual_test_files": [
+        "tests/unit/p6-authored-unit.test.ts",
+        "tests/integration/p6-module.test.ts",
+        "tests/browser/p6-module.spec.ts"
+      ],
       "actual_gate_ids": [],
       "verified_implementation_sha": null,
       "preparation_status": "L01_AUTHORED_FULL_CLAUSE_PENDING",
@@ -1037,7 +1240,13 @@
           "observed": "native wrong/reveal, remediation and result on mobile and desktop in nine-activity test publication",
           "full_requirement_accepted": false
         }
-      ]
+      ],
+      "practice_binding": {
+        "unit": "L01",
+        "source_step": 12,
+        "activity_ids": [],
+        "scope": "docs/p6/module-practice.md"
+      }
     },
     {
       "requirement_id": "N-REF-P10-T02-R02",
@@ -1060,15 +1269,32 @@
       "status": "PENDING",
       "followup_tasks": "Regression at applicable later milestone gates",
       "planned_code_schema": "content/english; assets/specs; tests/e2e/reference",
-      "actual_code_schema": [],
-      "implementation_status": "P6_STARTED_NOT_VERIFIED",
+      "actual_code_schema": [
+        "content/english/m01/l02.json",
+        "packages/content-tools/src/authored-module.ts",
+        "infra/persistence/authored-unit.ts"
+      ],
+      "implementation_status": "PRACTICE_BOUND_NOT_ACCEPTED",
       "milestone_evidence": null,
       "ADR_or_exception": "docs/adr/adr-d04.md; no exception",
       "test_or_gate": "CHK-N-REF-P10-T02-R02",
       "applicability": "Baseline requirement within its stated scope; canonical annex controls names and eligibility.",
-      "actual_test_files": [],
+      "actual_test_files": [
+        "tests/unit/p6-authored-unit.test.ts",
+        "tests/integration/p6-module.test.ts",
+        "tests/browser/p6-module.spec.ts"
+      ],
       "actual_gate_ids": [],
-      "verified_implementation_sha": null
+      "verified_implementation_sha": null,
+      "practice_binding": {
+        "unit": "L02",
+        "source_step": 1,
+        "activity_ids": [
+          "8851a602-d039-5129-9a74-2b52797d9912",
+          "13391d2c-04f4-544f-9787-765c4f14e09d"
+        ],
+        "scope": "docs/p6/module-practice.md"
+      }
     },
     {
       "requirement_id": "N-REF-P10-T02-R03",
@@ -1091,15 +1317,32 @@
       "status": "PENDING",
       "followup_tasks": "Regression at applicable later milestone gates",
       "planned_code_schema": "content/english; assets/specs; tests/e2e/reference",
-      "actual_code_schema": [],
-      "implementation_status": "P6_STARTED_NOT_VERIFIED",
+      "actual_code_schema": [
+        "content/english/m01/l02.json",
+        "packages/content-tools/src/authored-module.ts",
+        "infra/persistence/authored-unit.ts"
+      ],
+      "implementation_status": "PRACTICE_BOUND_NOT_ACCEPTED",
       "milestone_evidence": null,
       "ADR_or_exception": "docs/adr/adr-d19.md; no exception",
       "test_or_gate": "CHK-N-REF-P10-T02-R03",
       "applicability": "Baseline requirement within its stated scope; canonical annex controls names and eligibility.",
-      "actual_test_files": [],
+      "actual_test_files": [
+        "tests/unit/p6-authored-unit.test.ts",
+        "tests/integration/p6-module.test.ts",
+        "tests/browser/p6-module.spec.ts"
+      ],
       "actual_gate_ids": [],
-      "verified_implementation_sha": null
+      "verified_implementation_sha": null,
+      "practice_binding": {
+        "unit": "L02",
+        "source_step": 2,
+        "activity_ids": [
+          "989ac913-4b85-5ead-9558-2f2dcabf66d5",
+          "99a3c918-98a6-55ca-b822-b7f85b9c9bee"
+        ],
+        "scope": "docs/p6/module-practice.md"
+      }
     },
     {
       "requirement_id": "N-REF-P10-T02-R04",
@@ -1122,15 +1365,31 @@
       "status": "PENDING",
       "followup_tasks": "Regression at applicable later milestone gates",
       "planned_code_schema": "content/english; assets/specs; tests/e2e/reference",
-      "actual_code_schema": [],
-      "implementation_status": "P6_STARTED_NOT_VERIFIED",
+      "actual_code_schema": [
+        "content/english/m01/l02.json",
+        "packages/content-tools/src/authored-module.ts",
+        "infra/persistence/authored-unit.ts"
+      ],
+      "implementation_status": "PRACTICE_BOUND_NOT_ACCEPTED",
       "milestone_evidence": null,
       "ADR_or_exception": "docs/adr/adr-d19.md; no exception",
       "test_or_gate": "CHK-N-REF-P10-T02-R04",
       "applicability": "Baseline requirement within its stated scope; canonical annex controls names and eligibility.",
-      "actual_test_files": [],
+      "actual_test_files": [
+        "tests/unit/p6-authored-unit.test.ts",
+        "tests/integration/p6-module.test.ts",
+        "tests/browser/p6-module.spec.ts"
+      ],
       "actual_gate_ids": [],
-      "verified_implementation_sha": null
+      "verified_implementation_sha": null,
+      "practice_binding": {
+        "unit": "L02",
+        "source_step": 3,
+        "activity_ids": [
+          "21662c27-e43a-5b64-89ca-abb318cc8c35"
+        ],
+        "scope": "docs/p6/module-practice.md"
+      }
     },
     {
       "requirement_id": "N-REF-P10-T02-R05",
@@ -1153,15 +1412,31 @@
       "status": "PENDING",
       "followup_tasks": "Regression at applicable later milestone gates",
       "planned_code_schema": "content/english; assets/specs; tests/e2e/reference",
-      "actual_code_schema": [],
-      "implementation_status": "P6_STARTED_NOT_VERIFIED",
+      "actual_code_schema": [
+        "content/english/m01/l02.json",
+        "packages/content-tools/src/authored-module.ts",
+        "infra/persistence/authored-unit.ts"
+      ],
+      "implementation_status": "PRACTICE_BOUND_NOT_ACCEPTED",
       "milestone_evidence": null,
       "ADR_or_exception": "docs/adr/adr-d19.md; no exception",
       "test_or_gate": "CHK-N-REF-P10-T02-R05",
       "applicability": "Baseline requirement within its stated scope; canonical annex controls names and eligibility.",
-      "actual_test_files": [],
+      "actual_test_files": [
+        "tests/unit/p6-authored-unit.test.ts",
+        "tests/integration/p6-module.test.ts",
+        "tests/browser/p6-module.spec.ts"
+      ],
       "actual_gate_ids": [],
-      "verified_implementation_sha": null
+      "verified_implementation_sha": null,
+      "practice_binding": {
+        "unit": "L02",
+        "source_step": 4,
+        "activity_ids": [
+          "df725f09-6454-5c33-8393-7d1e8ea3e2d7"
+        ],
+        "scope": "docs/p6/module-practice.md"
+      }
     },
     {
       "requirement_id": "N-REF-P10-T02-R06",
@@ -1184,15 +1459,33 @@
       "status": "PENDING",
       "followup_tasks": "Regression at applicable later milestone gates",
       "planned_code_schema": "content/english; assets/specs; tests/e2e/reference",
-      "actual_code_schema": [],
-      "implementation_status": "P6_STARTED_NOT_VERIFIED",
+      "actual_code_schema": [
+        "content/english/m01/l02.json",
+        "packages/content-tools/src/authored-module.ts",
+        "infra/persistence/authored-unit.ts"
+      ],
+      "implementation_status": "PRACTICE_BOUND_NOT_ACCEPTED",
       "milestone_evidence": null,
       "ADR_or_exception": "docs/adr/adr-d19.md; no exception",
       "test_or_gate": "CHK-N-REF-P10-T02-R06",
       "applicability": "Baseline requirement within its stated scope; canonical annex controls names and eligibility.",
-      "actual_test_files": [],
+      "actual_test_files": [
+        "tests/unit/p6-authored-unit.test.ts",
+        "tests/integration/p6-module.test.ts",
+        "tests/browser/p6-module.spec.ts"
+      ],
       "actual_gate_ids": [],
-      "verified_implementation_sha": null
+      "verified_implementation_sha": null,
+      "practice_binding": {
+        "unit": "L02",
+        "source_step": 5,
+        "activity_ids": [
+          "b447e6df-8086-5dad-bd89-aaa3926e10f0",
+          "c81d9f58-5bc8-5089-ae5b-ee9e69b0f567",
+          "57e2b5b7-4373-5c1c-a615-662484d110d3"
+        ],
+        "scope": "docs/p6/module-practice.md"
+      }
     },
     {
       "requirement_id": "N-REF-P10-T02-R07",
@@ -1215,15 +1508,32 @@
       "status": "PENDING",
       "followup_tasks": "Regression at applicable later milestone gates",
       "planned_code_schema": "content/english; assets/specs; tests/e2e/reference",
-      "actual_code_schema": [],
-      "implementation_status": "P6_STARTED_NOT_VERIFIED",
+      "actual_code_schema": [
+        "content/english/m01/l02.json",
+        "packages/content-tools/src/authored-module.ts",
+        "infra/persistence/authored-unit.ts"
+      ],
+      "implementation_status": "PRACTICE_BOUND_NOT_ACCEPTED",
       "milestone_evidence": null,
       "ADR_or_exception": "docs/adr/adr-d19.md; no exception",
       "test_or_gate": "CHK-N-REF-P10-T02-R07",
       "applicability": "Baseline requirement within its stated scope; canonical annex controls names and eligibility.",
-      "actual_test_files": [],
+      "actual_test_files": [
+        "tests/unit/p6-authored-unit.test.ts",
+        "tests/integration/p6-module.test.ts",
+        "tests/browser/p6-module.spec.ts"
+      ],
       "actual_gate_ids": [],
-      "verified_implementation_sha": null
+      "verified_implementation_sha": null,
+      "practice_binding": {
+        "unit": "L02",
+        "source_step": 6,
+        "activity_ids": [
+          "e1c0a817-00d1-5247-86ce-3138f5cd4f69",
+          "bcf79054-d2de-5b84-9cc6-018aca2842ac"
+        ],
+        "scope": "docs/p6/module-practice.md"
+      }
     },
     {
       "requirement_id": "N-REF-P10-T02-R08",
@@ -1246,15 +1556,35 @@
       "status": "PENDING",
       "followup_tasks": "Regression at applicable later milestone gates",
       "planned_code_schema": "content/english; assets/specs; tests/e2e/reference",
-      "actual_code_schema": [],
-      "implementation_status": "P6_STARTED_NOT_VERIFIED",
+      "actual_code_schema": [
+        "content/english/m01/l02.json",
+        "packages/content-tools/src/authored-module.ts",
+        "infra/persistence/authored-unit.ts",
+        "packages/lesson-engine/src/evaluator.ts",
+        "tests/integration/p6-module.test.ts"
+      ],
+      "implementation_status": "PRACTICE_BOUND_NOT_ACCEPTED",
       "milestone_evidence": null,
-      "ADR_or_exception": "docs/adr/adr-d19.md; no exception",
+      "ADR_or_exception": "docs/adr/adr-p6-shared-learning-policies.md; no exception",
       "test_or_gate": "CHK-N-REF-P10-T02-R08",
       "applicability": "Baseline requirement within its stated scope; canonical annex controls names and eligibility.",
-      "actual_test_files": [],
+      "actual_test_files": [
+        "tests/unit/p6-authored-unit.test.ts",
+        "tests/integration/p6-module.test.ts",
+        "tests/browser/p6-module.spec.ts"
+      ],
       "actual_gate_ids": [],
-      "verified_implementation_sha": null
+      "verified_implementation_sha": null,
+      "practice_binding": {
+        "unit": "L02",
+        "source_step": 7,
+        "activity_ids": [
+          "e1209a54-0829-531d-be53-7c2b292beb9e",
+          "6563657c-e7a0-5aba-b944-aaf0048c0cb8",
+          "2c224544-219b-53ed-b69d-4717fc532492"
+        ],
+        "scope": "docs/p6/module-practice.md"
+      }
     },
     {
       "requirement_id": "N-REF-P10-T02-R09",
@@ -1277,15 +1607,35 @@
       "status": "PENDING",
       "followup_tasks": "Regression at applicable later milestone gates",
       "planned_code_schema": "content/english; assets/specs; tests/e2e/reference",
-      "actual_code_schema": [],
-      "implementation_status": "P6_STARTED_NOT_VERIFIED",
+      "actual_code_schema": [
+        "content/english/m01/l02.json",
+        "packages/content-tools/src/authored-module.ts",
+        "infra/persistence/authored-unit.ts",
+        "infra/persistence/transcripts.ts",
+        "infra/persistence/media.ts"
+      ],
+      "implementation_status": "PRACTICE_BOUND_NOT_ACCEPTED",
       "milestone_evidence": null,
-      "ADR_or_exception": "docs/adr/adr-d08.md; no exception",
+      "ADR_or_exception": "docs/adr/adr-p6-shared-learning-policies.md; no exception",
       "test_or_gate": "CHK-N-REF-P10-T02-R09",
       "applicability": "Baseline requirement within its stated scope; canonical annex controls names and eligibility.",
-      "actual_test_files": [],
+      "actual_test_files": [
+        "tests/unit/p6-authored-unit.test.ts",
+        "tests/integration/p6-module.test.ts",
+        "tests/browser/p6-module.spec.ts"
+      ],
       "actual_gate_ids": [],
-      "verified_implementation_sha": null
+      "verified_implementation_sha": null,
+      "practice_binding": {
+        "unit": "L02",
+        "source_step": 8,
+        "activity_ids": [
+          "f8e44ee9-af55-5b9e-af73-8766a0cd9161",
+          "82c1f7ac-8ceb-5bc5-b691-2af8691cdba7",
+          "d1888a64-e4d3-575d-aa88-2c011a1197a5"
+        ],
+        "scope": "docs/p6/module-practice.md"
+      }
     },
     {
       "requirement_id": "N-REF-P10-T02-R10",
@@ -1308,15 +1658,31 @@
       "status": "PENDING",
       "followup_tasks": "Regression at applicable later milestone gates",
       "planned_code_schema": "content/english; assets/specs; tests/e2e/reference",
-      "actual_code_schema": [],
-      "implementation_status": "P6_STARTED_NOT_VERIFIED",
+      "actual_code_schema": [
+        "content/english/m01/l02.json",
+        "packages/content-tools/src/authored-module.ts",
+        "infra/persistence/authored-unit.ts"
+      ],
+      "implementation_status": "PRACTICE_BOUND_NOT_ACCEPTED",
       "milestone_evidence": null,
       "ADR_or_exception": "docs/adr/adr-d08.md; no exception",
       "test_or_gate": "CHK-N-REF-P10-T02-R10",
       "applicability": "Baseline requirement within its stated scope; canonical annex controls names and eligibility.",
-      "actual_test_files": [],
+      "actual_test_files": [
+        "tests/unit/p6-authored-unit.test.ts",
+        "tests/integration/p6-module.test.ts",
+        "tests/browser/p6-module.spec.ts"
+      ],
       "actual_gate_ids": [],
-      "verified_implementation_sha": null
+      "verified_implementation_sha": null,
+      "practice_binding": {
+        "unit": "L02",
+        "source_step": 9,
+        "activity_ids": [
+          "c24df4cc-e41f-56fa-9753-183c099a132a"
+        ],
+        "scope": "docs/p6/module-practice.md"
+      }
     },
     {
       "requirement_id": "N-REF-P10-T02-R11",
@@ -1339,15 +1705,33 @@
       "status": "PENDING",
       "followup_tasks": "Regression at applicable later milestone gates",
       "planned_code_schema": "content/english; assets/specs; tests/e2e/reference",
-      "actual_code_schema": [],
-      "implementation_status": "P6_STARTED_NOT_VERIFIED",
+      "actual_code_schema": [
+        "content/english/m01/l02.json",
+        "packages/content-tools/src/authored-module.ts",
+        "infra/persistence/authored-unit.ts",
+        "packages/lesson-engine/src/evaluator.ts",
+        "tests/integration/p6-module.test.ts"
+      ],
+      "implementation_status": "PRACTICE_BOUND_NOT_ACCEPTED",
       "milestone_evidence": null,
-      "ADR_or_exception": "docs/adr/adr-d19.md; no exception",
+      "ADR_or_exception": "docs/adr/adr-p6-shared-learning-policies.md; no exception",
       "test_or_gate": "CHK-N-REF-P10-T02-R11",
       "applicability": "Baseline requirement within its stated scope; canonical annex controls names and eligibility.",
-      "actual_test_files": [],
+      "actual_test_files": [
+        "tests/unit/p6-authored-unit.test.ts",
+        "tests/integration/p6-module.test.ts",
+        "tests/browser/p6-module.spec.ts"
+      ],
       "actual_gate_ids": [],
-      "verified_implementation_sha": null
+      "verified_implementation_sha": null,
+      "practice_binding": {
+        "unit": "L02",
+        "source_step": 10,
+        "activity_ids": [
+          "a8fb51dc-7774-55ee-b617-6f51279effde"
+        ],
+        "scope": "docs/p6/module-practice.md"
+      }
     },
     {
       "requirement_id": "N-REF-P10-T02-R12",
@@ -1370,15 +1754,31 @@
       "status": "PENDING",
       "followup_tasks": "Regression at applicable later milestone gates",
       "planned_code_schema": "content/english; assets/specs; tests/e2e/reference",
-      "actual_code_schema": [],
-      "implementation_status": "P6_STARTED_NOT_VERIFIED",
+      "actual_code_schema": [
+        "content/english/m01/l02.json",
+        "packages/content-tools/src/authored-module.ts",
+        "infra/persistence/authored-unit.ts"
+      ],
+      "implementation_status": "PRACTICE_BOUND_NOT_ACCEPTED",
       "milestone_evidence": null,
       "ADR_or_exception": "docs/adr/adr-d06.md; no exception",
       "test_or_gate": "CHK-N-REF-P10-T02-R12",
       "applicability": "Baseline requirement within its stated scope; canonical annex controls names and eligibility.",
-      "actual_test_files": [],
+      "actual_test_files": [
+        "tests/unit/p6-authored-unit.test.ts",
+        "tests/integration/p6-module.test.ts",
+        "tests/browser/p6-module.spec.ts"
+      ],
       "actual_gate_ids": [],
-      "verified_implementation_sha": null
+      "verified_implementation_sha": null,
+      "practice_binding": {
+        "unit": "L02",
+        "source_step": 11,
+        "activity_ids": [
+          "ad74da5f-f532-5c31-80bc-bce4eff1544f"
+        ],
+        "scope": "docs/p6/module-practice.md"
+      }
     },
     {
       "requirement_id": "N-REF-P10-T02-R13",
@@ -1401,15 +1801,28 @@
       "status": "PENDING",
       "followup_tasks": "Regression at applicable later milestone gates",
       "planned_code_schema": "content/english; assets/specs; tests/e2e/reference",
-      "actual_code_schema": [],
-      "implementation_status": "P6_STARTED_NOT_VERIFIED",
+      "actual_code_schema": [
+        "apps/web/src/lesson/player.tsx",
+        "infra/persistence/lessons.ts"
+      ],
+      "implementation_status": "NATIVE_RESULT_PENDING_REVIEW",
       "milestone_evidence": null,
       "ADR_or_exception": "docs/adr/adr-d06.md; no exception",
       "test_or_gate": "CHK-N-REF-P10-T02-R13",
       "applicability": "Binding when the named optional capability is enabled; default-off/fallback restrictions always apply.",
-      "actual_test_files": [],
+      "actual_test_files": [
+        "tests/unit/p6-authored-unit.test.ts",
+        "tests/integration/p6-module.test.ts",
+        "tests/browser/p6-module.spec.ts"
+      ],
       "actual_gate_ids": [],
-      "verified_implementation_sha": null
+      "verified_implementation_sha": null,
+      "practice_binding": {
+        "unit": "L02",
+        "source_step": 12,
+        "activity_ids": [],
+        "scope": "docs/p6/module-practice.md"
+      }
     },
     {
       "requirement_id": "N-REF-P11-T01-R02",
@@ -1432,15 +1845,36 @@
       "status": "PENDING",
       "followup_tasks": "Regression at applicable later milestone gates",
       "planned_code_schema": "content/english; assets/specs; tests/e2e/reference",
-      "actual_code_schema": [],
-      "implementation_status": "P6_STARTED_NOT_VERIFIED",
+      "actual_code_schema": [
+        "content/english/m01/l03.json",
+        "packages/content-tools/src/authored-module.ts",
+        "infra/persistence/authored-unit.ts"
+      ],
+      "implementation_status": "PRACTICE_BOUND_NOT_ACCEPTED",
       "milestone_evidence": null,
       "ADR_or_exception": "docs/adr/adr-d08.md; no exception",
       "test_or_gate": "CHK-N-REF-P11-T01-R02",
       "applicability": "Baseline requirement within its stated scope; canonical annex controls names and eligibility.",
-      "actual_test_files": [],
+      "actual_test_files": [
+        "tests/unit/p6-authored-unit.test.ts",
+        "tests/integration/p6-module.test.ts",
+        "tests/browser/p6-module.spec.ts"
+      ],
       "actual_gate_ids": [],
-      "verified_implementation_sha": null
+      "verified_implementation_sha": null,
+      "practice_binding": {
+        "unit": "L03",
+        "source_step": 1,
+        "activity_ids": [
+          "01d4ea09-436b-58f0-ae84-9eca6d07c246",
+          "5ea6cdb2-2fdc-5eb2-90b7-37317432ae22",
+          "ce9b5337-a328-5d4b-ba5b-d5a0d74cdb0e",
+          "432c280f-98bf-5df9-8438-cc230eb8af50",
+          "9f8d5a91-49a5-52e7-bacf-2796ff9c4bfb",
+          "7ad125f5-2ecc-5977-a799-3d26957597fd"
+        ],
+        "scope": "docs/p6/module-practice.md"
+      }
     },
     {
       "requirement_id": "N-REF-P11-T01-R03",
@@ -1463,15 +1897,31 @@
       "status": "PENDING",
       "followup_tasks": "Regression at applicable later milestone gates",
       "planned_code_schema": "content/english; assets/specs; tests/e2e/reference",
-      "actual_code_schema": [],
-      "implementation_status": "P6_STARTED_NOT_VERIFIED",
+      "actual_code_schema": [
+        "content/english/m01/l03.json",
+        "packages/content-tools/src/authored-module.ts",
+        "infra/persistence/authored-unit.ts"
+      ],
+      "implementation_status": "PRACTICE_BOUND_NOT_ACCEPTED",
       "milestone_evidence": null,
       "ADR_or_exception": "docs/adr/adr-d08.md; no exception",
       "test_or_gate": "CHK-N-REF-P11-T01-R03",
       "applicability": "Baseline requirement within its stated scope; canonical annex controls names and eligibility.",
-      "actual_test_files": [],
+      "actual_test_files": [
+        "tests/unit/p6-authored-unit.test.ts",
+        "tests/integration/p6-module.test.ts",
+        "tests/browser/p6-module.spec.ts"
+      ],
       "actual_gate_ids": [],
-      "verified_implementation_sha": null
+      "verified_implementation_sha": null,
+      "practice_binding": {
+        "unit": "L03",
+        "source_step": 2,
+        "activity_ids": [
+          "b0221326-eda9-5acb-9cd8-4e2f56358b75"
+        ],
+        "scope": "docs/p6/module-practice.md"
+      }
     },
     {
       "requirement_id": "N-REF-P11-T01-R04",
@@ -1494,15 +1944,31 @@
       "status": "PENDING",
       "followup_tasks": "Regression at applicable later milestone gates",
       "planned_code_schema": "content/english; assets/specs; tests/e2e/reference",
-      "actual_code_schema": [],
-      "implementation_status": "P6_STARTED_NOT_VERIFIED",
+      "actual_code_schema": [
+        "content/english/m01/l03.json",
+        "packages/content-tools/src/authored-module.ts",
+        "infra/persistence/authored-unit.ts"
+      ],
+      "implementation_status": "PRACTICE_BOUND_NOT_ACCEPTED",
       "milestone_evidence": null,
       "ADR_or_exception": "docs/adr/adr-d19.md; no exception",
       "test_or_gate": "CHK-N-REF-P11-T01-R04",
       "applicability": "Baseline requirement within its stated scope; canonical annex controls names and eligibility.",
-      "actual_test_files": [],
+      "actual_test_files": [
+        "tests/unit/p6-authored-unit.test.ts",
+        "tests/integration/p6-module.test.ts",
+        "tests/browser/p6-module.spec.ts"
+      ],
       "actual_gate_ids": [],
-      "verified_implementation_sha": null
+      "verified_implementation_sha": null,
+      "practice_binding": {
+        "unit": "L03",
+        "source_step": 3,
+        "activity_ids": [
+          "15a453a2-dcae-586d-948e-d3340cc611fd"
+        ],
+        "scope": "docs/p6/module-practice.md"
+      }
     },
     {
       "requirement_id": "N-REF-P11-T01-R05",
@@ -1525,15 +1991,32 @@
       "status": "PENDING",
       "followup_tasks": "Regression at applicable later milestone gates",
       "planned_code_schema": "content/english; assets/specs; tests/e2e/reference",
-      "actual_code_schema": [],
-      "implementation_status": "P6_STARTED_NOT_VERIFIED",
+      "actual_code_schema": [
+        "content/english/m01/l03.json",
+        "packages/content-tools/src/authored-module.ts",
+        "infra/persistence/authored-unit.ts"
+      ],
+      "implementation_status": "PRACTICE_BOUND_NOT_ACCEPTED",
       "milestone_evidence": null,
       "ADR_or_exception": "docs/adr/adr-d19.md; no exception",
       "test_or_gate": "CHK-N-REF-P11-T01-R05",
       "applicability": "Baseline requirement within its stated scope; canonical annex controls names and eligibility.",
-      "actual_test_files": [],
+      "actual_test_files": [
+        "tests/unit/p6-authored-unit.test.ts",
+        "tests/integration/p6-module.test.ts",
+        "tests/browser/p6-module.spec.ts"
+      ],
       "actual_gate_ids": [],
-      "verified_implementation_sha": null
+      "verified_implementation_sha": null,
+      "practice_binding": {
+        "unit": "L03",
+        "source_step": 4,
+        "activity_ids": [
+          "1a3fe6db-15b6-5f56-8202-2e7ad17b4a38",
+          "0889791e-57be-5eb5-a0c4-f53f78280d5f"
+        ],
+        "scope": "docs/p6/module-practice.md"
+      }
     },
     {
       "requirement_id": "N-REF-P11-T01-R06",
@@ -1556,15 +2039,31 @@
       "status": "PENDING",
       "followup_tasks": "Regression at applicable later milestone gates",
       "planned_code_schema": "content/english; assets/specs; tests/e2e/reference",
-      "actual_code_schema": [],
-      "implementation_status": "P6_STARTED_NOT_VERIFIED",
+      "actual_code_schema": [
+        "content/english/m01/l03.json",
+        "packages/content-tools/src/authored-module.ts",
+        "infra/persistence/authored-unit.ts"
+      ],
+      "implementation_status": "PRACTICE_BOUND_NOT_ACCEPTED",
       "milestone_evidence": null,
       "ADR_or_exception": "docs/adr/adr-d08.md; no exception",
       "test_or_gate": "CHK-N-REF-P11-T01-R06",
       "applicability": "Baseline requirement within its stated scope; canonical annex controls names and eligibility.",
-      "actual_test_files": [],
+      "actual_test_files": [
+        "tests/unit/p6-authored-unit.test.ts",
+        "tests/integration/p6-module.test.ts",
+        "tests/browser/p6-module.spec.ts"
+      ],
       "actual_gate_ids": [],
-      "verified_implementation_sha": null
+      "verified_implementation_sha": null,
+      "practice_binding": {
+        "unit": "L03",
+        "source_step": 5,
+        "activity_ids": [
+          "e2ba43fd-f84f-5255-b60e-7cd0c14ff482"
+        ],
+        "scope": "docs/p6/module-practice.md"
+      }
     },
     {
       "requirement_id": "N-REF-P11-T01-R07",
@@ -1587,15 +2086,35 @@
       "status": "PENDING",
       "followup_tasks": "Regression at applicable later milestone gates",
       "planned_code_schema": "content/english; assets/specs; tests/e2e/reference",
-      "actual_code_schema": [],
-      "implementation_status": "P6_STARTED_NOT_VERIFIED",
+      "actual_code_schema": [
+        "content/english/m01/l03.json",
+        "packages/content-tools/src/authored-module.ts",
+        "infra/persistence/authored-unit.ts",
+        "infra/persistence/transcripts.ts",
+        "infra/persistence/media.ts"
+      ],
+      "implementation_status": "PRACTICE_BOUND_NOT_ACCEPTED",
       "milestone_evidence": null,
-      "ADR_or_exception": "docs/adr/adr-d19.md; no exception",
+      "ADR_or_exception": "docs/adr/adr-p6-shared-learning-policies.md; no exception",
       "test_or_gate": "CHK-N-REF-P11-T01-R07",
       "applicability": "Baseline requirement within its stated scope; canonical annex controls names and eligibility.",
-      "actual_test_files": [],
+      "actual_test_files": [
+        "tests/unit/p6-authored-unit.test.ts",
+        "tests/integration/p6-module.test.ts",
+        "tests/browser/p6-module.spec.ts"
+      ],
       "actual_gate_ids": [],
-      "verified_implementation_sha": null
+      "verified_implementation_sha": null,
+      "practice_binding": {
+        "unit": "L03",
+        "source_step": 6,
+        "activity_ids": [
+          "487ad28e-99e7-5eb1-bea9-f47c97995290",
+          "b2fcf9d4-1c75-582e-8032-8f3f7d0dd2a4",
+          "b4605921-4538-5b27-aa29-43afe2e68163"
+        ],
+        "scope": "docs/p6/module-practice.md"
+      }
     },
     {
       "requirement_id": "N-REF-P11-T01-R08",
@@ -1618,15 +2137,36 @@
       "status": "PENDING",
       "followup_tasks": "Regression at applicable later milestone gates",
       "planned_code_schema": "content/english; assets/specs; tests/e2e/reference",
-      "actual_code_schema": [],
-      "implementation_status": "P6_STARTED_NOT_VERIFIED",
+      "actual_code_schema": [
+        "content/english/m01/l03.json",
+        "packages/content-tools/src/authored-module.ts",
+        "infra/persistence/authored-unit.ts"
+      ],
+      "implementation_status": "PRACTICE_BOUND_NOT_ACCEPTED",
       "milestone_evidence": null,
       "ADR_or_exception": "docs/adr/adr-d19.md; no exception",
       "test_or_gate": "CHK-N-REF-P11-T01-R08",
       "applicability": "Baseline requirement within its stated scope; canonical annex controls names and eligibility.",
-      "actual_test_files": [],
+      "actual_test_files": [
+        "tests/unit/p6-authored-unit.test.ts",
+        "tests/integration/p6-module.test.ts",
+        "tests/browser/p6-module.spec.ts"
+      ],
       "actual_gate_ids": [],
-      "verified_implementation_sha": null
+      "verified_implementation_sha": null,
+      "practice_binding": {
+        "unit": "L03",
+        "source_step": 7,
+        "activity_ids": [
+          "c21f4428-02da-5e52-80aa-a7cc2ece1bf1",
+          "36958896-d9b3-53c0-979f-b908f4e81c98",
+          "f1e41ac2-1d53-5036-81ce-823192cfb307",
+          "442eff15-971c-5a9d-9985-88458031ae6b",
+          "166d33ba-99f4-5d9e-9add-d03336755627",
+          "5da4a0b4-82aa-5094-89db-e745ce705f5b"
+        ],
+        "scope": "docs/p6/module-practice.md"
+      }
     },
     {
       "requirement_id": "N-REF-P11-T01-R09",
@@ -1649,15 +2189,33 @@
       "status": "PENDING",
       "followup_tasks": "Regression at applicable later milestone gates",
       "planned_code_schema": "content/english; assets/specs; tests/e2e/reference",
-      "actual_code_schema": [],
-      "implementation_status": "P6_STARTED_NOT_VERIFIED",
+      "actual_code_schema": [
+        "content/english/m01/l03.json",
+        "packages/content-tools/src/authored-module.ts",
+        "infra/persistence/authored-unit.ts",
+        "infra/persistence/transcripts.ts",
+        "infra/persistence/media.ts"
+      ],
+      "implementation_status": "PRACTICE_BOUND_NOT_ACCEPTED",
       "milestone_evidence": null,
-      "ADR_or_exception": "docs/adr/adr-d08.md; no exception",
+      "ADR_or_exception": "docs/adr/adr-p6-shared-learning-policies.md; no exception",
       "test_or_gate": "CHK-N-REF-P11-T01-R09",
       "applicability": "Baseline requirement within its stated scope; canonical annex controls names and eligibility.",
-      "actual_test_files": [],
+      "actual_test_files": [
+        "tests/unit/p6-authored-unit.test.ts",
+        "tests/integration/p6-module.test.ts",
+        "tests/browser/p6-module.spec.ts"
+      ],
       "actual_gate_ids": [],
-      "verified_implementation_sha": null
+      "verified_implementation_sha": null,
+      "practice_binding": {
+        "unit": "L03",
+        "source_step": 8,
+        "activity_ids": [
+          "a94de8cb-0f9a-5161-bfb0-f1336d69c6cd"
+        ],
+        "scope": "docs/p6/module-practice.md"
+      }
     },
     {
       "requirement_id": "N-REF-P11-T01-R10",
@@ -1680,15 +2238,31 @@
       "status": "PENDING",
       "followup_tasks": "Regression at applicable later milestone gates",
       "planned_code_schema": "content/english; assets/specs; tests/e2e/reference",
-      "actual_code_schema": [],
-      "implementation_status": "P6_STARTED_NOT_VERIFIED",
+      "actual_code_schema": [
+        "content/english/m01/l03.json",
+        "packages/content-tools/src/authored-module.ts",
+        "infra/persistence/authored-unit.ts"
+      ],
+      "implementation_status": "PRACTICE_BOUND_NOT_ACCEPTED",
       "milestone_evidence": null,
       "ADR_or_exception": "docs/adr/adr-d19.md; no exception",
       "test_or_gate": "CHK-N-REF-P11-T01-R10",
       "applicability": "Baseline requirement within its stated scope; canonical annex controls names and eligibility.",
-      "actual_test_files": [],
+      "actual_test_files": [
+        "tests/unit/p6-authored-unit.test.ts",
+        "tests/integration/p6-module.test.ts",
+        "tests/browser/p6-module.spec.ts"
+      ],
       "actual_gate_ids": [],
-      "verified_implementation_sha": null
+      "verified_implementation_sha": null,
+      "practice_binding": {
+        "unit": "L03",
+        "source_step": 9,
+        "activity_ids": [
+          "83dc55c5-54a0-51cb-8955-030636dd9bde"
+        ],
+        "scope": "docs/p6/module-practice.md"
+      }
     },
     {
       "requirement_id": "N-REF-P11-T01-R11",
@@ -1711,15 +2285,31 @@
       "status": "PENDING",
       "followup_tasks": "Regression at applicable later milestone gates",
       "planned_code_schema": "content/english; assets/specs; tests/e2e/reference",
-      "actual_code_schema": [],
-      "implementation_status": "P6_STARTED_NOT_VERIFIED",
+      "actual_code_schema": [
+        "content/english/m01/l03.json",
+        "packages/content-tools/src/authored-module.ts",
+        "infra/persistence/authored-unit.ts"
+      ],
+      "implementation_status": "PRACTICE_BOUND_NOT_ACCEPTED",
       "milestone_evidence": null,
       "ADR_or_exception": "docs/adr/adr-d06.md; no exception",
       "test_or_gate": "CHK-N-REF-P11-T01-R11",
       "applicability": "Baseline requirement within its stated scope; canonical annex controls names and eligibility.",
-      "actual_test_files": [],
+      "actual_test_files": [
+        "tests/unit/p6-authored-unit.test.ts",
+        "tests/integration/p6-module.test.ts",
+        "tests/browser/p6-module.spec.ts"
+      ],
       "actual_gate_ids": [],
-      "verified_implementation_sha": null
+      "verified_implementation_sha": null,
+      "practice_binding": {
+        "unit": "L03",
+        "source_step": 10,
+        "activity_ids": [
+          "d6b2cc5e-e813-5e7c-87ff-68a0731aefe3"
+        ],
+        "scope": "docs/p6/module-practice.md"
+      }
     },
     {
       "requirement_id": "N-REF-P11-T01-R12",
@@ -1742,15 +2332,31 @@
       "status": "PENDING",
       "followup_tasks": "Regression at applicable later milestone gates",
       "planned_code_schema": "content/english; assets/specs; tests/e2e/reference",
-      "actual_code_schema": [],
-      "implementation_status": "P6_STARTED_NOT_VERIFIED",
+      "actual_code_schema": [
+        "content/english/m01/l03.json",
+        "packages/content-tools/src/authored-module.ts",
+        "infra/persistence/authored-unit.ts"
+      ],
+      "implementation_status": "PRACTICE_BOUND_NOT_ACCEPTED",
       "milestone_evidence": null,
       "ADR_or_exception": "docs/adr/adr-d19.md; no exception",
       "test_or_gate": "CHK-N-REF-P11-T01-R12",
       "applicability": "Baseline requirement within its stated scope; canonical annex controls names and eligibility.",
-      "actual_test_files": [],
+      "actual_test_files": [
+        "tests/unit/p6-authored-unit.test.ts",
+        "tests/integration/p6-module.test.ts",
+        "tests/browser/p6-module.spec.ts"
+      ],
       "actual_gate_ids": [],
-      "verified_implementation_sha": null
+      "verified_implementation_sha": null,
+      "practice_binding": {
+        "unit": "L03",
+        "source_step": 11,
+        "activity_ids": [
+          "cba9828f-d295-501b-b5c5-12396ffc5249"
+        ],
+        "scope": "docs/p6/module-practice.md"
+      }
     },
     {
       "requirement_id": "N-REF-P11-T01-R13",
@@ -1773,15 +2379,28 @@
       "status": "PENDING",
       "followup_tasks": "Regression at applicable later milestone gates",
       "planned_code_schema": "content/english; assets/specs; tests/e2e/reference",
-      "actual_code_schema": [],
-      "implementation_status": "P6_STARTED_NOT_VERIFIED",
+      "actual_code_schema": [
+        "apps/web/src/lesson/player.tsx",
+        "infra/persistence/lessons.ts"
+      ],
+      "implementation_status": "NATIVE_RESULT_PENDING_REVIEW",
       "milestone_evidence": null,
       "ADR_or_exception": "docs/adr/adr-d06.md; no exception",
       "test_or_gate": "CHK-N-REF-P11-T01-R13",
       "applicability": "Baseline requirement within its stated scope; canonical annex controls names and eligibility.",
-      "actual_test_files": [],
+      "actual_test_files": [
+        "tests/unit/p6-authored-unit.test.ts",
+        "tests/integration/p6-module.test.ts",
+        "tests/browser/p6-module.spec.ts"
+      ],
       "actual_gate_ids": [],
-      "verified_implementation_sha": null
+      "verified_implementation_sha": null,
+      "practice_binding": {
+        "unit": "L03",
+        "source_step": 12,
+        "activity_ids": [],
+        "scope": "docs/p6/module-practice.md"
+      }
     },
     {
       "requirement_id": "N-REF-P11-T02-R02",
@@ -1804,15 +2423,34 @@
       "status": "PENDING",
       "followup_tasks": "Regression at applicable later milestone gates",
       "planned_code_schema": "content/english; assets/specs; tests/e2e/reference",
-      "actual_code_schema": [],
-      "implementation_status": "P6_STARTED_NOT_VERIFIED",
+      "actual_code_schema": [
+        "content/english/m01/l04.json",
+        "packages/content-tools/src/authored-module.ts",
+        "infra/persistence/authored-unit.ts"
+      ],
+      "implementation_status": "PRACTICE_BOUND_NOT_ACCEPTED",
       "milestone_evidence": null,
       "ADR_or_exception": "docs/adr/adr-d19.md; no exception",
       "test_or_gate": "CHK-N-REF-P11-T02-R02",
       "applicability": "Baseline requirement within its stated scope; canonical annex controls names and eligibility.",
-      "actual_test_files": [],
+      "actual_test_files": [
+        "tests/unit/p6-authored-unit.test.ts",
+        "tests/integration/p6-module.test.ts",
+        "tests/browser/p6-module.spec.ts"
+      ],
       "actual_gate_ids": [],
-      "verified_implementation_sha": null
+      "verified_implementation_sha": null,
+      "practice_binding": {
+        "unit": "L04",
+        "source_step": 1,
+        "activity_ids": [
+          "50a5825b-cdb0-5ec9-820c-974afbfe1877",
+          "4c272e3e-0500-5d28-83bf-ff43d786ef95",
+          "6c79fc07-0d52-5172-8ae4-157798d927f2",
+          "8dca5bf3-95f6-5272-9f50-8b337160e974"
+        ],
+        "scope": "docs/p6/module-practice.md"
+      }
     },
     {
       "requirement_id": "N-REF-P11-T02-R03",
@@ -1835,15 +2473,33 @@
       "status": "PENDING",
       "followup_tasks": "Regression at applicable later milestone gates",
       "planned_code_schema": "content/english; assets/specs; tests/e2e/reference",
-      "actual_code_schema": [],
-      "implementation_status": "P6_STARTED_NOT_VERIFIED",
+      "actual_code_schema": [
+        "content/english/m01/l04.json",
+        "packages/content-tools/src/authored-module.ts",
+        "infra/persistence/authored-unit.ts",
+        "infra/persistence/transcripts.ts",
+        "infra/persistence/media.ts"
+      ],
+      "implementation_status": "PRACTICE_BOUND_NOT_ACCEPTED",
       "milestone_evidence": null,
-      "ADR_or_exception": "docs/adr/adr-d19.md; no exception",
+      "ADR_or_exception": "docs/adr/adr-p6-shared-learning-policies.md; no exception",
       "test_or_gate": "CHK-N-REF-P11-T02-R03",
       "applicability": "Baseline requirement within its stated scope; canonical annex controls names and eligibility.",
-      "actual_test_files": [],
+      "actual_test_files": [
+        "tests/unit/p6-authored-unit.test.ts",
+        "tests/integration/p6-module.test.ts",
+        "tests/browser/p6-module.spec.ts"
+      ],
       "actual_gate_ids": [],
-      "verified_implementation_sha": null
+      "verified_implementation_sha": null,
+      "practice_binding": {
+        "unit": "L04",
+        "source_step": 2,
+        "activity_ids": [
+          "83d75e76-09b5-5f5c-a12e-3daa77b2dddd"
+        ],
+        "scope": "docs/p6/module-practice.md"
+      }
     },
     {
       "requirement_id": "N-REF-P11-T02-R04",
@@ -1866,15 +2522,31 @@
       "status": "PENDING",
       "followup_tasks": "Regression at applicable later milestone gates",
       "planned_code_schema": "content/english; assets/specs; tests/e2e/reference",
-      "actual_code_schema": [],
-      "implementation_status": "P6_STARTED_NOT_VERIFIED",
+      "actual_code_schema": [
+        "content/english/m01/l04.json",
+        "packages/content-tools/src/authored-module.ts",
+        "infra/persistence/authored-unit.ts"
+      ],
+      "implementation_status": "PRACTICE_BOUND_NOT_ACCEPTED",
       "milestone_evidence": null,
       "ADR_or_exception": "docs/adr/adr-d04.md; no exception",
       "test_or_gate": "CHK-N-REF-P11-T02-R04",
       "applicability": "Baseline requirement within its stated scope; canonical annex controls names and eligibility.",
-      "actual_test_files": [],
+      "actual_test_files": [
+        "tests/unit/p6-authored-unit.test.ts",
+        "tests/integration/p6-module.test.ts",
+        "tests/browser/p6-module.spec.ts"
+      ],
       "actual_gate_ids": [],
-      "verified_implementation_sha": null
+      "verified_implementation_sha": null,
+      "practice_binding": {
+        "unit": "L04",
+        "source_step": 3,
+        "activity_ids": [
+          "0fb8408b-217c-5bb8-8008-5f4765e83d25"
+        ],
+        "scope": "docs/p6/module-practice.md"
+      }
     },
     {
       "requirement_id": "N-REF-P11-T02-R05",
@@ -1897,15 +2569,32 @@
       "status": "PENDING",
       "followup_tasks": "Regression at applicable later milestone gates",
       "planned_code_schema": "content/english; assets/specs; tests/e2e/reference",
-      "actual_code_schema": [],
-      "implementation_status": "P6_STARTED_NOT_VERIFIED",
+      "actual_code_schema": [
+        "content/english/m01/l04.json",
+        "packages/content-tools/src/authored-module.ts",
+        "infra/persistence/authored-unit.ts"
+      ],
+      "implementation_status": "PRACTICE_BOUND_NOT_ACCEPTED",
       "milestone_evidence": null,
       "ADR_or_exception": "docs/adr/adr-d08.md; no exception",
       "test_or_gate": "CHK-N-REF-P11-T02-R05",
       "applicability": "Baseline requirement within its stated scope; canonical annex controls names and eligibility.",
-      "actual_test_files": [],
+      "actual_test_files": [
+        "tests/unit/p6-authored-unit.test.ts",
+        "tests/integration/p6-module.test.ts",
+        "tests/browser/p6-module.spec.ts"
+      ],
       "actual_gate_ids": [],
-      "verified_implementation_sha": null
+      "verified_implementation_sha": null,
+      "practice_binding": {
+        "unit": "L04",
+        "source_step": 4,
+        "activity_ids": [
+          "fbca1295-4ca0-5778-b3b3-501e48fe9473",
+          "723c75cd-0da3-50ea-bf53-ca376c1d7976"
+        ],
+        "scope": "docs/p6/module-practice.md"
+      }
     },
     {
       "requirement_id": "N-REF-P11-T02-R06",
@@ -1928,15 +2617,32 @@
       "status": "PENDING",
       "followup_tasks": "Regression at applicable later milestone gates",
       "planned_code_schema": "content/english; assets/specs; tests/e2e/reference",
-      "actual_code_schema": [],
-      "implementation_status": "P6_STARTED_NOT_VERIFIED",
+      "actual_code_schema": [
+        "content/english/m01/l04.json",
+        "packages/content-tools/src/authored-module.ts",
+        "infra/persistence/authored-unit.ts"
+      ],
+      "implementation_status": "PRACTICE_BOUND_NOT_ACCEPTED",
       "milestone_evidence": null,
       "ADR_or_exception": "docs/adr/adr-d19.md; no exception",
       "test_or_gate": "CHK-N-REF-P11-T02-R06",
       "applicability": "Baseline requirement within its stated scope; canonical annex controls names and eligibility.",
-      "actual_test_files": [],
+      "actual_test_files": [
+        "tests/unit/p6-authored-unit.test.ts",
+        "tests/integration/p6-module.test.ts",
+        "tests/browser/p6-module.spec.ts"
+      ],
       "actual_gate_ids": [],
-      "verified_implementation_sha": null
+      "verified_implementation_sha": null,
+      "practice_binding": {
+        "unit": "L04",
+        "source_step": 5,
+        "activity_ids": [
+          "e55c347a-4de1-5fe0-8bd7-8cbcfe504eb1",
+          "e318d4e9-6199-59cd-907f-c310a03c264e"
+        ],
+        "scope": "docs/p6/module-practice.md"
+      }
     },
     {
       "requirement_id": "N-REF-P12-T01-R02",
@@ -1959,15 +2665,31 @@
       "status": "PENDING",
       "followup_tasks": "Regression at applicable later milestone gates",
       "planned_code_schema": "content/english; assets/specs; tests/e2e/reference",
-      "actual_code_schema": [],
-      "implementation_status": "P6_STARTED_NOT_VERIFIED",
+      "actual_code_schema": [
+        "content/english/m01/l04.json",
+        "packages/content-tools/src/authored-module.ts",
+        "infra/persistence/authored-unit.ts"
+      ],
+      "implementation_status": "PRACTICE_BOUND_NOT_ACCEPTED",
       "milestone_evidence": null,
       "ADR_or_exception": "docs/adr/adr-d06.md; no exception",
       "test_or_gate": "CHK-N-REF-P12-T01-R02",
       "applicability": "Baseline requirement within its stated scope; canonical annex controls names and eligibility.",
-      "actual_test_files": [],
+      "actual_test_files": [
+        "tests/unit/p6-authored-unit.test.ts",
+        "tests/integration/p6-module.test.ts",
+        "tests/browser/p6-module.spec.ts"
+      ],
       "actual_gate_ids": [],
-      "verified_implementation_sha": null
+      "verified_implementation_sha": null,
+      "practice_binding": {
+        "unit": "L04",
+        "source_step": 6,
+        "activity_ids": [
+          "0176f99c-aaa5-5bba-ad1e-9b84ad2298c7"
+        ],
+        "scope": "docs/p6/module-practice.md"
+      }
     },
     {
       "requirement_id": "N-REF-P12-T01-R03",
@@ -1990,15 +2712,33 @@
       "status": "PENDING",
       "followup_tasks": "Regression at applicable later milestone gates",
       "planned_code_schema": "content/english; assets/specs; tests/e2e/reference",
-      "actual_code_schema": [],
-      "implementation_status": "P6_STARTED_NOT_VERIFIED",
+      "actual_code_schema": [
+        "content/english/m01/l04.json",
+        "packages/content-tools/src/authored-module.ts",
+        "infra/persistence/authored-unit.ts"
+      ],
+      "implementation_status": "PRACTICE_BOUND_NOT_ACCEPTED",
       "milestone_evidence": null,
       "ADR_or_exception": "docs/adr/adr-d06.md; no exception",
       "test_or_gate": "CHK-N-REF-P12-T01-R03",
       "applicability": "Baseline requirement within its stated scope; canonical annex controls names and eligibility.",
-      "actual_test_files": [],
+      "actual_test_files": [
+        "tests/unit/p6-authored-unit.test.ts",
+        "tests/integration/p6-module.test.ts",
+        "tests/browser/p6-module.spec.ts"
+      ],
       "actual_gate_ids": [],
-      "verified_implementation_sha": null
+      "verified_implementation_sha": null,
+      "practice_binding": {
+        "unit": "L04",
+        "source_step": 7,
+        "activity_ids": [
+          "032bc564-96e8-53cd-9cca-99d33e8d02fb",
+          "9ec9fe2d-9a1d-53c1-9f59-87e8afc46773",
+          "70c195cb-e679-5bc5-9732-6b881f16484b"
+        ],
+        "scope": "docs/p6/module-practice.md"
+      }
     },
     {
       "requirement_id": "N-REF-P12-T01-R04",
@@ -2021,15 +2761,33 @@
       "status": "PENDING",
       "followup_tasks": "Regression at applicable later milestone gates",
       "planned_code_schema": "content/english; assets/specs; tests/e2e/reference",
-      "actual_code_schema": [],
-      "implementation_status": "P6_STARTED_NOT_VERIFIED",
+      "actual_code_schema": [
+        "content/english/m01/l04.json",
+        "packages/content-tools/src/authored-module.ts",
+        "infra/persistence/authored-unit.ts"
+      ],
+      "implementation_status": "PRACTICE_BOUND_NOT_ACCEPTED",
       "milestone_evidence": null,
       "ADR_or_exception": "docs/adr/adr-d19.md; no exception",
       "test_or_gate": "CHK-N-REF-P12-T01-R04",
       "applicability": "Baseline requirement within its stated scope; canonical annex controls names and eligibility.",
-      "actual_test_files": [],
+      "actual_test_files": [
+        "tests/unit/p6-authored-unit.test.ts",
+        "tests/integration/p6-module.test.ts",
+        "tests/browser/p6-module.spec.ts"
+      ],
       "actual_gate_ids": [],
-      "verified_implementation_sha": null
+      "verified_implementation_sha": null,
+      "practice_binding": {
+        "unit": "L04",
+        "source_step": 8,
+        "activity_ids": [
+          "d10b6b4c-b66e-58c8-934e-f2d48c90639d",
+          "89365442-9479-526c-9a9a-019d9b1e4f9c",
+          "21e31d4e-de40-5af8-8573-8023ce662cb6"
+        ],
+        "scope": "docs/p6/module-practice.md"
+      }
     },
     {
       "requirement_id": "N-REF-P12-T01-R05",
@@ -2052,15 +2810,31 @@
       "status": "PENDING",
       "followup_tasks": "Regression at applicable later milestone gates",
       "planned_code_schema": "content/english; assets/specs; tests/e2e/reference",
-      "actual_code_schema": [],
-      "implementation_status": "P6_STARTED_NOT_VERIFIED",
+      "actual_code_schema": [
+        "content/english/m01/l04.json",
+        "packages/content-tools/src/authored-module.ts",
+        "infra/persistence/authored-unit.ts"
+      ],
+      "implementation_status": "PRACTICE_BOUND_NOT_ACCEPTED",
       "milestone_evidence": null,
       "ADR_or_exception": "docs/adr/adr-d08.md; no exception",
       "test_or_gate": "CHK-N-REF-P12-T01-R05",
       "applicability": "Binding when the named optional capability is enabled; default-off/fallback restrictions always apply.",
-      "actual_test_files": [],
+      "actual_test_files": [
+        "tests/unit/p6-authored-unit.test.ts",
+        "tests/integration/p6-module.test.ts",
+        "tests/browser/p6-module.spec.ts"
+      ],
       "actual_gate_ids": [],
-      "verified_implementation_sha": null
+      "verified_implementation_sha": null,
+      "practice_binding": {
+        "unit": "L04",
+        "source_step": 9,
+        "activity_ids": [
+          "5a893a3b-53d1-5c5a-b692-1faec8486349"
+        ],
+        "scope": "docs/p6/module-practice.md"
+      }
     },
     {
       "requirement_id": "N-REF-P12-T01-R06",
@@ -2083,15 +2857,31 @@
       "status": "PENDING",
       "followup_tasks": "Regression at applicable later milestone gates",
       "planned_code_schema": "content/english; assets/specs; tests/e2e/reference",
-      "actual_code_schema": [],
-      "implementation_status": "P6_STARTED_NOT_VERIFIED",
+      "actual_code_schema": [
+        "content/english/m01/l04.json",
+        "packages/content-tools/src/authored-module.ts",
+        "infra/persistence/authored-unit.ts"
+      ],
+      "implementation_status": "PRACTICE_BOUND_NOT_ACCEPTED",
       "milestone_evidence": null,
       "ADR_or_exception": "docs/adr/adr-d19.md; no exception",
       "test_or_gate": "CHK-N-REF-P12-T01-R06",
       "applicability": "Baseline requirement within its stated scope; canonical annex controls names and eligibility.",
-      "actual_test_files": [],
+      "actual_test_files": [
+        "tests/unit/p6-authored-unit.test.ts",
+        "tests/integration/p6-module.test.ts",
+        "tests/browser/p6-module.spec.ts"
+      ],
       "actual_gate_ids": [],
-      "verified_implementation_sha": null
+      "verified_implementation_sha": null,
+      "practice_binding": {
+        "unit": "L04",
+        "source_step": 10,
+        "activity_ids": [
+          "67b99783-04ce-5fdd-be9d-59c6f31da192"
+        ],
+        "scope": "docs/p6/module-practice.md"
+      }
     },
     {
       "requirement_id": "N-REF-P12-T01-R07",
@@ -2114,15 +2904,31 @@
       "status": "PENDING",
       "followup_tasks": "Regression at applicable later milestone gates",
       "planned_code_schema": "content/english; assets/specs; tests/e2e/reference",
-      "actual_code_schema": [],
-      "implementation_status": "P6_STARTED_NOT_VERIFIED",
+      "actual_code_schema": [
+        "content/english/m01/l04.json",
+        "packages/content-tools/src/authored-module.ts",
+        "infra/persistence/authored-unit.ts"
+      ],
+      "implementation_status": "PRACTICE_BOUND_NOT_ACCEPTED",
       "milestone_evidence": null,
       "ADR_or_exception": "docs/adr/adr-d19.md; no exception",
       "test_or_gate": "CHK-N-REF-P12-T01-R07",
       "applicability": "Baseline requirement within its stated scope; canonical annex controls names and eligibility.",
-      "actual_test_files": [],
+      "actual_test_files": [
+        "tests/unit/p6-authored-unit.test.ts",
+        "tests/integration/p6-module.test.ts",
+        "tests/browser/p6-module.spec.ts"
+      ],
       "actual_gate_ids": [],
-      "verified_implementation_sha": null
+      "verified_implementation_sha": null,
+      "practice_binding": {
+        "unit": "L04",
+        "source_step": 11,
+        "activity_ids": [
+          "940cc7f2-1acb-58ae-836c-2ffb99fb51a1"
+        ],
+        "scope": "docs/p6/module-practice.md"
+      }
     },
     {
       "requirement_id": "N-REF-P12-T01-R08",
@@ -2145,15 +2951,28 @@
       "status": "PENDING",
       "followup_tasks": "Regression at applicable later milestone gates",
       "planned_code_schema": "content/english; assets/specs; tests/e2e/reference",
-      "actual_code_schema": [],
-      "implementation_status": "P6_STARTED_NOT_VERIFIED",
+      "actual_code_schema": [
+        "apps/web/src/lesson/player.tsx",
+        "infra/persistence/lessons.ts"
+      ],
+      "implementation_status": "NATIVE_RESULT_PENDING_REVIEW",
       "milestone_evidence": null,
       "ADR_or_exception": "docs/adr/adr-d06.md; no exception",
       "test_or_gate": "CHK-N-REF-P12-T01-R08",
       "applicability": "Baseline requirement within its stated scope; canonical annex controls names and eligibility.",
-      "actual_test_files": [],
+      "actual_test_files": [
+        "tests/unit/p6-authored-unit.test.ts",
+        "tests/integration/p6-module.test.ts",
+        "tests/browser/p6-module.spec.ts"
+      ],
       "actual_gate_ids": [],
-      "verified_implementation_sha": null
+      "verified_implementation_sha": null,
+      "practice_binding": {
+        "unit": "L04",
+        "source_step": 12,
+        "activity_ids": [],
+        "scope": "docs/p6/module-practice.md"
+      }
     },
     {
       "requirement_id": "N-REF-P12-T02-R02",
@@ -2176,15 +2995,36 @@
       "status": "PENDING",
       "followup_tasks": "Regression at applicable later milestone gates",
       "planned_code_schema": "content/english; assets/specs; tests/e2e/reference",
-      "actual_code_schema": [],
-      "implementation_status": "P6_STARTED_NOT_VERIFIED",
+      "actual_code_schema": [
+        "content/english/m01/r01.json",
+        "packages/content-tools/src/authored-module.ts",
+        "infra/persistence/authored-unit.ts"
+      ],
+      "implementation_status": "PRACTICE_BOUND_NOT_ACCEPTED",
       "milestone_evidence": null,
       "ADR_or_exception": "docs/adr/adr-d19.md; no exception",
       "test_or_gate": "CHK-N-REF-P12-T02-R02",
       "applicability": "Baseline requirement within its stated scope; canonical annex controls names and eligibility.",
-      "actual_test_files": [],
+      "actual_test_files": [
+        "tests/unit/p6-authored-unit.test.ts",
+        "tests/integration/p6-module.test.ts",
+        "tests/browser/p6-module.spec.ts"
+      ],
       "actual_gate_ids": [],
-      "verified_implementation_sha": null
+      "verified_implementation_sha": null,
+      "practice_binding": {
+        "unit": "R01",
+        "source_step": 1,
+        "activity_ids": [
+          "7fe101a9-4e59-5a36-9476-ba4a6a227f5f",
+          "26ef87bf-8d7e-59cb-be2a-035457bf7435",
+          "34a3f95a-2190-5623-9d9a-2412488105d7",
+          "1888d6d6-fe12-502d-b648-2374bec69fd6",
+          "6946e825-95f0-5b26-93ec-1fef3b1676cb",
+          "4b04f71f-0ca7-5eee-b518-89646b161103"
+        ],
+        "scope": "docs/p6/module-practice.md"
+      }
     },
     {
       "requirement_id": "N-REF-P12-T02-R03",
@@ -2207,15 +3047,33 @@
       "status": "PENDING",
       "followup_tasks": "Regression at applicable later milestone gates",
       "planned_code_schema": "content/english; assets/specs; tests/e2e/reference",
-      "actual_code_schema": [],
-      "implementation_status": "P6_STARTED_NOT_VERIFIED",
+      "actual_code_schema": [
+        "content/english/m01/r01.json",
+        "packages/content-tools/src/authored-module.ts",
+        "infra/persistence/authored-unit.ts",
+        "infra/persistence/transcripts.ts",
+        "infra/persistence/media.ts"
+      ],
+      "implementation_status": "PRACTICE_BOUND_NOT_ACCEPTED",
       "milestone_evidence": null,
-      "ADR_or_exception": "docs/adr/adr-d19.md; no exception",
+      "ADR_or_exception": "docs/adr/adr-p6-shared-learning-policies.md; no exception",
       "test_or_gate": "CHK-N-REF-P12-T02-R03",
       "applicability": "Baseline requirement within its stated scope; canonical annex controls names and eligibility.",
-      "actual_test_files": [],
+      "actual_test_files": [
+        "tests/unit/p6-authored-unit.test.ts",
+        "tests/integration/p6-module.test.ts",
+        "tests/browser/p6-module.spec.ts"
+      ],
       "actual_gate_ids": [],
-      "verified_implementation_sha": null
+      "verified_implementation_sha": null,
+      "practice_binding": {
+        "unit": "R01",
+        "source_step": 2,
+        "activity_ids": [
+          "4e3e2197-58eb-5c13-82f6-a2ddca4ae141"
+        ],
+        "scope": "docs/p6/module-practice.md"
+      }
     },
     {
       "requirement_id": "N-REF-P12-T02-R04",
@@ -2238,15 +3096,34 @@
       "status": "PENDING",
       "followup_tasks": "Regression at applicable later milestone gates",
       "planned_code_schema": "content/english; assets/specs; tests/e2e/reference",
-      "actual_code_schema": [],
-      "implementation_status": "P6_STARTED_NOT_VERIFIED",
+      "actual_code_schema": [
+        "content/english/m01/r01.json",
+        "packages/content-tools/src/authored-module.ts",
+        "infra/persistence/authored-unit.ts",
+        "infra/persistence/transcripts.ts",
+        "infra/persistence/media.ts"
+      ],
+      "implementation_status": "PRACTICE_BOUND_NOT_ACCEPTED",
       "milestone_evidence": null,
-      "ADR_or_exception": "docs/adr/adr-d08.md; no exception",
+      "ADR_or_exception": "docs/adr/adr-p6-shared-learning-policies.md; no exception",
       "test_or_gate": "CHK-N-REF-P12-T02-R04",
       "applicability": "Baseline requirement within its stated scope; canonical annex controls names and eligibility.",
-      "actual_test_files": [],
+      "actual_test_files": [
+        "tests/unit/p6-authored-unit.test.ts",
+        "tests/integration/p6-module.test.ts",
+        "tests/browser/p6-module.spec.ts"
+      ],
       "actual_gate_ids": [],
-      "verified_implementation_sha": null
+      "verified_implementation_sha": null,
+      "practice_binding": {
+        "unit": "R01",
+        "source_step": 3,
+        "activity_ids": [
+          "232d1da3-14d1-5e0d-b218-8a07732a8f4a",
+          "ef3bbd32-2d65-589b-b171-0521ef834421"
+        ],
+        "scope": "docs/p6/module-practice.md"
+      }
     },
     {
       "requirement_id": "N-REF-P12-T02-R05",
@@ -2269,15 +3146,31 @@
       "status": "PENDING",
       "followup_tasks": "Regression at applicable later milestone gates",
       "planned_code_schema": "content/english; assets/specs; tests/e2e/reference",
-      "actual_code_schema": [],
-      "implementation_status": "P6_STARTED_NOT_VERIFIED",
+      "actual_code_schema": [
+        "content/english/m01/r01.json",
+        "packages/content-tools/src/authored-module.ts",
+        "infra/persistence/authored-unit.ts"
+      ],
+      "implementation_status": "PRACTICE_BOUND_NOT_ACCEPTED",
       "milestone_evidence": null,
       "ADR_or_exception": "docs/adr/adr-d08.md; no exception",
       "test_or_gate": "CHK-N-REF-P12-T02-R05",
       "applicability": "Baseline requirement within its stated scope; canonical annex controls names and eligibility.",
-      "actual_test_files": [],
+      "actual_test_files": [
+        "tests/unit/p6-authored-unit.test.ts",
+        "tests/integration/p6-module.test.ts",
+        "tests/browser/p6-module.spec.ts"
+      ],
       "actual_gate_ids": [],
-      "verified_implementation_sha": null
+      "verified_implementation_sha": null,
+      "practice_binding": {
+        "unit": "R01",
+        "source_step": 4,
+        "activity_ids": [
+          "6bec5e09-2356-56e1-abb4-8a2a3e1a5ddd"
+        ],
+        "scope": "docs/p6/module-practice.md"
+      }
     },
     {
       "requirement_id": "N-REF-P12-T02-R06",
@@ -2300,15 +3193,31 @@
       "status": "PENDING",
       "followup_tasks": "Regression at applicable later milestone gates",
       "planned_code_schema": "content/english; assets/specs; tests/e2e/reference",
-      "actual_code_schema": [],
-      "implementation_status": "P6_STARTED_NOT_VERIFIED",
+      "actual_code_schema": [
+        "content/english/m01/r01.json",
+        "packages/content-tools/src/authored-module.ts",
+        "infra/persistence/authored-unit.ts"
+      ],
+      "implementation_status": "PRACTICE_BOUND_NOT_ACCEPTED",
       "milestone_evidence": null,
       "ADR_or_exception": "docs/adr/adr-d08.md; no exception",
       "test_or_gate": "CHK-N-REF-P12-T02-R06",
       "applicability": "Baseline requirement within its stated scope; canonical annex controls names and eligibility.",
-      "actual_test_files": [],
+      "actual_test_files": [
+        "tests/unit/p6-authored-unit.test.ts",
+        "tests/integration/p6-module.test.ts",
+        "tests/browser/p6-module.spec.ts"
+      ],
       "actual_gate_ids": [],
-      "verified_implementation_sha": null
+      "verified_implementation_sha": null,
+      "practice_binding": {
+        "unit": "R01",
+        "source_step": 5,
+        "activity_ids": [
+          "d65fb551-6fd9-5f03-a4d9-544415931786"
+        ],
+        "scope": "docs/p6/module-practice.md"
+      }
     },
     {
       "requirement_id": "N-REF-P12-T02-R07",
@@ -2331,15 +3240,31 @@
       "status": "PENDING",
       "followup_tasks": "Regression at applicable later milestone gates",
       "planned_code_schema": "content/english; assets/specs; tests/e2e/reference",
-      "actual_code_schema": [],
-      "implementation_status": "P6_STARTED_NOT_VERIFIED",
+      "actual_code_schema": [
+        "content/english/m01/r01.json",
+        "packages/content-tools/src/authored-module.ts",
+        "infra/persistence/authored-unit.ts"
+      ],
+      "implementation_status": "PRACTICE_BOUND_NOT_ACCEPTED",
       "milestone_evidence": null,
       "ADR_or_exception": "docs/adr/adr-d19.md; no exception",
       "test_or_gate": "CHK-N-REF-P12-T02-R07",
       "applicability": "Baseline requirement within its stated scope; canonical annex controls names and eligibility.",
-      "actual_test_files": [],
+      "actual_test_files": [
+        "tests/unit/p6-authored-unit.test.ts",
+        "tests/integration/p6-module.test.ts",
+        "tests/browser/p6-module.spec.ts"
+      ],
       "actual_gate_ids": [],
-      "verified_implementation_sha": null
+      "verified_implementation_sha": null,
+      "practice_binding": {
+        "unit": "R01",
+        "source_step": 6,
+        "activity_ids": [
+          "6acacf19-cc63-5410-9f43-59d40c1b1856"
+        ],
+        "scope": "docs/p6/module-practice.md"
+      }
     },
     {
       "requirement_id": "N-REF-P12-T02-R08",
@@ -2362,15 +3287,34 @@
       "status": "PENDING",
       "followup_tasks": "Regression at applicable later milestone gates",
       "planned_code_schema": "content/english; assets/specs; tests/e2e/reference",
-      "actual_code_schema": [],
-      "implementation_status": "P6_STARTED_NOT_VERIFIED",
+      "actual_code_schema": [
+        "content/english/m01/r01.json",
+        "packages/content-tools/src/authored-module.ts",
+        "infra/persistence/authored-unit.ts"
+      ],
+      "implementation_status": "PRACTICE_BOUND_NOT_ACCEPTED",
       "milestone_evidence": null,
       "ADR_or_exception": "docs/adr/adr-d08.md; no exception",
       "test_or_gate": "CHK-N-REF-P12-T02-R08",
       "applicability": "Baseline requirement within its stated scope; canonical annex controls names and eligibility.",
-      "actual_test_files": [],
+      "actual_test_files": [
+        "tests/unit/p6-authored-unit.test.ts",
+        "tests/integration/p6-module.test.ts",
+        "tests/browser/p6-module.spec.ts"
+      ],
       "actual_gate_ids": [],
-      "verified_implementation_sha": null
+      "verified_implementation_sha": null,
+      "practice_binding": {
+        "unit": "R01",
+        "source_step": 7,
+        "activity_ids": [
+          "36ee6db7-ba15-50a7-9eb7-aec8d3882aef",
+          "56c6f5c9-9d90-5535-9833-b62db42b443f",
+          "d1a98ae0-1154-5f80-bc2d-ed44144d6109",
+          "fead8c00-c5d1-51c3-8c83-155218ebf888"
+        ],
+        "scope": "docs/p6/module-practice.md"
+      }
     },
     {
       "requirement_id": "N-REF-P12-T02-R09",
@@ -2393,15 +3337,32 @@
       "status": "PENDING",
       "followup_tasks": "Regression at applicable later milestone gates",
       "planned_code_schema": "content/english; assets/specs; tests/e2e/reference",
-      "actual_code_schema": [],
-      "implementation_status": "P6_STARTED_NOT_VERIFIED",
+      "actual_code_schema": [
+        "content/english/m01/r01.json",
+        "packages/content-tools/src/authored-module.ts",
+        "infra/persistence/authored-unit.ts"
+      ],
+      "implementation_status": "PRACTICE_BOUND_NOT_ACCEPTED",
       "milestone_evidence": null,
       "ADR_or_exception": "docs/adr/adr-d06.md; no exception",
       "test_or_gate": "CHK-N-REF-P12-T02-R09",
       "applicability": "Baseline requirement within its stated scope; canonical annex controls names and eligibility.",
-      "actual_test_files": [],
+      "actual_test_files": [
+        "tests/unit/p6-authored-unit.test.ts",
+        "tests/integration/p6-module.test.ts",
+        "tests/browser/p6-module.spec.ts"
+      ],
       "actual_gate_ids": [],
-      "verified_implementation_sha": null
+      "verified_implementation_sha": null,
+      "practice_binding": {
+        "unit": "R01",
+        "source_step": 8,
+        "activity_ids": [
+          "924420ee-8b66-5484-8b7b-576b10047cee",
+          "d70c0974-22c8-5211-9a2d-fd4f395d1b66"
+        ],
+        "scope": "docs/p6/module-practice.md"
+      }
     },
     {
       "requirement_id": "N-REF-P13-T01-R02",
@@ -2424,15 +3385,34 @@
       "status": "PENDING",
       "followup_tasks": "Regression at applicable later milestone gates",
       "planned_code_schema": "content/english; assets/specs; tests/e2e/reference",
-      "actual_code_schema": [],
-      "implementation_status": "P6_STARTED_NOT_VERIFIED",
+      "actual_code_schema": [
+        "content/english/m01/r01.json",
+        "packages/content-tools/src/authored-module.ts",
+        "infra/persistence/authored-unit.ts"
+      ],
+      "implementation_status": "PRACTICE_BOUND_NOT_ACCEPTED",
       "milestone_evidence": null,
       "ADR_or_exception": "docs/adr/adr-d06.md; no exception",
       "test_or_gate": "CHK-N-REF-P13-T01-R02",
       "applicability": "Baseline requirement within its stated scope; canonical annex controls names and eligibility.",
-      "actual_test_files": [],
+      "actual_test_files": [
+        "tests/unit/p6-authored-unit.test.ts",
+        "tests/integration/p6-module.test.ts",
+        "tests/browser/p6-module.spec.ts"
+      ],
       "actual_gate_ids": [],
-      "verified_implementation_sha": null
+      "verified_implementation_sha": null,
+      "practice_binding": {
+        "unit": "R01",
+        "source_step": 9,
+        "activity_ids": [
+          "c9357d1d-a9a3-52ee-9f98-595dca323de1",
+          "1ed38781-31de-55ad-892c-1e6cbe05c65b",
+          "448bb374-6297-5920-b98e-495e6fdc74ce",
+          "5f927897-1b1b-5862-92ee-20275953848b"
+        ],
+        "scope": "docs/p6/module-practice.md"
+      }
     },
     {
       "requirement_id": "N-REF-P13-T01-R03",
@@ -2455,15 +3435,28 @@
       "status": "PENDING",
       "followup_tasks": "Regression at applicable later milestone gates",
       "planned_code_schema": "content/english; assets/specs; tests/e2e/reference",
-      "actual_code_schema": [],
-      "implementation_status": "P6_STARTED_NOT_VERIFIED",
+      "actual_code_schema": [
+        "apps/web/src/lesson/player.tsx",
+        "infra/persistence/lessons.ts"
+      ],
+      "implementation_status": "NATIVE_RESULT_PENDING_REVIEW",
       "milestone_evidence": null,
       "ADR_or_exception": "docs/adr/adr-d06.md; no exception",
       "test_or_gate": "CHK-N-REF-P13-T01-R03",
       "applicability": "Binding when the named optional capability is enabled; default-off/fallback restrictions always apply.",
-      "actual_test_files": [],
+      "actual_test_files": [
+        "tests/unit/p6-authored-unit.test.ts",
+        "tests/integration/p6-module.test.ts",
+        "tests/browser/p6-module.spec.ts"
+      ],
       "actual_gate_ids": [],
-      "verified_implementation_sha": null
+      "verified_implementation_sha": null,
+      "practice_binding": {
+        "unit": "R01",
+        "source_step": 10,
+        "activity_ids": [],
+        "scope": "docs/p6/module-practice.md"
+      }
     },
     {
       "requirement_id": "N-REF-P13-T02-R02",
@@ -3205,5 +4198,6 @@
     ],
     "requirement_statuses_unchanged": true,
     "dependency_advisory_count": 0
-  }
+  },
+  "practice": "docs/p6/module-practice.md"
 }

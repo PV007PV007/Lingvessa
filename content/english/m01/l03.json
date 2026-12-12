@@ -1,0 +1,3343 @@
+{
+  "schema_version": "authored-unit-1",
+  "source_document": "Lingvessa_Reference_Module_Design.pdf v1.6 section 8",
+  "source_sha256": "b4a3d91738daa0d96c5e9e6435486fc6bc328f9f8072efb7fa1830620481f0d7",
+  "language": "en",
+  "language_id": "0198f000-0000-7000-8000-000000000001",
+  "lesson_id": "d307461d-1eed-4a20-92e3-fb4d67878dd4",
+  "scope": "Authored development practice. Not a complete or accepted lesson. See docs/p6/module-practice.md.",
+  "entities": [
+    {
+      "id": "43d922e0-e657-4f28-a597-23ebd6ed8214",
+      "stable_code": "E-COURSE",
+      "kind": "course",
+      "title": "English",
+      "version_id": "966a83ec-83b6-5d24-84ed-6a768f584685",
+      "version_code": "p6-l03-practice-1",
+      "variety_scope": "common",
+      "metadata": {}
+    },
+    {
+      "id": "81255bb6-b92f-46b9-9ae9-17954e5e1c22",
+      "stable_code": "E-A1",
+      "kind": "level",
+      "title": "A1",
+      "version_id": "e90b66d7-52da-5c7c-a377-55bf921b8a5b",
+      "version_code": "p6-l03-practice-1",
+      "variety_scope": "common",
+      "metadata": {
+        "cefr": "A1",
+        "position": 0
+      },
+      "parent_id": "43d922e0-e657-4f28-a597-23ebd6ed8214"
+    },
+    {
+      "id": "9426bc83-58c1-4abc-8f7b-3251e2feed29",
+      "stable_code": "E-A1-M01",
+      "kind": "module",
+      "title": "Hello & first contact",
+      "version_id": "06c295f0-a590-5f1f-b456-c30715a12c36",
+      "version_code": "p6-l03-practice-1",
+      "variety_scope": "common",
+      "metadata": {
+        "position": 0
+      },
+      "parent_id": "81255bb6-b92f-46b9-9ae9-17954e5e1c22"
+    },
+    {
+      "id": "d307461d-1eed-4a20-92e3-fb4d67878dd4",
+      "kind": "lesson",
+      "stable_code": "E-A1-M01-L03",
+      "title": "Where are you from?",
+      "variety_scope": "common",
+      "metadata": {
+        "position": 2,
+        "unit_kind": "lesson"
+      },
+      "version_code": "p6-l03-practice-1",
+      "version_id": "4a53dbf8-bcaf-5374-b3a6-2d86f8ea87a4",
+      "parent_id": "9426bc83-58c1-4abc-8f7b-3251e2feed29"
+    },
+    {
+      "id": "17d72987-9e00-5cd4-a144-84b7377f76be",
+      "kind": "outcome",
+      "stable_code": "E-A1-M01-L03-OUTCOME",
+      "title": "Where are you from?",
+      "variety_scope": "common",
+      "metadata": {
+        "cefr": "A1",
+        "can_do": "I can ask where someone is from, give a short answer and ask for spelling help.",
+        "source_reference": "Reference Module Design v1.6 §8"
+      },
+      "version_code": "p6-l03-practice-1",
+      "version_id": "332bb9c1-e3f3-5759-92a4-3279ff58634e"
+    },
+    {
+      "id": "01d4ea09-436b-58f0-ae84-9eca6d07c246",
+      "kind": "activity",
+      "stable_code": "E-A1-M01-L03-COUNTRY-GB",
+      "title": "Country Gb",
+      "variety_scope": "common",
+      "metadata": {
+        "activity_type": "vocabulary_intro",
+        "response_modality": "none",
+        "position": 100,
+        "source_step": 1,
+        "source_page": 11
+      },
+      "version_code": "p6-l03-practice-1",
+      "version_id": "ddd4b11d-4a51-5b75-833f-ae944e4ea9c3",
+      "parent_id": "d307461d-1eed-4a20-92e3-fb4d67878dd4"
+    },
+    {
+      "id": "5ea6cdb2-2fdc-5eb2-90b7-37317432ae22",
+      "kind": "activity",
+      "stable_code": "E-A1-M01-L03-COUNTRY-UA",
+      "title": "Country Ua",
+      "variety_scope": "common",
+      "metadata": {
+        "activity_type": "vocabulary_intro",
+        "response_modality": "none",
+        "position": 101,
+        "source_step": 1,
+        "source_page": 11
+      },
+      "version_code": "p6-l03-practice-1",
+      "version_id": "5c7bd403-6233-5d04-abfe-6401e56fb4c2",
+      "parent_id": "d307461d-1eed-4a20-92e3-fb4d67878dd4"
+    },
+    {
+      "id": "ce9b5337-a328-5d4b-ba5b-d5a0d74cdb0e",
+      "kind": "activity",
+      "stable_code": "E-A1-M01-L03-COUNTRY-CZ",
+      "title": "Country Cz",
+      "variety_scope": "common",
+      "metadata": {
+        "activity_type": "vocabulary_intro",
+        "response_modality": "none",
+        "position": 102,
+        "source_step": 1,
+        "source_page": 11
+      },
+      "version_code": "p6-l03-practice-1",
+      "version_id": "8fb55649-87fb-54cd-91b5-56759c3591e6",
+      "parent_id": "d307461d-1eed-4a20-92e3-fb4d67878dd4"
+    },
+    {
+      "id": "432c280f-98bf-5df9-8438-cc230eb8af50",
+      "kind": "activity",
+      "stable_code": "E-A1-M01-L03-COUNTRY-PL",
+      "title": "Country Pl",
+      "variety_scope": "common",
+      "metadata": {
+        "activity_type": "vocabulary_intro",
+        "response_modality": "none",
+        "position": 103,
+        "source_step": 1,
+        "source_page": 11
+      },
+      "version_code": "p6-l03-practice-1",
+      "version_id": "148ec909-ef81-5e1b-b812-be109ed8ce8b",
+      "parent_id": "d307461d-1eed-4a20-92e3-fb4d67878dd4"
+    },
+    {
+      "id": "9f8d5a91-49a5-52e7-bacf-2796ff9c4bfb",
+      "kind": "activity",
+      "stable_code": "E-A1-M01-L03-COUNTRY-DE",
+      "title": "Country De",
+      "variety_scope": "common",
+      "metadata": {
+        "activity_type": "vocabulary_intro",
+        "response_modality": "none",
+        "position": 104,
+        "source_step": 1,
+        "source_page": 11
+      },
+      "version_code": "p6-l03-practice-1",
+      "version_id": "d43b467f-03da-5b82-8b78-58c5eb0a8b4f",
+      "parent_id": "d307461d-1eed-4a20-92e3-fb4d67878dd4"
+    },
+    {
+      "id": "7ad125f5-2ecc-5977-a799-3d26957597fd",
+      "kind": "activity",
+      "stable_code": "E-A1-M01-L03-COUNTRY-ES",
+      "title": "Country Es",
+      "variety_scope": "common",
+      "metadata": {
+        "activity_type": "vocabulary_intro",
+        "response_modality": "none",
+        "position": 105,
+        "source_step": 1,
+        "source_page": 11
+      },
+      "version_code": "p6-l03-practice-1",
+      "version_id": "cf3bfdaa-353b-56f3-a7ca-75009929b658",
+      "parent_id": "d307461d-1eed-4a20-92e3-fb4d67878dd4"
+    },
+    {
+      "id": "b0221326-eda9-5acb-9cd8-4e2f56358b75",
+      "kind": "activity",
+      "stable_code": "E-A1-M01-L03-WHERE-FROM",
+      "title": "Where From",
+      "variety_scope": "common",
+      "metadata": {
+        "activity_type": "sentence_intro",
+        "response_modality": "none",
+        "position": 200,
+        "source_step": 2,
+        "source_page": 11
+      },
+      "version_code": "p6-l03-practice-1",
+      "version_id": "aca4adad-0cc0-5da4-90d4-3797a49ce6ec",
+      "parent_id": "d307461d-1eed-4a20-92e3-fb4d67878dd4"
+    },
+    {
+      "id": "15a453a2-dcae-586d-948e-d3340cc611fd",
+      "kind": "activity",
+      "stable_code": "E-A1-M01-L03-INVERSION",
+      "title": "Inversion",
+      "variety_scope": "common",
+      "metadata": {
+        "activity_type": "full_typing",
+        "response_modality": "typed",
+        "position": 300,
+        "source_step": 3,
+        "source_page": 11
+      },
+      "version_code": "p6-l03-practice-1",
+      "version_id": "2e8a9cef-414d-57b6-841b-1c8697ba8d93",
+      "parent_id": "d307461d-1eed-4a20-92e3-fb4d67878dd4"
+    },
+    {
+      "id": "54ab5a38-9d5c-5326-82fe-b91822cf7c43",
+      "kind": "knowledge",
+      "stable_code": "E-A1-M01-L03-K-INVERSION",
+      "title": "Inversion",
+      "variety_scope": "common",
+      "metadata": {
+        "knowledge_type": "chunk",
+        "canonical_form": "Are you from Poland?",
+        "sense": "inversion",
+        "cefr": "A1",
+        "learning_scope": "active"
+      },
+      "version_code": "p6-l03-practice-1",
+      "version_id": "dfedd77a-46aa-5954-9cc1-d08a82a7a014"
+    },
+    {
+      "id": "1a3fe6db-15b6-5f56-8202-2e7ad17b4a38",
+      "kind": "activity",
+      "stable_code": "E-A1-M01-L03-SHORT-YES",
+      "title": "Short Yes",
+      "variety_scope": "common",
+      "metadata": {
+        "activity_type": "full_typing",
+        "response_modality": "typed",
+        "position": 400,
+        "source_step": 4,
+        "source_page": 11
+      },
+      "version_code": "p6-l03-practice-1",
+      "version_id": "ae2b9e8c-6b01-5df8-8ada-697fbf773035",
+      "parent_id": "d307461d-1eed-4a20-92e3-fb4d67878dd4"
+    },
+    {
+      "id": "83c83111-fd25-56ed-b2dd-d1d69b6eca62",
+      "kind": "knowledge",
+      "stable_code": "E-A1-M01-L03-K-SHORT-YES",
+      "title": "Short Yes",
+      "variety_scope": "common",
+      "metadata": {
+        "knowledge_type": "chunk",
+        "canonical_form": "Yes, I am.",
+        "sense": "short yes",
+        "cefr": "A1",
+        "learning_scope": "active"
+      },
+      "version_code": "p6-l03-practice-1",
+      "version_id": "c1483a62-cfc2-5a3b-91de-047e55fc2b10"
+    },
+    {
+      "id": "0889791e-57be-5eb5-a0c4-f53f78280d5f",
+      "kind": "activity",
+      "stable_code": "E-A1-M01-L03-SHORT-NO",
+      "title": "Short No",
+      "variety_scope": "common",
+      "metadata": {
+        "activity_type": "full_typing",
+        "response_modality": "typed",
+        "position": 401,
+        "source_step": 4,
+        "source_page": 11
+      },
+      "version_code": "p6-l03-practice-1",
+      "version_id": "df584983-e168-5683-a5e4-f56dc71a20b9",
+      "parent_id": "d307461d-1eed-4a20-92e3-fb4d67878dd4"
+    },
+    {
+      "id": "a91722fc-9836-56cf-b775-921057616a97",
+      "kind": "knowledge",
+      "stable_code": "E-A1-M01-L03-K-SHORT-NO",
+      "title": "Short No",
+      "variety_scope": "common",
+      "metadata": {
+        "knowledge_type": "chunk",
+        "canonical_form": "No, I'm not.",
+        "sense": "short no",
+        "cefr": "A1",
+        "learning_scope": "active"
+      },
+      "version_code": "p6-l03-practice-1",
+      "version_id": "514495f0-d681-538d-b9e4-9b29d3f55d89"
+    },
+    {
+      "id": "e2ba43fd-f84f-5255-b60e-7cd0c14ff482",
+      "kind": "activity",
+      "stable_code": "E-A1-M01-L03-PROFILE",
+      "title": "Profile",
+      "variety_scope": "common",
+      "metadata": {
+        "activity_type": "reading",
+        "response_modality": "selection",
+        "position": 500,
+        "source_step": 5,
+        "source_page": 11
+      },
+      "version_code": "p6-l03-practice-1",
+      "version_id": "5940463c-5c4e-5ac7-8a8a-5d2bacc0bfa7",
+      "parent_id": "d307461d-1eed-4a20-92e3-fb4d67878dd4"
+    },
+    {
+      "id": "648260e0-58d5-5f4b-955b-95805a1331af",
+      "kind": "knowledge",
+      "stable_code": "E-A1-M01-L03-K-PROFILE",
+      "title": "Profile",
+      "variety_scope": "common",
+      "metadata": {
+        "knowledge_type": "chunk",
+        "canonical_form": "Sofía — Spain",
+        "sense": "profile",
+        "cefr": "A1",
+        "learning_scope": "active"
+      },
+      "version_code": "p6-l03-practice-1",
+      "version_id": "d883909b-a8dc-5314-a15a-30724c5ad779"
+    },
+    {
+      "id": "487ad28e-99e7-5eb1-bea9-f47c97995290",
+      "kind": "activity",
+      "stable_code": "E-A1-M01-L03-ORIGIN-ONE",
+      "title": "Origin One",
+      "variety_scope": "common",
+      "metadata": {
+        "activity_type": "listening_gist",
+        "response_modality": "selection",
+        "position": 600,
+        "source_step": 6,
+        "source_page": 11
+      },
+      "version_code": "p6-l03-practice-1",
+      "version_id": "fe97955c-7474-5384-8f25-d1adc0026ee8",
+      "parent_id": "d307461d-1eed-4a20-92e3-fb4d67878dd4"
+    },
+    {
+      "id": "4d40b5ef-cbe5-5539-bec9-66a30dfce3f2",
+      "kind": "knowledge",
+      "stable_code": "E-A1-M01-L03-K-ORIGIN-ONE",
+      "title": "Origin One",
+      "variety_scope": "common",
+      "metadata": {
+        "knowledge_type": "chunk",
+        "canonical_form": "Ukraine",
+        "sense": "origin one",
+        "cefr": "A1",
+        "learning_scope": "active"
+      },
+      "version_code": "p6-l03-practice-1",
+      "version_id": "30adba74-c02c-5bc0-a4cd-7bc2f2e2438a"
+    },
+    {
+      "id": "b2fcf9d4-1c75-582e-8032-8f3f7d0dd2a4",
+      "kind": "activity",
+      "stable_code": "E-A1-M01-L03-ORIGIN-TWO",
+      "title": "Origin Two",
+      "variety_scope": "common",
+      "metadata": {
+        "activity_type": "listening_gist",
+        "response_modality": "selection",
+        "position": 601,
+        "source_step": 6,
+        "source_page": 11
+      },
+      "version_code": "p6-l03-practice-1",
+      "version_id": "1fa18557-dd51-5c40-b273-f9a6189c2130",
+      "parent_id": "d307461d-1eed-4a20-92e3-fb4d67878dd4"
+    },
+    {
+      "id": "fa2aa90f-de5c-5c60-957f-d212d4a2f4fe",
+      "kind": "knowledge",
+      "stable_code": "E-A1-M01-L03-K-ORIGIN-TWO",
+      "title": "Origin Two",
+      "variety_scope": "common",
+      "metadata": {
+        "knowledge_type": "chunk",
+        "canonical_form": "the UK",
+        "sense": "origin two",
+        "cefr": "A1",
+        "learning_scope": "active"
+      },
+      "version_code": "p6-l03-practice-1",
+      "version_id": "8d697e13-b135-59b5-aaa2-6c01d40d2078"
+    },
+    {
+      "id": "b4605921-4538-5b27-aa29-43afe2e68163",
+      "kind": "activity",
+      "stable_code": "E-A1-M01-L03-ORIGIN-THREE",
+      "title": "Origin Three",
+      "variety_scope": "common",
+      "metadata": {
+        "activity_type": "listening_gist",
+        "response_modality": "selection",
+        "position": 602,
+        "source_step": 6,
+        "source_page": 11
+      },
+      "version_code": "p6-l03-practice-1",
+      "version_id": "9cf06a10-d5b1-5591-a72a-e537b64d9d1e",
+      "parent_id": "d307461d-1eed-4a20-92e3-fb4d67878dd4"
+    },
+    {
+      "id": "c3358b01-c907-51b3-89be-1882ce146003",
+      "kind": "knowledge",
+      "stable_code": "E-A1-M01-L03-K-ORIGIN-THREE",
+      "title": "Origin Three",
+      "variety_scope": "common",
+      "metadata": {
+        "knowledge_type": "chunk",
+        "canonical_form": "Ukraine",
+        "sense": "origin three",
+        "cefr": "A1",
+        "learning_scope": "active"
+      },
+      "version_code": "p6-l03-practice-1",
+      "version_id": "c3ba5af0-1b77-5171-b820-fe43a76d896f"
+    },
+    {
+      "id": "c21f4428-02da-5e52-80aa-a7cc2ece1bf1",
+      "kind": "activity",
+      "stable_code": "E-A1-M01-L03-CITY-LON",
+      "title": "City Lon",
+      "variety_scope": "common",
+      "metadata": {
+        "activity_type": "vocabulary_intro",
+        "response_modality": "none",
+        "position": 700,
+        "source_step": 7,
+        "source_page": 11
+      },
+      "version_code": "p6-l03-practice-1",
+      "version_id": "de2c05ea-72e5-5bb2-8e2d-99cb0b9207e6",
+      "parent_id": "d307461d-1eed-4a20-92e3-fb4d67878dd4"
+    },
+    {
+      "id": "36958896-d9b3-53c0-979f-b908f4e81c98",
+      "kind": "activity",
+      "stable_code": "E-A1-M01-L03-CITY-PRA",
+      "title": "City Pra",
+      "variety_scope": "common",
+      "metadata": {
+        "activity_type": "vocabulary_intro",
+        "response_modality": "none",
+        "position": 701,
+        "source_step": 7,
+        "source_page": 11
+      },
+      "version_code": "p6-l03-practice-1",
+      "version_id": "7333d0ee-c537-5706-b8c7-ddad10870e9a",
+      "parent_id": "d307461d-1eed-4a20-92e3-fb4d67878dd4"
+    },
+    {
+      "id": "f1e41ac2-1d53-5036-81ce-823192cfb307",
+      "kind": "activity",
+      "stable_code": "E-A1-M01-L03-CITY-KYI",
+      "title": "City Kyi",
+      "variety_scope": "common",
+      "metadata": {
+        "activity_type": "vocabulary_intro",
+        "response_modality": "none",
+        "position": 702,
+        "source_step": 7,
+        "source_page": 11
+      },
+      "version_code": "p6-l03-practice-1",
+      "version_id": "158b1f97-9fd3-5933-abee-f2d0336cb1ab",
+      "parent_id": "d307461d-1eed-4a20-92e3-fb4d67878dd4"
+    },
+    {
+      "id": "442eff15-971c-5a9d-9985-88458031ae6b",
+      "kind": "activity",
+      "stable_code": "E-A1-M01-L03-CITY-WAR",
+      "title": "City War",
+      "variety_scope": "common",
+      "metadata": {
+        "activity_type": "vocabulary_intro",
+        "response_modality": "none",
+        "position": 703,
+        "source_step": 7,
+        "source_page": 11
+      },
+      "version_code": "p6-l03-practice-1",
+      "version_id": "12e76f5c-3411-5f86-9c90-e783dc54747d",
+      "parent_id": "d307461d-1eed-4a20-92e3-fb4d67878dd4"
+    },
+    {
+      "id": "166d33ba-99f4-5d9e-9add-d03336755627",
+      "kind": "activity",
+      "stable_code": "E-A1-M01-L03-SPELL-HELP",
+      "title": "Spell Help",
+      "variety_scope": "common",
+      "metadata": {
+        "activity_type": "sentence_intro",
+        "response_modality": "none",
+        "position": 704,
+        "source_step": 7,
+        "source_page": 11
+      },
+      "version_code": "p6-l03-practice-1",
+      "version_id": "e7f2ab78-15c2-597d-8cad-2db0389f911f",
+      "parent_id": "d307461d-1eed-4a20-92e3-fb4d67878dd4"
+    },
+    {
+      "id": "5da4a0b4-82aa-5094-89db-e745ce705f5b",
+      "kind": "activity",
+      "stable_code": "E-A1-M01-L03-Z-NOTE",
+      "title": "Z Note",
+      "variety_scope": "common",
+      "metadata": {
+        "activity_type": "sentence_intro",
+        "response_modality": "none",
+        "position": 705,
+        "source_step": 7,
+        "source_page": 11
+      },
+      "version_code": "p6-l03-practice-1",
+      "version_id": "44b625cd-eccc-5a6d-8f35-59528239dbb1",
+      "parent_id": "d307461d-1eed-4a20-92e3-fb4d67878dd4"
+    },
+    {
+      "id": "a94de8cb-0f9a-5161-bfb0-f1336d69c6cd",
+      "kind": "activity",
+      "stable_code": "E-A1-M01-L03-SPELL-NAME",
+      "title": "Spell Name",
+      "variety_scope": "common",
+      "metadata": {
+        "activity_type": "listening_detail",
+        "response_modality": "selection",
+        "position": 800,
+        "source_step": 8,
+        "source_page": 11
+      },
+      "version_code": "p6-l03-practice-1",
+      "version_id": "f0d1ccd0-00b8-53b5-a667-00f38b4a8433",
+      "parent_id": "d307461d-1eed-4a20-92e3-fb4d67878dd4"
+    },
+    {
+      "id": "f1eee97d-f150-5245-b3a6-2cfe2d3d512f",
+      "kind": "knowledge",
+      "stable_code": "E-A1-M01-L03-K-SPELL-NAME",
+      "title": "Spell Name",
+      "variety_scope": "common",
+      "metadata": {
+        "knowledge_type": "chunk",
+        "canonical_form": "Ben",
+        "sense": "spell name",
+        "cefr": "A1",
+        "learning_scope": "active"
+      },
+      "version_code": "p6-l03-practice-1",
+      "version_id": "2aa1f78b-bfed-5a3b-bd01-20d5742ce91d"
+    },
+    {
+      "id": "83dc55c5-54a0-51cb-8955-030636dd9bde",
+      "kind": "activity",
+      "stable_code": "E-A1-M01-L03-THE-UK",
+      "title": "The Uk",
+      "variety_scope": "common",
+      "metadata": {
+        "activity_type": "sentence_intro",
+        "response_modality": "none",
+        "position": 900,
+        "source_step": 9,
+        "source_page": 11
+      },
+      "version_code": "p6-l03-practice-1",
+      "version_id": "52df1466-ca06-5ddb-bbd4-141dcca6d4e2",
+      "parent_id": "d307461d-1eed-4a20-92e3-fb4d67878dd4"
+    },
+    {
+      "id": "d6b2cc5e-e813-5e7c-87ff-68a0731aefe3",
+      "kind": "activity",
+      "stable_code": "E-A1-M01-L03-SAMPLE-ORIGIN",
+      "title": "Sample Origin",
+      "variety_scope": "common",
+      "metadata": {
+        "activity_type": "role_play",
+        "response_modality": "typed",
+        "position": 1000,
+        "source_step": 10,
+        "source_page": 11
+      },
+      "version_code": "p6-l03-practice-1",
+      "version_id": "291c3aa2-ab4a-5f31-b54a-5daa12e28163",
+      "parent_id": "d307461d-1eed-4a20-92e3-fb4d67878dd4"
+    },
+    {
+      "id": "8169656b-9b1e-5d74-b1b1-129b9dc09daa",
+      "kind": "knowledge",
+      "stable_code": "E-A1-M01-L03-K-SAMPLE-ORIGIN",
+      "title": "Sample Origin",
+      "variety_scope": "common",
+      "metadata": {
+        "knowledge_type": "chunk",
+        "canonical_form": "I'm from Ukraine.",
+        "sense": "sample origin",
+        "cefr": "A1",
+        "learning_scope": "active"
+      },
+      "version_code": "p6-l03-practice-1",
+      "version_id": "d0034ea8-96e9-5934-83a7-e829422dbbd4"
+    },
+    {
+      "id": "cba9828f-d295-501b-b5c5-12396ffc5249",
+      "kind": "activity",
+      "stable_code": "E-A1-M01-L03-QUESTION",
+      "title": "Question",
+      "variety_scope": "common",
+      "metadata": {
+        "activity_type": "translation",
+        "response_modality": "typed",
+        "position": 1100,
+        "source_step": 11,
+        "source_page": 11
+      },
+      "version_code": "p6-l03-practice-1",
+      "version_id": "0caa3b28-eadb-53e3-bae4-9b59dcf08fa4",
+      "parent_id": "d307461d-1eed-4a20-92e3-fb4d67878dd4"
+    },
+    {
+      "id": "ebb1c468-a98e-59c7-8680-0d115c52ed71",
+      "kind": "knowledge",
+      "stable_code": "E-A1-M01-L03-K-QUESTION",
+      "title": "Question",
+      "variety_scope": "common",
+      "metadata": {
+        "knowledge_type": "chunk",
+        "canonical_form": "Where are you from?",
+        "sense": "question",
+        "cefr": "A1",
+        "learning_scope": "active"
+      },
+      "version_code": "p6-l03-practice-1",
+      "version_id": "3917dfdf-b8f7-5bfd-b41d-7d3aa51970fb"
+    }
+  ],
+  "activities": [
+    {
+      "schema_version": "1.8",
+      "id": "01d4ea09-436b-58f0-ae84-9eca6d07c246",
+      "stable_code": "E-A1-M01-L03-COUNTRY-GB",
+      "type": "vocabulary_intro",
+      "language": "en",
+      "variety": "en-GB",
+      "cefr": "A1",
+      "content_version_id": "4a53dbf8-bcaf-5374-b3a6-2d86f8ea87a4",
+      "presentation": {
+        "instruction_key": "P6_VOCABULARY_INTRO",
+        "prompt": "Listen to the country name.",
+        "media_refs": [
+          {
+            "asset_id": "785aec4a-b2b2-59cf-b7de-3078c77f1f19",
+            "asset_version": 2,
+            "asset_stable_code": "VEC_FLAG_GB",
+            "role": "visual_0"
+          },
+          {
+            "asset_id": "dfd4129a-98f9-557a-90ac-e683a96d96c2",
+            "asset_version": 2,
+            "asset_stable_code": "AUD_ENG_M01_WORDS_COUNTRY_GB",
+            "role": "audio_1"
+          },
+          {
+            "asset_id": "ab87995f-f2a6-5d0b-bb6c-fe5242258b64",
+            "asset_version": 2,
+            "asset_stable_code": "AUD_ENG_M01_WORDS_COUNTRY_GB_SLOW",
+            "role": "audio_2"
+          }
+        ],
+        "accessibility": {
+          "keyboard_action": "Use Tab to move, Space to choose and Enter on the submit button.",
+          "feedback_live_region": true
+        },
+        "stimulus": "the UK"
+      },
+      "response": {
+        "kind": "none",
+        "answer_policy": {
+          "id": "E-A1-M01-L03-COUNTRY-GB-ANSWER",
+          "version": "1.0.0",
+          "mode": "exposure",
+          "normalization": {
+            "unicode": "NFC",
+            "locale": "en-GB",
+            "case_sensitive": false,
+            "collapse_whitespace": true,
+            "punctuation_sensitive": false,
+            "apostrophe_equivalent": true,
+            "diacritics_sensitive": true
+          }
+        }
+      },
+      "feedback": {
+        "correct": "Correct.",
+        "incorrect": "Try once more.",
+        "remediation": "Look at the example again.",
+        "reveal": "the UK"
+      },
+      "learning": {
+        "knowledge_refs": [],
+        "outcome_refs": [
+          {
+            "outcome_id": "17d72987-9e00-5cd4-a144-84b7377f76be",
+            "stable_code": "E-A1-M01-L03-OUTCOME"
+          }
+        ],
+        "evidence_map": [],
+        "difficulty": 0.15
+      },
+      "runtime": {
+        "completion_policy": "exposure_v1",
+        "evaluator_version": "deterministic-1.0.0",
+        "presentation_seed": "01d4ea09-436b-58f0-ae84-9eca6d07c246",
+        "presentation_order": [],
+        "max_retries": 3,
+        "auto_advance_allowed": false
+      }
+    },
+    {
+      "schema_version": "1.8",
+      "id": "5ea6cdb2-2fdc-5eb2-90b7-37317432ae22",
+      "stable_code": "E-A1-M01-L03-COUNTRY-UA",
+      "type": "vocabulary_intro",
+      "language": "en",
+      "variety": "en-GB",
+      "cefr": "A1",
+      "content_version_id": "4a53dbf8-bcaf-5374-b3a6-2d86f8ea87a4",
+      "presentation": {
+        "instruction_key": "P6_VOCABULARY_INTRO",
+        "prompt": "Listen to the country name.",
+        "media_refs": [
+          {
+            "asset_id": "2f888ad5-38ae-5d71-be34-b77ba3e476c7",
+            "asset_version": 2,
+            "asset_stable_code": "VEC_FLAG_UA",
+            "role": "visual_0"
+          },
+          {
+            "asset_id": "337fd216-0ad0-5ee1-861b-dc03f6f1551f",
+            "asset_version": 2,
+            "asset_stable_code": "AUD_ENG_M01_WORDS_COUNTRY_UA",
+            "role": "audio_1"
+          },
+          {
+            "asset_id": "8afd64d0-a775-5d3e-b848-e53220be0baa",
+            "asset_version": 2,
+            "asset_stable_code": "AUD_ENG_M01_WORDS_COUNTRY_UA_SLOW",
+            "role": "audio_2"
+          }
+        ],
+        "accessibility": {
+          "keyboard_action": "Use Tab to move, Space to choose and Enter on the submit button.",
+          "feedback_live_region": true
+        },
+        "stimulus": "Ukraine"
+      },
+      "response": {
+        "kind": "none",
+        "answer_policy": {
+          "id": "E-A1-M01-L03-COUNTRY-UA-ANSWER",
+          "version": "1.0.0",
+          "mode": "exposure",
+          "normalization": {
+            "unicode": "NFC",
+            "locale": "en-GB",
+            "case_sensitive": false,
+            "collapse_whitespace": true,
+            "punctuation_sensitive": false,
+            "apostrophe_equivalent": true,
+            "diacritics_sensitive": true
+          }
+        }
+      },
+      "feedback": {
+        "correct": "Correct.",
+        "incorrect": "Try once more.",
+        "remediation": "Look at the example again.",
+        "reveal": "Ukraine"
+      },
+      "learning": {
+        "knowledge_refs": [],
+        "outcome_refs": [
+          {
+            "outcome_id": "17d72987-9e00-5cd4-a144-84b7377f76be",
+            "stable_code": "E-A1-M01-L03-OUTCOME"
+          }
+        ],
+        "evidence_map": [],
+        "difficulty": 0.15
+      },
+      "runtime": {
+        "completion_policy": "exposure_v1",
+        "evaluator_version": "deterministic-1.0.0",
+        "presentation_seed": "5ea6cdb2-2fdc-5eb2-90b7-37317432ae22",
+        "presentation_order": [],
+        "max_retries": 3,
+        "auto_advance_allowed": false
+      }
+    },
+    {
+      "schema_version": "1.8",
+      "id": "ce9b5337-a328-5d4b-ba5b-d5a0d74cdb0e",
+      "stable_code": "E-A1-M01-L03-COUNTRY-CZ",
+      "type": "vocabulary_intro",
+      "language": "en",
+      "variety": "en-GB",
+      "cefr": "A1",
+      "content_version_id": "4a53dbf8-bcaf-5374-b3a6-2d86f8ea87a4",
+      "presentation": {
+        "instruction_key": "P6_VOCABULARY_INTRO",
+        "prompt": "Listen to the country name.",
+        "media_refs": [
+          {
+            "asset_id": "ae940034-c704-591f-897b-2669aafbe16c",
+            "asset_version": 2,
+            "asset_stable_code": "VEC_FLAG_CZ",
+            "role": "visual_0"
+          },
+          {
+            "asset_id": "16f4b606-e809-5a2c-9c70-573a7f57a9ad",
+            "asset_version": 2,
+            "asset_stable_code": "AUD_ENG_M01_WORDS_COUNTRY_CZ",
+            "role": "audio_1"
+          },
+          {
+            "asset_id": "a2c572e5-ca5b-546b-b0ce-15ed93f504e7",
+            "asset_version": 2,
+            "asset_stable_code": "AUD_ENG_M01_WORDS_COUNTRY_CZ_SLOW",
+            "role": "audio_2"
+          }
+        ],
+        "accessibility": {
+          "keyboard_action": "Use Tab to move, Space to choose and Enter on the submit button.",
+          "feedback_live_region": true
+        },
+        "stimulus": "Czechia"
+      },
+      "response": {
+        "kind": "none",
+        "answer_policy": {
+          "id": "E-A1-M01-L03-COUNTRY-CZ-ANSWER",
+          "version": "1.0.0",
+          "mode": "exposure",
+          "normalization": {
+            "unicode": "NFC",
+            "locale": "en-GB",
+            "case_sensitive": false,
+            "collapse_whitespace": true,
+            "punctuation_sensitive": false,
+            "apostrophe_equivalent": true,
+            "diacritics_sensitive": true
+          }
+        }
+      },
+      "feedback": {
+        "correct": "Correct.",
+        "incorrect": "Try once more.",
+        "remediation": "Look at the example again.",
+        "reveal": "Czechia"
+      },
+      "learning": {
+        "knowledge_refs": [],
+        "outcome_refs": [
+          {
+            "outcome_id": "17d72987-9e00-5cd4-a144-84b7377f76be",
+            "stable_code": "E-A1-M01-L03-OUTCOME"
+          }
+        ],
+        "evidence_map": [],
+        "difficulty": 0.15
+      },
+      "runtime": {
+        "completion_policy": "exposure_v1",
+        "evaluator_version": "deterministic-1.0.0",
+        "presentation_seed": "ce9b5337-a328-5d4b-ba5b-d5a0d74cdb0e",
+        "presentation_order": [],
+        "max_retries": 3,
+        "auto_advance_allowed": false
+      }
+    },
+    {
+      "schema_version": "1.8",
+      "id": "432c280f-98bf-5df9-8438-cc230eb8af50",
+      "stable_code": "E-A1-M01-L03-COUNTRY-PL",
+      "type": "vocabulary_intro",
+      "language": "en",
+      "variety": "en-GB",
+      "cefr": "A1",
+      "content_version_id": "4a53dbf8-bcaf-5374-b3a6-2d86f8ea87a4",
+      "presentation": {
+        "instruction_key": "P6_VOCABULARY_INTRO",
+        "prompt": "Listen to the country name.",
+        "media_refs": [
+          {
+            "asset_id": "323c6dca-a589-5cc2-aebe-2d363651c81f",
+            "asset_version": 2,
+            "asset_stable_code": "VEC_FLAG_PL",
+            "role": "visual_0"
+          },
+          {
+            "asset_id": "0ff765d3-9149-54c8-b841-28676adf3083",
+            "asset_version": 2,
+            "asset_stable_code": "AUD_ENG_M01_WORDS_COUNTRY_PL",
+            "role": "audio_1"
+          },
+          {
+            "asset_id": "e89c40df-dd1a-5c8e-b8cf-54a4b7fb2d39",
+            "asset_version": 2,
+            "asset_stable_code": "AUD_ENG_M01_WORDS_COUNTRY_PL_SLOW",
+            "role": "audio_2"
+          }
+        ],
+        "accessibility": {
+          "keyboard_action": "Use Tab to move, Space to choose and Enter on the submit button.",
+          "feedback_live_region": true
+        },
+        "stimulus": "Poland"
+      },
+      "response": {
+        "kind": "none",
+        "answer_policy": {
+          "id": "E-A1-M01-L03-COUNTRY-PL-ANSWER",
+          "version": "1.0.0",
+          "mode": "exposure",
+          "normalization": {
+            "unicode": "NFC",
+            "locale": "en-GB",
+            "case_sensitive": false,
+            "collapse_whitespace": true,
+            "punctuation_sensitive": false,
+            "apostrophe_equivalent": true,
+            "diacritics_sensitive": true
+          }
+        }
+      },
+      "feedback": {
+        "correct": "Correct.",
+        "incorrect": "Try once more.",
+        "remediation": "Look at the example again.",
+        "reveal": "Poland"
+      },
+      "learning": {
+        "knowledge_refs": [],
+        "outcome_refs": [
+          {
+            "outcome_id": "17d72987-9e00-5cd4-a144-84b7377f76be",
+            "stable_code": "E-A1-M01-L03-OUTCOME"
+          }
+        ],
+        "evidence_map": [],
+        "difficulty": 0.15
+      },
+      "runtime": {
+        "completion_policy": "exposure_v1",
+        "evaluator_version": "deterministic-1.0.0",
+        "presentation_seed": "432c280f-98bf-5df9-8438-cc230eb8af50",
+        "presentation_order": [],
+        "max_retries": 3,
+        "auto_advance_allowed": false
+      }
+    },
+    {
+      "schema_version": "1.8",
+      "id": "9f8d5a91-49a5-52e7-bacf-2796ff9c4bfb",
+      "stable_code": "E-A1-M01-L03-COUNTRY-DE",
+      "type": "vocabulary_intro",
+      "language": "en",
+      "variety": "en-GB",
+      "cefr": "A1",
+      "content_version_id": "4a53dbf8-bcaf-5374-b3a6-2d86f8ea87a4",
+      "presentation": {
+        "instruction_key": "P6_VOCABULARY_INTRO",
+        "prompt": "Listen to the country name.",
+        "media_refs": [
+          {
+            "asset_id": "f41141a3-82af-5631-bbd0-e1a2ead89144",
+            "asset_version": 2,
+            "asset_stable_code": "VEC_FLAG_DE",
+            "role": "visual_0"
+          },
+          {
+            "asset_id": "9182b242-c157-5587-a6da-23c8bbd89908",
+            "asset_version": 2,
+            "asset_stable_code": "AUD_ENG_M01_WORDS_COUNTRY_DE",
+            "role": "audio_1"
+          },
+          {
+            "asset_id": "41cac4f4-b651-59a2-aa44-0d8dc755acd1",
+            "asset_version": 2,
+            "asset_stable_code": "AUD_ENG_M01_WORDS_COUNTRY_DE_SLOW",
+            "role": "audio_2"
+          }
+        ],
+        "accessibility": {
+          "keyboard_action": "Use Tab to move, Space to choose and Enter on the submit button.",
+          "feedback_live_region": true
+        },
+        "stimulus": "Germany"
+      },
+      "response": {
+        "kind": "none",
+        "answer_policy": {
+          "id": "E-A1-M01-L03-COUNTRY-DE-ANSWER",
+          "version": "1.0.0",
+          "mode": "exposure",
+          "normalization": {
+            "unicode": "NFC",
+            "locale": "en-GB",
+            "case_sensitive": false,
+            "collapse_whitespace": true,
+            "punctuation_sensitive": false,
+            "apostrophe_equivalent": true,
+            "diacritics_sensitive": true
+          }
+        }
+      },
+      "feedback": {
+        "correct": "Correct.",
+        "incorrect": "Try once more.",
+        "remediation": "Look at the example again.",
+        "reveal": "Germany"
+      },
+      "learning": {
+        "knowledge_refs": [],
+        "outcome_refs": [
+          {
+            "outcome_id": "17d72987-9e00-5cd4-a144-84b7377f76be",
+            "stable_code": "E-A1-M01-L03-OUTCOME"
+          }
+        ],
+        "evidence_map": [],
+        "difficulty": 0.15
+      },
+      "runtime": {
+        "completion_policy": "exposure_v1",
+        "evaluator_version": "deterministic-1.0.0",
+        "presentation_seed": "9f8d5a91-49a5-52e7-bacf-2796ff9c4bfb",
+        "presentation_order": [],
+        "max_retries": 3,
+        "auto_advance_allowed": false
+      }
+    },
+    {
+      "schema_version": "1.8",
+      "id": "7ad125f5-2ecc-5977-a799-3d26957597fd",
+      "stable_code": "E-A1-M01-L03-COUNTRY-ES",
+      "type": "vocabulary_intro",
+      "language": "en",
+      "variety": "en-GB",
+      "cefr": "A1",
+      "content_version_id": "4a53dbf8-bcaf-5374-b3a6-2d86f8ea87a4",
+      "presentation": {
+        "instruction_key": "P6_VOCABULARY_INTRO",
+        "prompt": "Listen to the country name.",
+        "media_refs": [
+          {
+            "asset_id": "d53fcc32-7ef0-5023-8027-119470c1954c",
+            "asset_version": 2,
+            "asset_stable_code": "VEC_FLAG_ES",
+            "role": "visual_0"
+          },
+          {
+            "asset_id": "ed3f8cb2-be6a-5296-ab76-6269c0532cbb",
+            "asset_version": 2,
+            "asset_stable_code": "AUD_ENG_M01_WORDS_COUNTRY_ES",
+            "role": "audio_1"
+          },
+          {
+            "asset_id": "634c69e0-4c0b-5cfd-8a2d-ee9c83d841ff",
+            "asset_version": 2,
+            "asset_stable_code": "AUD_ENG_M01_WORDS_COUNTRY_ES_SLOW",
+            "role": "audio_2"
+          }
+        ],
+        "accessibility": {
+          "keyboard_action": "Use Tab to move, Space to choose and Enter on the submit button.",
+          "feedback_live_region": true
+        },
+        "stimulus": "Spain"
+      },
+      "response": {
+        "kind": "none",
+        "answer_policy": {
+          "id": "E-A1-M01-L03-COUNTRY-ES-ANSWER",
+          "version": "1.0.0",
+          "mode": "exposure",
+          "normalization": {
+            "unicode": "NFC",
+            "locale": "en-GB",
+            "case_sensitive": false,
+            "collapse_whitespace": true,
+            "punctuation_sensitive": false,
+            "apostrophe_equivalent": true,
+            "diacritics_sensitive": true
+          }
+        }
+      },
+      "feedback": {
+        "correct": "Correct.",
+        "incorrect": "Try once more.",
+        "remediation": "Look at the example again.",
+        "reveal": "Spain"
+      },
+      "learning": {
+        "knowledge_refs": [],
+        "outcome_refs": [
+          {
+            "outcome_id": "17d72987-9e00-5cd4-a144-84b7377f76be",
+            "stable_code": "E-A1-M01-L03-OUTCOME"
+          }
+        ],
+        "evidence_map": [],
+        "difficulty": 0.15
+      },
+      "runtime": {
+        "completion_policy": "exposure_v1",
+        "evaluator_version": "deterministic-1.0.0",
+        "presentation_seed": "7ad125f5-2ecc-5977-a799-3d26957597fd",
+        "presentation_order": [],
+        "max_retries": 3,
+        "auto_advance_allowed": false
+      }
+    },
+    {
+      "schema_version": "1.8",
+      "id": "b0221326-eda9-5acb-9cd8-4e2f56358b75",
+      "stable_code": "E-A1-M01-L03-WHERE-FROM",
+      "type": "sentence_intro",
+      "language": "en",
+      "variety": "en-GB",
+      "cefr": "A1",
+      "content_version_id": "4a53dbf8-bcaf-5374-b3a6-2d86f8ea87a4",
+      "presentation": {
+        "instruction_key": "P6_SENTENCE_INTRO",
+        "prompt": "Listen to the question and reply.",
+        "media_refs": [
+          {
+            "asset_id": "f91c08e9-9161-51c3-93f0-90cc13c4e703",
+            "asset_version": 2,
+            "asset_stable_code": "AUD_ENG_M01_WORDS_FROM_Q",
+            "role": "audio_0"
+          },
+          {
+            "asset_id": "e07b0ea6-fcfd-5651-a109-84ecca39b9a1",
+            "asset_version": 2,
+            "asset_stable_code": "AUD_ENG_M01_WORDS_FROM_Q_SLOW",
+            "role": "audio_1"
+          },
+          {
+            "asset_id": "6d347538-3553-58c5-a502-3a7eab0c5d67",
+            "asset_version": 2,
+            "asset_stable_code": "AUD_ENG_M01_WORDS_FROM_UA",
+            "role": "audio_2"
+          },
+          {
+            "asset_id": "5c9f1c32-87e2-5a7b-836d-9d2414806b15",
+            "asset_version": 2,
+            "asset_stable_code": "AUD_ENG_M01_WORDS_FROM_UA_SLOW",
+            "role": "audio_3"
+          }
+        ],
+        "accessibility": {
+          "keyboard_action": "Use Tab to move, Space to choose and Enter on the submit button.",
+          "feedback_live_region": true
+        },
+        "stimulus": "Where are you from? — I'm from Ukraine."
+      },
+      "response": {
+        "kind": "none",
+        "answer_policy": {
+          "id": "E-A1-M01-L03-WHERE-FROM-ANSWER",
+          "version": "1.0.0",
+          "mode": "exposure",
+          "normalization": {
+            "unicode": "NFC",
+            "locale": "en-GB",
+            "case_sensitive": false,
+            "collapse_whitespace": true,
+            "punctuation_sensitive": false,
+            "apostrophe_equivalent": true,
+            "diacritics_sensitive": true
+          }
+        }
+      },
+      "feedback": {
+        "correct": "Correct.",
+        "incorrect": "Try once more.",
+        "remediation": "Look at the example again.",
+        "reveal": "Where are you from? — I'm from Ukraine."
+      },
+      "learning": {
+        "knowledge_refs": [],
+        "outcome_refs": [
+          {
+            "outcome_id": "17d72987-9e00-5cd4-a144-84b7377f76be",
+            "stable_code": "E-A1-M01-L03-OUTCOME"
+          }
+        ],
+        "evidence_map": [],
+        "difficulty": 0.15
+      },
+      "runtime": {
+        "completion_policy": "exposure_v1",
+        "evaluator_version": "deterministic-1.0.0",
+        "presentation_seed": "b0221326-eda9-5acb-9cd8-4e2f56358b75",
+        "presentation_order": [],
+        "max_retries": 3,
+        "auto_advance_allowed": false
+      }
+    },
+    {
+      "schema_version": "1.8",
+      "id": "15a453a2-dcae-586d-948e-d3340cc611fd",
+      "stable_code": "E-A1-M01-L03-INVERSION",
+      "type": "full_typing",
+      "language": "en",
+      "variety": "en-GB",
+      "cefr": "A1",
+      "content_version_id": "4a53dbf8-bcaf-5374-b3a6-2d86f8ea87a4",
+      "presentation": {
+        "instruction_key": "P6_FULL_TYPING",
+        "prompt": "Turn the statement into a yes/no question.",
+        "media_refs": [],
+        "accessibility": {
+          "keyboard_action": "Use Tab to move, Space to choose and Enter on the submit button.",
+          "feedback_live_region": true
+        },
+        "stimulus": "You are from Poland."
+      },
+      "response": {
+        "kind": "text",
+        "answer_policy": {
+          "id": "E-A1-M01-L03-INVERSION-ANSWER",
+          "version": "1.0.0",
+          "mode": "text",
+          "normalization": {
+            "unicode": "NFC",
+            "locale": "en-GB",
+            "case_sensitive": false,
+            "collapse_whitespace": true,
+            "punctuation_sensitive": false,
+            "apostrophe_equivalent": true,
+            "diacritics_sensitive": true
+          },
+          "accepted_text": [
+            "Are you from Poland?"
+          ]
+        }
+      },
+      "feedback": {
+        "correct": "Are comes before you in this question.",
+        "incorrect": "Start with the verb, then the person.",
+        "remediation": "Start with the verb, then the person.",
+        "reveal": "Are you from Poland?"
+      },
+      "learning": {
+        "knowledge_refs": [
+          {
+            "knowledge_item_id": "54ab5a38-9d5c-5326-82fe-b91822cf7c43",
+            "stable_code": "E-A1-M01-L03-K-INVERSION",
+            "role": "practice"
+          }
+        ],
+        "outcome_refs": [
+          {
+            "outcome_id": "17d72987-9e00-5cd4-a144-84b7377f76be",
+            "stable_code": "E-A1-M01-L03-OUTCOME"
+          }
+        ],
+        "evidence_map": [
+          {
+            "skill": "grammar",
+            "facet": "grammar_form",
+            "weight": 1
+          },
+          {
+            "skill": "grammar",
+            "facet": "context_use",
+            "weight": 1
+          }
+        ],
+        "difficulty": 0.15
+      },
+      "runtime": {
+        "completion_policy": "correct_or_reveal_v1",
+        "evaluator_version": "deterministic-1.0.0",
+        "presentation_seed": "15a453a2-dcae-586d-948e-d3340cc611fd",
+        "presentation_order": [],
+        "max_retries": 3,
+        "auto_advance_allowed": false
+      }
+    },
+    {
+      "schema_version": "1.8",
+      "id": "1a3fe6db-15b6-5f56-8202-2e7ad17b4a38",
+      "stable_code": "E-A1-M01-L03-SHORT-YES",
+      "type": "full_typing",
+      "language": "en",
+      "variety": "en-GB",
+      "cefr": "A1",
+      "content_version_id": "4a53dbf8-bcaf-5374-b3a6-2d86f8ea87a4",
+      "presentation": {
+        "instruction_key": "P6_FULL_TYPING",
+        "prompt": "You are from Poland. Give a short positive answer.",
+        "media_refs": [],
+        "accessibility": {
+          "keyboard_action": "Use Tab to move, Space to choose and Enter on the submit button.",
+          "feedback_live_region": true
+        },
+        "stimulus": "Are you from Poland?"
+      },
+      "response": {
+        "kind": "text",
+        "answer_policy": {
+          "id": "E-A1-M01-L03-SHORT-YES-ANSWER",
+          "version": "1.0.0",
+          "mode": "text",
+          "normalization": {
+            "unicode": "NFC",
+            "locale": "en-GB",
+            "case_sensitive": false,
+            "collapse_whitespace": true,
+            "punctuation_sensitive": false,
+            "apostrophe_equivalent": true,
+            "diacritics_sensitive": true
+          },
+          "accepted_text": [
+            "Yes, I am."
+          ]
+        }
+      },
+      "feedback": {
+        "correct": "Correct.",
+        "incorrect": "Do not contract am at the end of this answer.",
+        "remediation": "Do not contract am at the end of this answer.",
+        "reveal": "Yes, I am."
+      },
+      "learning": {
+        "knowledge_refs": [
+          {
+            "knowledge_item_id": "83c83111-fd25-56ed-b2dd-d1d69b6eca62",
+            "stable_code": "E-A1-M01-L03-K-SHORT-YES",
+            "role": "practice"
+          }
+        ],
+        "outcome_refs": [
+          {
+            "outcome_id": "17d72987-9e00-5cd4-a144-84b7377f76be",
+            "stable_code": "E-A1-M01-L03-OUTCOME"
+          }
+        ],
+        "evidence_map": [
+          {
+            "skill": "grammar",
+            "facet": "context_use",
+            "weight": 1
+          }
+        ],
+        "difficulty": 0.15
+      },
+      "runtime": {
+        "completion_policy": "correct_or_reveal_v1",
+        "evaluator_version": "deterministic-1.0.0",
+        "presentation_seed": "1a3fe6db-15b6-5f56-8202-2e7ad17b4a38",
+        "presentation_order": [],
+        "max_retries": 3,
+        "auto_advance_allowed": false
+      }
+    },
+    {
+      "schema_version": "1.8",
+      "id": "0889791e-57be-5eb5-a0c4-f53f78280d5f",
+      "stable_code": "E-A1-M01-L03-SHORT-NO",
+      "type": "full_typing",
+      "language": "en",
+      "variety": "en-GB",
+      "cefr": "A1",
+      "content_version_id": "4a53dbf8-bcaf-5374-b3a6-2d86f8ea87a4",
+      "presentation": {
+        "instruction_key": "P6_FULL_TYPING",
+        "prompt": "You are from Spain. Give a short negative answer.",
+        "media_refs": [],
+        "accessibility": {
+          "keyboard_action": "Use Tab to move, Space to choose and Enter on the submit button.",
+          "feedback_live_region": true
+        },
+        "stimulus": "Are you from Poland?"
+      },
+      "response": {
+        "kind": "text",
+        "answer_policy": {
+          "id": "E-A1-M01-L03-SHORT-NO-ANSWER",
+          "version": "1.0.0",
+          "mode": "text",
+          "normalization": {
+            "unicode": "NFC",
+            "locale": "en-GB",
+            "case_sensitive": false,
+            "collapse_whitespace": true,
+            "punctuation_sensitive": false,
+            "apostrophe_equivalent": true,
+            "diacritics_sensitive": true
+          },
+          "accepted_text": [
+            "No, I'm not.",
+            "No, I am not."
+          ]
+        }
+      },
+      "feedback": {
+        "correct": "Correct.",
+        "incorrect": "Answer for yourself using I.",
+        "remediation": "Answer for yourself using I.",
+        "reveal": "No, I'm not."
+      },
+      "learning": {
+        "knowledge_refs": [
+          {
+            "knowledge_item_id": "a91722fc-9836-56cf-b775-921057616a97",
+            "stable_code": "E-A1-M01-L03-K-SHORT-NO",
+            "role": "practice"
+          }
+        ],
+        "outcome_refs": [
+          {
+            "outcome_id": "17d72987-9e00-5cd4-a144-84b7377f76be",
+            "stable_code": "E-A1-M01-L03-OUTCOME"
+          }
+        ],
+        "evidence_map": [
+          {
+            "skill": "grammar",
+            "facet": "context_use",
+            "weight": 1
+          }
+        ],
+        "difficulty": 0.15
+      },
+      "runtime": {
+        "completion_policy": "correct_or_reveal_v1",
+        "evaluator_version": "deterministic-1.0.0",
+        "presentation_seed": "0889791e-57be-5eb5-a0c4-f53f78280d5f",
+        "presentation_order": [],
+        "max_retries": 3,
+        "auto_advance_allowed": false
+      }
+    },
+    {
+      "schema_version": "1.8",
+      "id": "e2ba43fd-f84f-5255-b60e-7cd0c14ff482",
+      "stable_code": "E-A1-M01-L03-PROFILE",
+      "type": "reading",
+      "language": "en",
+      "variety": "en-GB",
+      "cefr": "A1",
+      "content_version_id": "4a53dbf8-bcaf-5374-b3a6-2d86f8ea87a4",
+      "presentation": {
+        "instruction_key": "P6_READING",
+        "prompt": "Choose the matching profile.",
+        "media_refs": [],
+        "accessibility": {
+          "keyboard_action": "Use Tab to move, Space to choose and Enter on the submit button.",
+          "feedback_live_region": true
+        },
+        "stimulus": "She's from Spain.",
+        "options": [
+          {
+            "id": "O0",
+            "label": "Lena — Poland"
+          },
+          {
+            "id": "O1",
+            "label": "Sofía — Spain"
+          },
+          {
+            "id": "O2",
+            "label": "Eva — Czechia"
+          }
+        ]
+      },
+      "response": {
+        "kind": "single",
+        "answer_policy": {
+          "id": "E-A1-M01-L03-PROFILE-ANSWER",
+          "version": "1.0.0",
+          "mode": "single",
+          "normalization": {
+            "unicode": "NFC",
+            "locale": "en-GB",
+            "case_sensitive": false,
+            "collapse_whitespace": true,
+            "punctuation_sensitive": false,
+            "apostrophe_equivalent": true,
+            "diacritics_sensitive": true
+          },
+          "accepted_option_ids": [
+            "O1"
+          ]
+        }
+      },
+      "feedback": {
+        "correct": "Correct.",
+        "incorrect": "Look for the country, not just the name.",
+        "remediation": "Look for the country, not just the name.",
+        "reveal": "Sofía — Spain"
+      },
+      "learning": {
+        "knowledge_refs": [
+          {
+            "knowledge_item_id": "648260e0-58d5-5f4b-955b-95805a1331af",
+            "stable_code": "E-A1-M01-L03-K-PROFILE",
+            "role": "practice"
+          }
+        ],
+        "outcome_refs": [
+          {
+            "outcome_id": "17d72987-9e00-5cd4-a144-84b7377f76be",
+            "stable_code": "E-A1-M01-L03-OUTCOME"
+          }
+        ],
+        "evidence_map": [
+          {
+            "skill": "vocabulary",
+            "facet": "meaning",
+            "weight": 1
+          }
+        ],
+        "difficulty": 0.15
+      },
+      "runtime": {
+        "completion_policy": "correct_or_reveal_v1",
+        "evaluator_version": "deterministic-1.0.0",
+        "presentation_seed": "e2ba43fd-f84f-5255-b60e-7cd0c14ff482",
+        "presentation_order": [
+          "O0",
+          "O1",
+          "O2"
+        ],
+        "max_retries": 3,
+        "auto_advance_allowed": false
+      }
+    },
+    {
+      "schema_version": "1.8",
+      "id": "487ad28e-99e7-5eb1-bea9-f47c97995290",
+      "stable_code": "E-A1-M01-L03-ORIGIN-ONE",
+      "type": "listening_gist",
+      "language": "en",
+      "variety": "en-GB",
+      "cefr": "A1",
+      "content_version_id": "4a53dbf8-bcaf-5374-b3a6-2d86f8ea87a4",
+      "presentation": {
+        "instruction_key": "P6_LISTENING_GIST",
+        "prompt": "Which country is the speaker from?",
+        "media_refs": [
+          {
+            "asset_id": "1a8e6cc4-a118-5bd4-a440-3e4a8fe1faaa",
+            "asset_version": 2,
+            "asset_stable_code": "AUD_ENG_M01_WORDS_SELF_INTRO",
+            "role": "audio_0"
+          },
+          {
+            "asset_id": "a488349d-2bca-5ef2-863b-6170be330ae9",
+            "asset_version": 2,
+            "asset_stable_code": "AUD_ENG_M01_WORDS_SELF_INTRO_SLOW",
+            "role": "audio_1"
+          }
+        ],
+        "accessibility": {
+          "keyboard_action": "Use Tab to move, Space to choose and Enter on the submit button.",
+          "feedback_live_region": true
+        },
+        "options": [
+          {
+            "id": "O0",
+            "label": "the UK"
+          },
+          {
+            "id": "O1",
+            "label": "Poland"
+          },
+          {
+            "id": "O2",
+            "label": "Ukraine"
+          },
+          {
+            "id": "O3",
+            "label": "Spain"
+          }
+        ]
+      },
+      "response": {
+        "kind": "single",
+        "answer_policy": {
+          "id": "E-A1-M01-L03-ORIGIN-ONE-ANSWER",
+          "version": "1.0.0",
+          "mode": "single",
+          "normalization": {
+            "unicode": "NFC",
+            "locale": "en-GB",
+            "case_sensitive": false,
+            "collapse_whitespace": true,
+            "punctuation_sensitive": false,
+            "apostrophe_equivalent": true,
+            "diacritics_sensitive": true
+          },
+          "accepted_option_ids": [
+            "O2"
+          ]
+        }
+      },
+      "feedback": {
+        "correct": "Correct.",
+        "incorrect": "Listen for the words after from.",
+        "remediation": "Listen for the words after from.",
+        "reveal": "Ukraine"
+      },
+      "learning": {
+        "knowledge_refs": [
+          {
+            "knowledge_item_id": "4d40b5ef-cbe5-5539-bec9-66a30dfce3f2",
+            "stable_code": "E-A1-M01-L03-K-ORIGIN-ONE",
+            "role": "practice"
+          }
+        ],
+        "outcome_refs": [
+          {
+            "outcome_id": "17d72987-9e00-5cd4-a144-84b7377f76be",
+            "stable_code": "E-A1-M01-L03-OUTCOME"
+          }
+        ],
+        "evidence_map": [
+          {
+            "skill": "listening",
+            "facet": "listening_gist",
+            "weight": 1
+          }
+        ],
+        "difficulty": 0.15
+      },
+      "runtime": {
+        "completion_policy": "correct_or_reveal_v1",
+        "evaluator_version": "deterministic-1.0.0",
+        "presentation_seed": "487ad28e-99e7-5eb1-bea9-f47c97995290",
+        "presentation_order": [
+          "O0",
+          "O1",
+          "O2",
+          "O3"
+        ],
+        "max_retries": 3,
+        "auto_advance_allowed": false,
+        "transcript_policy": {
+          "version": "after-attempt-1",
+          "allow_accessibility_override": true
+        }
+      }
+    },
+    {
+      "schema_version": "1.8",
+      "id": "b2fcf9d4-1c75-582e-8032-8f3f7d0dd2a4",
+      "stable_code": "E-A1-M01-L03-ORIGIN-TWO",
+      "type": "listening_gist",
+      "language": "en",
+      "variety": "en-GB",
+      "cefr": "A1",
+      "content_version_id": "4a53dbf8-bcaf-5374-b3a6-2d86f8ea87a4",
+      "presentation": {
+        "instruction_key": "P6_LISTENING_GIST",
+        "prompt": "Which country is the speaker from?",
+        "media_refs": [
+          {
+            "asset_id": "96fbe9bb-ad37-5fb8-8dce-f5026e642620",
+            "asset_version": 2,
+            "asset_stable_code": "AUD_ENG_M01_DIALOGUES_L04_FIRST_CONTACT_TURN_04",
+            "role": "audio_0"
+          },
+          {
+            "asset_id": "670398f4-4e84-5617-8883-c2474c39b9d6",
+            "asset_version": 2,
+            "asset_stable_code": "AUD_ENG_M01_DIALOGUES_L04_FIRST_CONTACT_TURN_04_SLOW",
+            "role": "audio_1"
+          },
+          {
+            "asset_id": "623db132-8f9b-5cfd-af48-63b723c57bee",
+            "asset_version": 2,
+            "asset_stable_code": "AV_ENG_DANIEL_01",
+            "role": "avatar_2"
+          }
+        ],
+        "accessibility": {
+          "keyboard_action": "Use Tab to move, Space to choose and Enter on the submit button.",
+          "feedback_live_region": true
+        },
+        "options": [
+          {
+            "id": "O0",
+            "label": "the UK"
+          },
+          {
+            "id": "O1",
+            "label": "Poland"
+          },
+          {
+            "id": "O2",
+            "label": "Ukraine"
+          },
+          {
+            "id": "O3",
+            "label": "Spain"
+          }
+        ]
+      },
+      "response": {
+        "kind": "single",
+        "answer_policy": {
+          "id": "E-A1-M01-L03-ORIGIN-TWO-ANSWER",
+          "version": "1.0.0",
+          "mode": "single",
+          "normalization": {
+            "unicode": "NFC",
+            "locale": "en-GB",
+            "case_sensitive": false,
+            "collapse_whitespace": true,
+            "punctuation_sensitive": false,
+            "apostrophe_equivalent": true,
+            "diacritics_sensitive": true
+          },
+          "accepted_option_ids": [
+            "O0"
+          ]
+        }
+      },
+      "feedback": {
+        "correct": "Correct.",
+        "incorrect": "Listen for the words after from.",
+        "remediation": "Listen for the words after from.",
+        "reveal": "the UK"
+      },
+      "learning": {
+        "knowledge_refs": [
+          {
+            "knowledge_item_id": "fa2aa90f-de5c-5c60-957f-d212d4a2f4fe",
+            "stable_code": "E-A1-M01-L03-K-ORIGIN-TWO",
+            "role": "practice"
+          }
+        ],
+        "outcome_refs": [
+          {
+            "outcome_id": "17d72987-9e00-5cd4-a144-84b7377f76be",
+            "stable_code": "E-A1-M01-L03-OUTCOME"
+          }
+        ],
+        "evidence_map": [
+          {
+            "skill": "listening",
+            "facet": "listening_gist",
+            "weight": 1
+          }
+        ],
+        "difficulty": 0.15
+      },
+      "runtime": {
+        "completion_policy": "correct_or_reveal_v1",
+        "evaluator_version": "deterministic-1.0.0",
+        "presentation_seed": "b2fcf9d4-1c75-582e-8032-8f3f7d0dd2a4",
+        "presentation_order": [
+          "O0",
+          "O1",
+          "O2",
+          "O3"
+        ],
+        "max_retries": 3,
+        "auto_advance_allowed": false,
+        "transcript_policy": {
+          "version": "after-attempt-1",
+          "allow_accessibility_override": true
+        }
+      }
+    },
+    {
+      "schema_version": "1.8",
+      "id": "b4605921-4538-5b27-aa29-43afe2e68163",
+      "stable_code": "E-A1-M01-L03-ORIGIN-THREE",
+      "type": "listening_gist",
+      "language": "en",
+      "variety": "en-GB",
+      "cefr": "A1",
+      "content_version_id": "4a53dbf8-bcaf-5374-b3a6-2d86f8ea87a4",
+      "presentation": {
+        "instruction_key": "P6_LISTENING_GIST",
+        "prompt": "Which country is the speaker from?",
+        "media_refs": [
+          {
+            "asset_id": "f2586133-ec08-5264-a535-18cdc219e6b6",
+            "asset_version": 2,
+            "asset_stable_code": "AUD_ENG_M01_DIALOGUES_L04_FIRST_CONTACT_TURN_03",
+            "role": "audio_0"
+          },
+          {
+            "asset_id": "5cbb7f49-7d79-541a-a2a7-cb87dd255e0c",
+            "asset_version": 2,
+            "asset_stable_code": "AUD_ENG_M01_DIALOGUES_L04_FIRST_CONTACT_TURN_03_SLOW",
+            "role": "audio_1"
+          },
+          {
+            "asset_id": "84621e38-8b2a-5b9a-931a-a8a428108603",
+            "asset_version": 2,
+            "asset_stable_code": "AV_ENG_MAYA_01",
+            "role": "avatar_2"
+          }
+        ],
+        "accessibility": {
+          "keyboard_action": "Use Tab to move, Space to choose and Enter on the submit button.",
+          "feedback_live_region": true
+        },
+        "options": [
+          {
+            "id": "O0",
+            "label": "the UK"
+          },
+          {
+            "id": "O1",
+            "label": "Poland"
+          },
+          {
+            "id": "O2",
+            "label": "Ukraine"
+          },
+          {
+            "id": "O3",
+            "label": "Spain"
+          }
+        ]
+      },
+      "response": {
+        "kind": "single",
+        "answer_policy": {
+          "id": "E-A1-M01-L03-ORIGIN-THREE-ANSWER",
+          "version": "1.0.0",
+          "mode": "single",
+          "normalization": {
+            "unicode": "NFC",
+            "locale": "en-GB",
+            "case_sensitive": false,
+            "collapse_whitespace": true,
+            "punctuation_sensitive": false,
+            "apostrophe_equivalent": true,
+            "diacritics_sensitive": true
+          },
+          "accepted_option_ids": [
+            "O2"
+          ]
+        }
+      },
+      "feedback": {
+        "correct": "Correct.",
+        "incorrect": "Listen for the words after from.",
+        "remediation": "Listen for the words after from.",
+        "reveal": "Ukraine"
+      },
+      "learning": {
+        "knowledge_refs": [
+          {
+            "knowledge_item_id": "c3358b01-c907-51b3-89be-1882ce146003",
+            "stable_code": "E-A1-M01-L03-K-ORIGIN-THREE",
+            "role": "practice"
+          }
+        ],
+        "outcome_refs": [
+          {
+            "outcome_id": "17d72987-9e00-5cd4-a144-84b7377f76be",
+            "stable_code": "E-A1-M01-L03-OUTCOME"
+          }
+        ],
+        "evidence_map": [
+          {
+            "skill": "listening",
+            "facet": "listening_gist",
+            "weight": 1
+          }
+        ],
+        "difficulty": 0.15
+      },
+      "runtime": {
+        "completion_policy": "correct_or_reveal_v1",
+        "evaluator_version": "deterministic-1.0.0",
+        "presentation_seed": "b4605921-4538-5b27-aa29-43afe2e68163",
+        "presentation_order": [
+          "O0",
+          "O1",
+          "O2",
+          "O3"
+        ],
+        "max_retries": 3,
+        "auto_advance_allowed": false,
+        "transcript_policy": {
+          "version": "after-attempt-1",
+          "allow_accessibility_override": true
+        }
+      }
+    },
+    {
+      "schema_version": "1.8",
+      "id": "c21f4428-02da-5e52-80aa-a7cc2ece1bf1",
+      "stable_code": "E-A1-M01-L03-CITY-LON",
+      "type": "vocabulary_intro",
+      "language": "en",
+      "variety": "en-GB",
+      "cefr": "A1",
+      "content_version_id": "4a53dbf8-bcaf-5374-b3a6-2d86f8ea87a4",
+      "presentation": {
+        "instruction_key": "P6_VOCABULARY_INTRO",
+        "prompt": "Listen and notice the spelling.",
+        "media_refs": [
+          {
+            "asset_id": "5da21627-455e-53a8-adf1-0bf2731a7385",
+            "asset_version": 2,
+            "asset_stable_code": "AUD_ENG_M01_WORDS_CITY_LON",
+            "role": "audio_0"
+          },
+          {
+            "asset_id": "3346eba6-0aa2-559d-95ff-3e1a4208a3cf",
+            "asset_version": 2,
+            "asset_stable_code": "AUD_ENG_M01_WORDS_CITY_LON_SLOW",
+            "role": "audio_1"
+          }
+        ],
+        "accessibility": {
+          "keyboard_action": "Use Tab to move, Space to choose and Enter on the submit button.",
+          "feedback_live_region": true
+        },
+        "stimulus": "London · L-O-N-D-O-N"
+      },
+      "response": {
+        "kind": "none",
+        "answer_policy": {
+          "id": "E-A1-M01-L03-CITY-LON-ANSWER",
+          "version": "1.0.0",
+          "mode": "exposure",
+          "normalization": {
+            "unicode": "NFC",
+            "locale": "en-GB",
+            "case_sensitive": false,
+            "collapse_whitespace": true,
+            "punctuation_sensitive": false,
+            "apostrophe_equivalent": true,
+            "diacritics_sensitive": true
+          }
+        }
+      },
+      "feedback": {
+        "correct": "Correct.",
+        "incorrect": "Try once more.",
+        "remediation": "Look at the example again.",
+        "reveal": "London · L-O-N-D-O-N"
+      },
+      "learning": {
+        "knowledge_refs": [],
+        "outcome_refs": [
+          {
+            "outcome_id": "17d72987-9e00-5cd4-a144-84b7377f76be",
+            "stable_code": "E-A1-M01-L03-OUTCOME"
+          }
+        ],
+        "evidence_map": [],
+        "difficulty": 0.15
+      },
+      "runtime": {
+        "completion_policy": "exposure_v1",
+        "evaluator_version": "deterministic-1.0.0",
+        "presentation_seed": "c21f4428-02da-5e52-80aa-a7cc2ece1bf1",
+        "presentation_order": [],
+        "max_retries": 3,
+        "auto_advance_allowed": false
+      }
+    },
+    {
+      "schema_version": "1.8",
+      "id": "36958896-d9b3-53c0-979f-b908f4e81c98",
+      "stable_code": "E-A1-M01-L03-CITY-PRA",
+      "type": "vocabulary_intro",
+      "language": "en",
+      "variety": "en-GB",
+      "cefr": "A1",
+      "content_version_id": "4a53dbf8-bcaf-5374-b3a6-2d86f8ea87a4",
+      "presentation": {
+        "instruction_key": "P6_VOCABULARY_INTRO",
+        "prompt": "Listen and notice the spelling.",
+        "media_refs": [
+          {
+            "asset_id": "b0a88a05-a2ba-5f97-9cba-a4dbc059cbac",
+            "asset_version": 2,
+            "asset_stable_code": "AUD_ENG_M01_WORDS_CITY_PRA",
+            "role": "audio_0"
+          },
+          {
+            "asset_id": "4d03f857-d7f3-503c-ad75-2d62601781fe",
+            "asset_version": 2,
+            "asset_stable_code": "AUD_ENG_M01_WORDS_CITY_PRA_SLOW",
+            "role": "audio_1"
+          }
+        ],
+        "accessibility": {
+          "keyboard_action": "Use Tab to move, Space to choose and Enter on the submit button.",
+          "feedback_live_region": true
+        },
+        "stimulus": "Prague · P-R-A-G-U-E"
+      },
+      "response": {
+        "kind": "none",
+        "answer_policy": {
+          "id": "E-A1-M01-L03-CITY-PRA-ANSWER",
+          "version": "1.0.0",
+          "mode": "exposure",
+          "normalization": {
+            "unicode": "NFC",
+            "locale": "en-GB",
+            "case_sensitive": false,
+            "collapse_whitespace": true,
+            "punctuation_sensitive": false,
+            "apostrophe_equivalent": true,
+            "diacritics_sensitive": true
+          }
+        }
+      },
+      "feedback": {
+        "correct": "Correct.",
+        "incorrect": "Try once more.",
+        "remediation": "Look at the example again.",
+        "reveal": "Prague · P-R-A-G-U-E"
+      },
+      "learning": {
+        "knowledge_refs": [],
+        "outcome_refs": [
+          {
+            "outcome_id": "17d72987-9e00-5cd4-a144-84b7377f76be",
+            "stable_code": "E-A1-M01-L03-OUTCOME"
+          }
+        ],
+        "evidence_map": [],
+        "difficulty": 0.15
+      },
+      "runtime": {
+        "completion_policy": "exposure_v1",
+        "evaluator_version": "deterministic-1.0.0",
+        "presentation_seed": "36958896-d9b3-53c0-979f-b908f4e81c98",
+        "presentation_order": [],
+        "max_retries": 3,
+        "auto_advance_allowed": false
+      }
+    },
+    {
+      "schema_version": "1.8",
+      "id": "f1e41ac2-1d53-5036-81ce-823192cfb307",
+      "stable_code": "E-A1-M01-L03-CITY-KYI",
+      "type": "vocabulary_intro",
+      "language": "en",
+      "variety": "en-GB",
+      "cefr": "A1",
+      "content_version_id": "4a53dbf8-bcaf-5374-b3a6-2d86f8ea87a4",
+      "presentation": {
+        "instruction_key": "P6_VOCABULARY_INTRO",
+        "prompt": "Listen and notice the spelling.",
+        "media_refs": [
+          {
+            "asset_id": "4acb9784-f078-5452-951f-91bccc9336cb",
+            "asset_version": 2,
+            "asset_stable_code": "AUD_ENG_M01_WORDS_CITY_KYI",
+            "role": "audio_0"
+          },
+          {
+            "asset_id": "cf16c80e-0502-5da5-a33a-d8b10e14af0b",
+            "asset_version": 2,
+            "asset_stable_code": "AUD_ENG_M01_WORDS_CITY_KYI_SLOW",
+            "role": "audio_1"
+          }
+        ],
+        "accessibility": {
+          "keyboard_action": "Use Tab to move, Space to choose and Enter on the submit button.",
+          "feedback_live_region": true
+        },
+        "stimulus": "Kyiv · K-Y-I-V"
+      },
+      "response": {
+        "kind": "none",
+        "answer_policy": {
+          "id": "E-A1-M01-L03-CITY-KYI-ANSWER",
+          "version": "1.0.0",
+          "mode": "exposure",
+          "normalization": {
+            "unicode": "NFC",
+            "locale": "en-GB",
+            "case_sensitive": false,
+            "collapse_whitespace": true,
+            "punctuation_sensitive": false,
+            "apostrophe_equivalent": true,
+            "diacritics_sensitive": true
+          }
+        }
+      },
+      "feedback": {
+        "correct": "Correct.",
+        "incorrect": "Try once more.",
+        "remediation": "Look at the example again.",
+        "reveal": "Kyiv · K-Y-I-V"
+      },
+      "learning": {
+        "knowledge_refs": [],
+        "outcome_refs": [
+          {
+            "outcome_id": "17d72987-9e00-5cd4-a144-84b7377f76be",
+            "stable_code": "E-A1-M01-L03-OUTCOME"
+          }
+        ],
+        "evidence_map": [],
+        "difficulty": 0.15
+      },
+      "runtime": {
+        "completion_policy": "exposure_v1",
+        "evaluator_version": "deterministic-1.0.0",
+        "presentation_seed": "f1e41ac2-1d53-5036-81ce-823192cfb307",
+        "presentation_order": [],
+        "max_retries": 3,
+        "auto_advance_allowed": false
+      }
+    },
+    {
+      "schema_version": "1.8",
+      "id": "442eff15-971c-5a9d-9985-88458031ae6b",
+      "stable_code": "E-A1-M01-L03-CITY-WAR",
+      "type": "vocabulary_intro",
+      "language": "en",
+      "variety": "en-GB",
+      "cefr": "A1",
+      "content_version_id": "4a53dbf8-bcaf-5374-b3a6-2d86f8ea87a4",
+      "presentation": {
+        "instruction_key": "P6_VOCABULARY_INTRO",
+        "prompt": "Listen and notice the spelling.",
+        "media_refs": [
+          {
+            "asset_id": "5f32b3d3-3ed2-5685-a3a9-e819878f6aad",
+            "asset_version": 2,
+            "asset_stable_code": "AUD_ENG_M01_WORDS_CITY_WAR",
+            "role": "audio_0"
+          },
+          {
+            "asset_id": "50ca7fa6-537c-5b45-bea8-23991cbd8a6b",
+            "asset_version": 2,
+            "asset_stable_code": "AUD_ENG_M01_WORDS_CITY_WAR_SLOW",
+            "role": "audio_1"
+          }
+        ],
+        "accessibility": {
+          "keyboard_action": "Use Tab to move, Space to choose and Enter on the submit button.",
+          "feedback_live_region": true
+        },
+        "stimulus": "Warsaw · W-A-R-S-A-W"
+      },
+      "response": {
+        "kind": "none",
+        "answer_policy": {
+          "id": "E-A1-M01-L03-CITY-WAR-ANSWER",
+          "version": "1.0.0",
+          "mode": "exposure",
+          "normalization": {
+            "unicode": "NFC",
+            "locale": "en-GB",
+            "case_sensitive": false,
+            "collapse_whitespace": true,
+            "punctuation_sensitive": false,
+            "apostrophe_equivalent": true,
+            "diacritics_sensitive": true
+          }
+        }
+      },
+      "feedback": {
+        "correct": "Correct.",
+        "incorrect": "Try once more.",
+        "remediation": "Look at the example again.",
+        "reveal": "Warsaw · W-A-R-S-A-W"
+      },
+      "learning": {
+        "knowledge_refs": [],
+        "outcome_refs": [
+          {
+            "outcome_id": "17d72987-9e00-5cd4-a144-84b7377f76be",
+            "stable_code": "E-A1-M01-L03-OUTCOME"
+          }
+        ],
+        "evidence_map": [],
+        "difficulty": 0.15
+      },
+      "runtime": {
+        "completion_policy": "exposure_v1",
+        "evaluator_version": "deterministic-1.0.0",
+        "presentation_seed": "442eff15-971c-5a9d-9985-88458031ae6b",
+        "presentation_order": [],
+        "max_retries": 3,
+        "auto_advance_allowed": false
+      }
+    },
+    {
+      "schema_version": "1.8",
+      "id": "166d33ba-99f4-5d9e-9add-d03336755627",
+      "stable_code": "E-A1-M01-L03-SPELL-HELP",
+      "type": "sentence_intro",
+      "language": "en",
+      "variety": "en-GB",
+      "cefr": "A1",
+      "content_version_id": "4a53dbf8-bcaf-5374-b3a6-2d86f8ea87a4",
+      "presentation": {
+        "instruction_key": "P6_SENTENCE_INTRO",
+        "prompt": "Ask for spelling help.",
+        "media_refs": [
+          {
+            "asset_id": "a3176b3a-a78a-59c6-b71b-b05326e6897c",
+            "asset_version": 2,
+            "asset_stable_code": "AUD_ENG_M01_WORDS_SPELL_Q",
+            "role": "audio_0"
+          },
+          {
+            "asset_id": "4f2f2bfa-5b73-5605-9090-e2dcfe67d4a0",
+            "asset_version": 2,
+            "asset_stable_code": "AUD_ENG_M01_WORDS_SPELL_Q_SLOW",
+            "role": "audio_1"
+          }
+        ],
+        "accessibility": {
+          "keyboard_action": "Use Tab to move, Space to choose and Enter on the submit button.",
+          "feedback_live_region": true
+        },
+        "stimulus": "How do you spell it?"
+      },
+      "response": {
+        "kind": "none",
+        "answer_policy": {
+          "id": "E-A1-M01-L03-SPELL-HELP-ANSWER",
+          "version": "1.0.0",
+          "mode": "exposure",
+          "normalization": {
+            "unicode": "NFC",
+            "locale": "en-GB",
+            "case_sensitive": false,
+            "collapse_whitespace": true,
+            "punctuation_sensitive": false,
+            "apostrophe_equivalent": true,
+            "diacritics_sensitive": true
+          }
+        }
+      },
+      "feedback": {
+        "correct": "Correct.",
+        "incorrect": "Try once more.",
+        "remediation": "Look at the example again.",
+        "reveal": "How do you spell it?"
+      },
+      "learning": {
+        "knowledge_refs": [],
+        "outcome_refs": [
+          {
+            "outcome_id": "17d72987-9e00-5cd4-a144-84b7377f76be",
+            "stable_code": "E-A1-M01-L03-OUTCOME"
+          }
+        ],
+        "evidence_map": [],
+        "difficulty": 0.15
+      },
+      "runtime": {
+        "completion_policy": "exposure_v1",
+        "evaluator_version": "deterministic-1.0.0",
+        "presentation_seed": "166d33ba-99f4-5d9e-9add-d03336755627",
+        "presentation_order": [],
+        "max_retries": 3,
+        "auto_advance_allowed": false
+      }
+    },
+    {
+      "schema_version": "1.8",
+      "id": "5da4a0b4-82aa-5094-89db-e745ce705f5b",
+      "stable_code": "E-A1-M01-L03-Z-NOTE",
+      "type": "sentence_intro",
+      "language": "en",
+      "variety": "en-GB",
+      "cefr": "A1",
+      "content_version_id": "4a53dbf8-bcaf-5374-b3a6-2d86f8ea87a4",
+      "presentation": {
+        "instruction_key": "P6_SENTENCE_INTRO",
+        "prompt": "British and American English",
+        "media_refs": [
+          {
+            "asset_id": "c423ca97-19cf-5ce7-b622-d3eb9fbe2d3d",
+            "asset_version": 2,
+            "asset_stable_code": "AUD_ENG_M01_WORDS_LETTER_Z",
+            "role": "audio_0"
+          },
+          {
+            "asset_id": "296abb88-78d8-5c0c-a35a-68638b055066",
+            "asset_version": 2,
+            "asset_stable_code": "AUD_ENG_M01_WORDS_LETTER_Z_SLOW",
+            "role": "audio_1"
+          }
+        ],
+        "accessibility": {
+          "keyboard_action": "Use Tab to move, Space to choose and Enter on the submit button.",
+          "feedback_live_region": true
+        },
+        "stimulus": "In British English, Z is usually “zed”. In American English, it is usually “zee”. The recording uses British English."
+      },
+      "response": {
+        "kind": "none",
+        "answer_policy": {
+          "id": "E-A1-M01-L03-Z-NOTE-ANSWER",
+          "version": "1.0.0",
+          "mode": "exposure",
+          "normalization": {
+            "unicode": "NFC",
+            "locale": "en-GB",
+            "case_sensitive": false,
+            "collapse_whitespace": true,
+            "punctuation_sensitive": false,
+            "apostrophe_equivalent": true,
+            "diacritics_sensitive": true
+          }
+        }
+      },
+      "feedback": {
+        "correct": "Correct.",
+        "incorrect": "Try once more.",
+        "remediation": "Look at the example again.",
+        "reveal": "In British English, Z is usually “zed”. In American English, it is usually “zee”. The recording uses British English."
+      },
+      "learning": {
+        "knowledge_refs": [],
+        "outcome_refs": [
+          {
+            "outcome_id": "17d72987-9e00-5cd4-a144-84b7377f76be",
+            "stable_code": "E-A1-M01-L03-OUTCOME"
+          }
+        ],
+        "evidence_map": [],
+        "difficulty": 0.15
+      },
+      "runtime": {
+        "completion_policy": "exposure_v1",
+        "evaluator_version": "deterministic-1.0.0",
+        "presentation_seed": "5da4a0b4-82aa-5094-89db-e745ce705f5b",
+        "presentation_order": [],
+        "max_retries": 3,
+        "auto_advance_allowed": false
+      }
+    },
+    {
+      "schema_version": "1.8",
+      "id": "a94de8cb-0f9a-5161-bfb0-f1336d69c6cd",
+      "stable_code": "E-A1-M01-L03-SPELL-NAME",
+      "type": "listening_detail",
+      "language": "en",
+      "variety": "en-GB",
+      "cefr": "A1",
+      "content_version_id": "4a53dbf8-bcaf-5374-b3a6-2d86f8ea87a4",
+      "presentation": {
+        "instruction_key": "P6_LISTENING_DETAIL",
+        "prompt": "Play the three letters in order. Which name do they spell?",
+        "media_refs": [
+          {
+            "asset_id": "af34b826-6579-571d-976e-f606d51b5a81",
+            "asset_version": 2,
+            "asset_stable_code": "AUD_ENG_M01_WORDS_LETTER_B",
+            "role": "audio_0"
+          },
+          {
+            "asset_id": "d52e6d70-35ca-54b0-a430-7a14ca33bf49",
+            "asset_version": 2,
+            "asset_stable_code": "AUD_ENG_M01_WORDS_LETTER_B_SLOW",
+            "role": "audio_1"
+          },
+          {
+            "asset_id": "e8329dd9-32ed-5a24-8114-426065f9b573",
+            "asset_version": 2,
+            "asset_stable_code": "AUD_ENG_M01_WORDS_LETTER_E",
+            "role": "audio_2"
+          },
+          {
+            "asset_id": "8b05a065-4a93-584f-a85b-01826ae221d0",
+            "asset_version": 2,
+            "asset_stable_code": "AUD_ENG_M01_WORDS_LETTER_E_SLOW",
+            "role": "audio_3"
+          },
+          {
+            "asset_id": "0028ade5-4c3f-5b01-becb-078e9a1b07d0",
+            "asset_version": 2,
+            "asset_stable_code": "AUD_ENG_M01_WORDS_LETTER_N",
+            "role": "audio_4"
+          },
+          {
+            "asset_id": "d8638e57-cbce-5305-9669-83cf5a5187ac",
+            "asset_version": 2,
+            "asset_stable_code": "AUD_ENG_M01_WORDS_LETTER_N_SLOW",
+            "role": "audio_5"
+          }
+        ],
+        "accessibility": {
+          "keyboard_action": "Use Tab to move, Space to choose and Enter on the submit button.",
+          "feedback_live_region": true
+        },
+        "options": [
+          {
+            "id": "O0",
+            "label": "Bea"
+          },
+          {
+            "id": "O1",
+            "label": "Jen"
+          },
+          {
+            "id": "O2",
+            "label": "Ben"
+          }
+        ]
+      },
+      "response": {
+        "kind": "single",
+        "answer_policy": {
+          "id": "E-A1-M01-L03-SPELL-NAME-ANSWER",
+          "version": "1.0.0",
+          "mode": "single",
+          "normalization": {
+            "unicode": "NFC",
+            "locale": "en-GB",
+            "case_sensitive": false,
+            "collapse_whitespace": true,
+            "punctuation_sensitive": false,
+            "apostrophe_equivalent": true,
+            "diacritics_sensitive": true
+          },
+          "accepted_option_ids": [
+            "O2"
+          ]
+        }
+      },
+      "feedback": {
+        "correct": "Correct.",
+        "incorrect": "Listen to each letter, then read the names again.",
+        "remediation": "Listen to each letter, then read the names again.",
+        "reveal": "Ben"
+      },
+      "learning": {
+        "knowledge_refs": [
+          {
+            "knowledge_item_id": "f1eee97d-f150-5245-b3a6-2cfe2d3d512f",
+            "stable_code": "E-A1-M01-L03-K-SPELL-NAME",
+            "role": "practice"
+          }
+        ],
+        "outcome_refs": [
+          {
+            "outcome_id": "17d72987-9e00-5cd4-a144-84b7377f76be",
+            "stable_code": "E-A1-M01-L03-OUTCOME"
+          }
+        ],
+        "evidence_map": [
+          {
+            "skill": "listening",
+            "facet": "listening_recognition",
+            "weight": 1
+          }
+        ],
+        "difficulty": 0.15
+      },
+      "runtime": {
+        "completion_policy": "correct_or_reveal_v1",
+        "evaluator_version": "deterministic-1.0.0",
+        "presentation_seed": "a94de8cb-0f9a-5161-bfb0-f1336d69c6cd",
+        "presentation_order": [
+          "O0",
+          "O1",
+          "O2"
+        ],
+        "max_retries": 3,
+        "auto_advance_allowed": false,
+        "transcript_policy": {
+          "version": "after-attempt-1",
+          "allow_accessibility_override": true
+        }
+      }
+    },
+    {
+      "schema_version": "1.8",
+      "id": "83dc55c5-54a0-51cb-8955-030636dd9bde",
+      "stable_code": "E-A1-M01-L03-THE-UK",
+      "type": "sentence_intro",
+      "language": "en",
+      "variety": "en-GB",
+      "cefr": "A1",
+      "content_version_id": "4a53dbf8-bcaf-5374-b3a6-2d86f8ea87a4",
+      "presentation": {
+        "instruction_key": "P6_SENTENCE_INTRO",
+        "prompt": "A country name with the",
+        "media_refs": [],
+        "accessibility": {
+          "keyboard_action": "Use Tab to move, Space to choose and Enter on the submit button.",
+          "feedback_live_region": true
+        },
+        "stimulus": "In both British and American English, say “I'm from the UK”. Most country names here do not need the: “I'm from Ukraine”."
+      },
+      "response": {
+        "kind": "none",
+        "answer_policy": {
+          "id": "E-A1-M01-L03-THE-UK-ANSWER",
+          "version": "1.0.0",
+          "mode": "exposure",
+          "normalization": {
+            "unicode": "NFC",
+            "locale": "en-GB",
+            "case_sensitive": false,
+            "collapse_whitespace": true,
+            "punctuation_sensitive": false,
+            "apostrophe_equivalent": true,
+            "diacritics_sensitive": true
+          }
+        }
+      },
+      "feedback": {
+        "correct": "Correct.",
+        "incorrect": "Try once more.",
+        "remediation": "Look at the example again.",
+        "reveal": "In both British and American English, say “I'm from the UK”. Most country names here do not need the: “I'm from Ukraine”."
+      },
+      "learning": {
+        "knowledge_refs": [],
+        "outcome_refs": [
+          {
+            "outcome_id": "17d72987-9e00-5cd4-a144-84b7377f76be",
+            "stable_code": "E-A1-M01-L03-OUTCOME"
+          }
+        ],
+        "evidence_map": [],
+        "difficulty": 0.15
+      },
+      "runtime": {
+        "completion_policy": "exposure_v1",
+        "evaluator_version": "deterministic-1.0.0",
+        "presentation_seed": "83dc55c5-54a0-51cb-8955-030636dd9bde",
+        "presentation_order": [],
+        "max_retries": 3,
+        "auto_advance_allowed": false
+      }
+    },
+    {
+      "schema_version": "1.8",
+      "id": "d6b2cc5e-e813-5e7c-87ff-68a0731aefe3",
+      "stable_code": "E-A1-M01-L03-SAMPLE-ORIGIN",
+      "type": "role_play",
+      "language": "en",
+      "variety": "en-GB",
+      "cefr": "A1",
+      "content_version_id": "4a53dbf8-bcaf-5374-b3a6-2d86f8ea87a4",
+      "presentation": {
+        "instruction_key": "P6_ROLE_PLAY",
+        "prompt": "Your sample profile says Ukraine. Answer in a full sentence.",
+        "media_refs": [],
+        "accessibility": {
+          "keyboard_action": "Use Tab to move, Space to choose and Enter on the submit button.",
+          "feedback_live_region": true
+        },
+        "stimulus": "Where are you from?"
+      },
+      "response": {
+        "kind": "text",
+        "answer_policy": {
+          "id": "E-A1-M01-L03-SAMPLE-ORIGIN-ANSWER",
+          "version": "1.0.0",
+          "mode": "text",
+          "normalization": {
+            "unicode": "NFC",
+            "locale": "en-GB",
+            "case_sensitive": false,
+            "collapse_whitespace": true,
+            "punctuation_sensitive": false,
+            "apostrophe_equivalent": true,
+            "diacritics_sensitive": true
+          },
+          "accepted_text": [
+            "I'm from Ukraine.",
+            "I am from Ukraine."
+          ]
+        }
+      },
+      "feedback": {
+        "correct": "Correct.",
+        "incorrect": "Use I, the verb be and from.",
+        "remediation": "Use I, the verb be and from.",
+        "reveal": "I'm from Ukraine."
+      },
+      "learning": {
+        "knowledge_refs": [
+          {
+            "knowledge_item_id": "8169656b-9b1e-5d74-b1b1-129b9dc09daa",
+            "stable_code": "E-A1-M01-L03-K-SAMPLE-ORIGIN",
+            "role": "practice"
+          }
+        ],
+        "outcome_refs": [
+          {
+            "outcome_id": "17d72987-9e00-5cd4-a144-84b7377f76be",
+            "stable_code": "E-A1-M01-L03-OUTCOME"
+          }
+        ],
+        "evidence_map": [
+          {
+            "skill": "writing",
+            "facet": "production",
+            "weight": 1
+          }
+        ],
+        "difficulty": 0.15
+      },
+      "runtime": {
+        "completion_policy": "correct_or_reveal_v1",
+        "evaluator_version": "deterministic-1.0.0",
+        "presentation_seed": "d6b2cc5e-e813-5e7c-87ff-68a0731aefe3",
+        "presentation_order": [],
+        "max_retries": 3,
+        "auto_advance_allowed": false
+      }
+    },
+    {
+      "schema_version": "1.8",
+      "id": "cba9828f-d295-501b-b5c5-12396ffc5249",
+      "stable_code": "E-A1-M01-L03-QUESTION",
+      "type": "translation",
+      "language": "en",
+      "variety": "en-GB",
+      "cefr": "A1",
+      "content_version_id": "4a53dbf8-bcaf-5374-b3a6-2d86f8ea87a4",
+      "presentation": {
+        "instruction_key": "P6_TRANSLATION",
+        "prompt": "Translate into English: Звідки ви?",
+        "media_refs": [],
+        "accessibility": {
+          "keyboard_action": "Use Tab to move, Space to choose and Enter on the submit button.",
+          "feedback_live_region": true
+        }
+      },
+      "response": {
+        "kind": "text",
+        "answer_policy": {
+          "id": "E-A1-M01-L03-QUESTION-ANSWER",
+          "version": "1.0.0",
+          "mode": "text",
+          "normalization": {
+            "unicode": "NFC",
+            "locale": "en-GB",
+            "case_sensitive": false,
+            "collapse_whitespace": true,
+            "punctuation_sensitive": false,
+            "apostrophe_equivalent": true,
+            "diacritics_sensitive": true
+          },
+          "accepted_text": [
+            "Where are you from?"
+          ]
+        }
+      },
+      "feedback": {
+        "correct": "Correct.",
+        "incorrect": "Ask about a place. Finish with from.",
+        "remediation": "Ask about a place. Finish with from.",
+        "reveal": "Where are you from?"
+      },
+      "learning": {
+        "knowledge_refs": [
+          {
+            "knowledge_item_id": "ebb1c468-a98e-59c7-8680-0d115c52ed71",
+            "stable_code": "E-A1-M01-L03-K-QUESTION",
+            "role": "practice"
+          }
+        ],
+        "outcome_refs": [
+          {
+            "outcome_id": "17d72987-9e00-5cd4-a144-84b7377f76be",
+            "stable_code": "E-A1-M01-L03-OUTCOME"
+          }
+        ],
+        "evidence_map": [
+          {
+            "skill": "writing",
+            "facet": "production",
+            "weight": 1
+          },
+          {
+            "skill": "grammar",
+            "facet": "grammar_form",
+            "weight": 1
+          }
+        ],
+        "difficulty": 0.15
+      },
+      "runtime": {
+        "completion_policy": "correct_or_reveal_v1",
+        "evaluator_version": "deterministic-1.0.0",
+        "presentation_seed": "cba9828f-d295-501b-b5c5-12396ffc5249",
+        "presentation_order": [],
+        "max_retries": 3,
+        "auto_advance_allowed": false
+      }
+    }
+  ],
+  "media_pins": [
+    {
+      "asset_id": "785aec4a-b2b2-59cf-b7de-3078c77f1f19",
+      "stable_code": "VEC_FLAG_GB",
+      "asset_version": 2,
+      "checksum": "ef3219e288f562f38ffd2aa099f569565c2b56d3683be5f3bf83bba283ffe592",
+      "byte_length": 1428,
+      "kind": "vector",
+      "scope": {
+        "language": "en",
+        "variety": "common"
+      },
+      "decorative": false
+    },
+    {
+      "asset_id": "dfd4129a-98f9-557a-90ac-e683a96d96c2",
+      "stable_code": "AUD_ENG_M01_WORDS_COUNTRY_GB",
+      "asset_version": 2,
+      "checksum": "1cc8ecf3c69c681c089b57f09621bc3c787fa2a2753853e26a40e20f4a02b1a2",
+      "byte_length": 34596,
+      "kind": "audio",
+      "scope": {
+        "language": "en",
+        "variety": "en-GB"
+      },
+      "decorative": false
+    },
+    {
+      "asset_id": "ab87995f-f2a6-5d0b-bb6c-fe5242258b64",
+      "stable_code": "AUD_ENG_M01_WORDS_COUNTRY_GB_SLOW",
+      "asset_version": 2,
+      "checksum": "437ea25b159a276e78ec9e681f42059d7f80d54f6790cc17946fa09eec2ed0a5",
+      "byte_length": 42608,
+      "kind": "audio",
+      "scope": {
+        "language": "en",
+        "variety": "en-GB"
+      },
+      "decorative": false
+    },
+    {
+      "asset_id": "2f888ad5-38ae-5d71-be34-b77ba3e476c7",
+      "stable_code": "VEC_FLAG_UA",
+      "asset_version": 2,
+      "checksum": "a962f5271ea26ba9285a1079f05c4ec4d0d88e17022943b7409750ec67e0a842",
+      "byte_length": 203,
+      "kind": "vector",
+      "scope": {
+        "language": "en",
+        "variety": "common"
+      },
+      "decorative": false
+    },
+    {
+      "asset_id": "337fd216-0ad0-5ee1-861b-dc03f6f1551f",
+      "stable_code": "AUD_ENG_M01_WORDS_COUNTRY_UA",
+      "asset_version": 2,
+      "checksum": "2ace1265979e679879219c09a98ddd8702c23cde6e924fb735bbcad383fedd81",
+      "byte_length": 33482,
+      "kind": "audio",
+      "scope": {
+        "language": "en",
+        "variety": "en-GB"
+      },
+      "decorative": false
+    },
+    {
+      "asset_id": "8afd64d0-a775-5d3e-b848-e53220be0baa",
+      "stable_code": "AUD_ENG_M01_WORDS_COUNTRY_UA_SLOW",
+      "asset_version": 2,
+      "checksum": "65756d907d8b85ced58179620df649ce61ae8f61dd53fb329aaa2990f04f4002",
+      "byte_length": 41018,
+      "kind": "audio",
+      "scope": {
+        "language": "en",
+        "variety": "en-GB"
+      },
+      "decorative": false
+    },
+    {
+      "asset_id": "ae940034-c704-591f-897b-2669aafbe16c",
+      "stable_code": "VEC_FLAG_CZ",
+      "asset_version": 2,
+      "checksum": "8927e9936e484b3953fc2115c769be3a961a7d6d458ed8bb6a36e154523a1636",
+      "byte_length": 239,
+      "kind": "vector",
+      "scope": {
+        "language": "en",
+        "variety": "common"
+      },
+      "decorative": false
+    },
+    {
+      "asset_id": "16f4b606-e809-5a2c-9c70-573a7f57a9ad",
+      "stable_code": "AUD_ENG_M01_WORDS_COUNTRY_CZ",
+      "asset_version": 2,
+      "checksum": "0fc98a16e6d3d8b27517bd4e35b15217a9f7b940e8fea6b367bdf4880dd60060",
+      "byte_length": 28466,
+      "kind": "audio",
+      "scope": {
+        "language": "en",
+        "variety": "en-GB"
+      },
+      "decorative": false
+    },
+    {
+      "asset_id": "a2c572e5-ca5b-546b-b0ce-15ed93f504e7",
+      "stable_code": "AUD_ENG_M01_WORDS_COUNTRY_CZ_SLOW",
+      "asset_version": 2,
+      "checksum": "dd754132aee02da61d9dbfc1655ee1128ab56c00a0c1ab5062513e5c1a1adf13",
+      "byte_length": 34600,
+      "kind": "audio",
+      "scope": {
+        "language": "en",
+        "variety": "en-GB"
+      },
+      "decorative": false
+    },
+    {
+      "asset_id": "323c6dca-a589-5cc2-aebe-2d363651c81f",
+      "stable_code": "VEC_FLAG_PL",
+      "asset_version": 2,
+      "checksum": "d7ffe03be7d9c0f2944215e38398a6cbbd42bb4c3f29d87cb68f276aace379e3",
+      "byte_length": 188,
+      "kind": "vector",
+      "scope": {
+        "language": "en",
+        "variety": "common"
+      },
+      "decorative": false
+    },
+    {
+      "asset_id": "0ff765d3-9149-54c8-b841-28676adf3083",
+      "stable_code": "AUD_ENG_M01_WORDS_COUNTRY_PL",
+      "asset_version": 2,
+      "checksum": "c044ef406783a938388ae4a7b020abd9b2050535cf747357c8fbff924a56f6a4",
+      "byte_length": 30696,
+      "kind": "audio",
+      "scope": {
+        "language": "en",
+        "variety": "en-GB"
+      },
+      "decorative": false
+    },
+    {
+      "asset_id": "e89c40df-dd1a-5c8e-b8cf-54a4b7fb2d39",
+      "stable_code": "AUD_ENG_M01_WORDS_COUNTRY_PL_SLOW",
+      "asset_version": 2,
+      "checksum": "7dcaa18124514e6e2e517ae665124f0d3af7fb050e00f0d4bcd8115743273434",
+      "byte_length": 37462,
+      "kind": "audio",
+      "scope": {
+        "language": "en",
+        "variety": "en-GB"
+      },
+      "decorative": false
+    },
+    {
+      "asset_id": "f41141a3-82af-5631-bbd0-e1a2ead89144",
+      "stable_code": "VEC_FLAG_DE",
+      "asset_version": 2,
+      "checksum": "4f3330fb3dad27b02c8a4cd23ccad457c0cfed51d26c3d3e8ef1371bc8abf427",
+      "byte_length": 256,
+      "kind": "vector",
+      "scope": {
+        "language": "en",
+        "variety": "common"
+      },
+      "decorative": false
+    },
+    {
+      "asset_id": "9182b242-c157-5587-a6da-23c8bbd89908",
+      "stable_code": "AUD_ENG_M01_WORDS_COUNTRY_DE",
+      "asset_version": 2,
+      "checksum": "aedde2f8aae3fc7abea67911b33820ba63793c874bc8a594ab6024383ad5be2b",
+      "byte_length": 71934,
+      "kind": "audio",
+      "scope": {
+        "language": "en",
+        "variety": "en-GB"
+      },
+      "decorative": false
+    },
+    {
+      "asset_id": "41cac4f4-b651-59a2-aa44-0d8dc755acd1",
+      "stable_code": "AUD_ENG_M01_WORDS_COUNTRY_DE_SLOW",
+      "asset_version": 2,
+      "checksum": "570b6871d2af5385157d44db02e445a8171e7ed1bed892e532b09a4034662539",
+      "byte_length": 89096,
+      "kind": "audio",
+      "scope": {
+        "language": "en",
+        "variety": "en-GB"
+      },
+      "decorative": false
+    },
+    {
+      "asset_id": "d53fcc32-7ef0-5023-8027-119470c1954c",
+      "stable_code": "VEC_FLAG_ES",
+      "asset_version": 2,
+      "checksum": "524001ea6918d3e99dc374c04c1495c752a849217dd528cf2be3d608f37251e2",
+      "byte_length": 63418,
+      "kind": "vector",
+      "scope": {
+        "language": "en",
+        "variety": "common"
+      },
+      "decorative": false
+    },
+    {
+      "asset_id": "ed3f8cb2-be6a-5296-ab76-6269c0532cbb",
+      "stable_code": "AUD_ENG_M01_WORDS_COUNTRY_ES",
+      "asset_version": 2,
+      "checksum": "3f5fe28124dbe971c9e94def54f1294369c4203edfd99afdd913689ab30c7e70",
+      "byte_length": 26794,
+      "kind": "audio",
+      "scope": {
+        "language": "en",
+        "variety": "en-GB"
+      },
+      "decorative": false
+    },
+    {
+      "asset_id": "634c69e0-4c0b-5cfd-8a2d-ee9c83d841ff",
+      "stable_code": "AUD_ENG_M01_WORDS_COUNTRY_ES_SLOW",
+      "asset_version": 2,
+      "checksum": "166a409d0a95128b23245469480050e1e50512b1ef3e2527198e939409e32a7e",
+      "byte_length": 32746,
+      "kind": "audio",
+      "scope": {
+        "language": "en",
+        "variety": "en-GB"
+      },
+      "decorative": false
+    },
+    {
+      "asset_id": "f91c08e9-9161-51c3-93f0-90cc13c4e703",
+      "stable_code": "AUD_ENG_M01_WORDS_FROM_Q",
+      "asset_version": 2,
+      "checksum": "f75ee0033248da67ea407067e65599b0d81e6b23e0eb6a33322904d1e157d0cb",
+      "byte_length": 94226,
+      "kind": "audio",
+      "scope": {
+        "language": "en",
+        "variety": "en-GB"
+      },
+      "decorative": false
+    },
+    {
+      "asset_id": "e07b0ea6-fcfd-5651-a109-84ecca39b9a1",
+      "stable_code": "AUD_ENG_M01_WORDS_FROM_Q_SLOW",
+      "asset_version": 2,
+      "checksum": "8881cd7ef642c905fd06fbb2d6ac37df338eff197bc29e6bdc96bb537d0960a7",
+      "byte_length": 116662,
+      "kind": "audio",
+      "scope": {
+        "language": "en",
+        "variety": "en-GB"
+      },
+      "decorative": false
+    },
+    {
+      "asset_id": "6d347538-3553-58c5-a502-3a7eab0c5d67",
+      "stable_code": "AUD_ENG_M01_WORDS_FROM_UA",
+      "asset_version": 2,
+      "checksum": "5534197efc4d20868867f4b8b9d299bb5a9e6d1b8c498624ce5efcb6e7f00b6b",
+      "byte_length": 47414,
+      "kind": "audio",
+      "scope": {
+        "language": "en",
+        "variety": "en-GB"
+      },
+      "decorative": false
+    },
+    {
+      "asset_id": "5c9f1c32-87e2-5a7b-836d-9d2414806b15",
+      "stable_code": "AUD_ENG_M01_WORDS_FROM_UA_SLOW",
+      "asset_version": 2,
+      "checksum": "c25cb428bbec39ac105e747c20f656c20203626d3e3d48059506160dd0d8a74d",
+      "byte_length": 58670,
+      "kind": "audio",
+      "scope": {
+        "language": "en",
+        "variety": "en-GB"
+      },
+      "decorative": false
+    },
+    {
+      "asset_id": "1a8e6cc4-a118-5bd4-a440-3e4a8fe1faaa",
+      "stable_code": "AUD_ENG_M01_WORDS_SELF_INTRO",
+      "asset_version": 2,
+      "checksum": "3cf20fee74a56133ccbf3cd31de74e8c68b402e442f5af0b9249520a2e339dc0",
+      "byte_length": 159426,
+      "kind": "audio",
+      "scope": {
+        "language": "en",
+        "variety": "en-GB"
+      },
+      "decorative": false
+    },
+    {
+      "asset_id": "a488349d-2bca-5ef2-863b-6170be330ae9",
+      "stable_code": "AUD_ENG_M01_WORDS_SELF_INTRO_SLOW",
+      "asset_version": 2,
+      "checksum": "4d0f4c8e52c92b786a697887873773504876a84fb4b31cbfe2bcd7050301b44a",
+      "byte_length": 198646,
+      "kind": "audio",
+      "scope": {
+        "language": "en",
+        "variety": "en-GB"
+      },
+      "decorative": false
+    },
+    {
+      "asset_id": "96fbe9bb-ad37-5fb8-8dce-f5026e642620",
+      "stable_code": "AUD_ENG_M01_DIALOGUES_L04_FIRST_CONTACT_TURN_04",
+      "asset_version": 2,
+      "checksum": "45e900265991e37037b8bdc99850c9a6270923286651f15365c35a30a33b7bfb",
+      "byte_length": 104814,
+      "kind": "audio",
+      "scope": {
+        "language": "en",
+        "variety": "en-GB"
+      },
+      "decorative": false
+    },
+    {
+      "asset_id": "670398f4-4e84-5617-8883-c2474c39b9d6",
+      "stable_code": "AUD_ENG_M01_DIALOGUES_L04_FIRST_CONTACT_TURN_04_SLOW",
+      "asset_version": 2,
+      "checksum": "848f0be8bbb6a5b4e3984a7ed17a59e54e1294acda8ddafb97f7c56d54218f2e",
+      "byte_length": 130316,
+      "kind": "audio",
+      "scope": {
+        "language": "en",
+        "variety": "en-GB"
+      },
+      "decorative": false
+    },
+    {
+      "asset_id": "623db132-8f9b-5cfd-af48-63b723c57bee",
+      "stable_code": "AV_ENG_DANIEL_01",
+      "asset_version": 2,
+      "checksum": "8a33e6c8834c4c6da60b9e321066ce665e22ee3160a2a2166f10a7708844a894",
+      "byte_length": 1163,
+      "kind": "avatar",
+      "scope": {
+        "language": "en",
+        "variety": "common"
+      },
+      "decorative": false
+    },
+    {
+      "asset_id": "f2586133-ec08-5264-a535-18cdc219e6b6",
+      "stable_code": "AUD_ENG_M01_DIALOGUES_L04_FIRST_CONTACT_TURN_03",
+      "asset_version": 2,
+      "checksum": "74ad9d4bff1d33e1b357bb9af7b9da945c541e73382f55f701c6a459fcd165bd",
+      "byte_length": 124876,
+      "kind": "audio",
+      "scope": {
+        "language": "en",
+        "variety": "en-GB"
+      },
+      "decorative": false
+    },
+    {
+      "asset_id": "5cbb7f49-7d79-541a-a2a7-cb87dd255e0c",
+      "stable_code": "AUD_ENG_M01_DIALOGUES_L04_FIRST_CONTACT_TURN_03_SLOW",
+      "asset_version": 2,
+      "checksum": "8a7f9a4b86b69d0480259affd0d76b8ce3b420e0fc5b73bcc12c5a17925b6b5b",
+      "byte_length": 155116,
+      "kind": "audio",
+      "scope": {
+        "language": "en",
+        "variety": "en-GB"
+      },
+      "decorative": false
+    },
+    {
+      "asset_id": "84621e38-8b2a-5b9a-931a-a8a428108603",
+      "stable_code": "AV_ENG_MAYA_01",
+      "asset_version": 2,
+      "checksum": "61aea745e7c9849bb084929945844c64aa84d690c1a6f9ba3e7b8800cd501a2b",
+      "byte_length": 1226,
+      "kind": "avatar",
+      "scope": {
+        "language": "en",
+        "variety": "common"
+      },
+      "decorative": false
+    },
+    {
+      "asset_id": "5da21627-455e-53a8-adf1-0bf2731a7385",
+      "stable_code": "AUD_ENG_M01_WORDS_CITY_LON",
+      "asset_version": 2,
+      "checksum": "b56f99f8041337ed19af43f42a9038aa730ce80bcb1cee01c3c52749edf26f83",
+      "byte_length": 27352,
+      "kind": "audio",
+      "scope": {
+        "language": "en",
+        "variety": "en-GB"
+      },
+      "decorative": false
+    },
+    {
+      "asset_id": "3346eba6-0aa2-559d-95ff-3e1a4208a3cf",
+      "stable_code": "AUD_ENG_M01_WORDS_CITY_LON_SLOW",
+      "asset_version": 2,
+      "checksum": "6368cea9945401701e38f371265047cdda210564af431bdd49a61bdfcc4ee7fe",
+      "byte_length": 33322,
+      "kind": "audio",
+      "scope": {
+        "language": "en",
+        "variety": "en-GB"
+      },
+      "decorative": false
+    },
+    {
+      "asset_id": "b0a88a05-a2ba-5f97-9cba-a4dbc059cbac",
+      "stable_code": "AUD_ENG_M01_WORDS_CITY_PRA",
+      "asset_version": 2,
+      "checksum": "6681ff80d27d7a749af1759d454ec11e29683053565be08b61a8d6240ab77aaa",
+      "byte_length": 24008,
+      "kind": "audio",
+      "scope": {
+        "language": "en",
+        "variety": "en-GB"
+      },
+      "decorative": false
+    },
+    {
+      "asset_id": "4d03f857-d7f3-503c-ad75-2d62601781fe",
+      "stable_code": "AUD_ENG_M01_WORDS_CITY_PRA_SLOW",
+      "asset_version": 2,
+      "checksum": "7bb30399fcf72e8a3d951a7781a59dc16af3879c6d4df8d3836048448469cc0a",
+      "byte_length": 29428,
+      "kind": "audio",
+      "scope": {
+        "language": "en",
+        "variety": "en-GB"
+      },
+      "decorative": false
+    },
+    {
+      "asset_id": "4acb9784-f078-5452-951f-91bccc9336cb",
+      "stable_code": "AUD_ENG_M01_WORDS_CITY_KYI",
+      "asset_version": 2,
+      "checksum": "6f0ebe3319aa02acda3905ef94607db17e942e6ea919ef7584dff136b1f1d684",
+      "byte_length": 22336,
+      "kind": "audio",
+      "scope": {
+        "language": "en",
+        "variety": "en-GB"
+      },
+      "decorative": false
+    },
+    {
+      "asset_id": "cf16c80e-0502-5da5-a33a-d8b10e14af0b",
+      "stable_code": "AUD_ENG_M01_WORDS_CITY_KYI_SLOW",
+      "asset_version": 2,
+      "checksum": "24c6577fd50e27872b8bbc93599704c6146109ef58c4eee0954954d7fb99e188",
+      "byte_length": 27192,
+      "kind": "audio",
+      "scope": {
+        "language": "en",
+        "variety": "en-GB"
+      },
+      "decorative": false
+    },
+    {
+      "asset_id": "5f32b3d3-3ed2-5685-a3a9-e819878f6aad",
+      "stable_code": "AUD_ENG_M01_WORDS_CITY_WAR",
+      "asset_version": 2,
+      "checksum": "1ea46a77e9773ce35a79e215e7156432168f99dc6383583f9ce7360a60bf97b7",
+      "byte_length": 71376,
+      "kind": "audio",
+      "scope": {
+        "language": "en",
+        "variety": "en-GB"
+      },
+      "decorative": false
+    },
+    {
+      "asset_id": "50ca7fa6-537c-5b45-bea8-23991cbd8a6b",
+      "stable_code": "AUD_ENG_M01_WORDS_CITY_WAR_SLOW",
+      "asset_version": 2,
+      "checksum": "60138d5b43e8370ae64f7e58ec040e83e57d0cf76e19a360235d0cbe8f0e5a66",
+      "byte_length": 88466,
+      "kind": "audio",
+      "scope": {
+        "language": "en",
+        "variety": "en-GB"
+      },
+      "decorative": false
+    },
+    {
+      "asset_id": "a3176b3a-a78a-59c6-b71b-b05326e6897c",
+      "stable_code": "AUD_ENG_M01_WORDS_SPELL_Q",
+      "asset_version": 2,
+      "checksum": "e54b2c8c5c4ec177ad22cf534b094a275b8e6a605a6e5a66808986c919de9bfb",
+      "byte_length": 50200,
+      "kind": "audio",
+      "scope": {
+        "language": "en",
+        "variety": "en-GB"
+      },
+      "decorative": false
+    },
+    {
+      "asset_id": "4f2f2bfa-5b73-5605-9090-e2dcfe67d4a0",
+      "stable_code": "AUD_ENG_M01_WORDS_SPELL_Q_SLOW",
+      "asset_version": 2,
+      "checksum": "bf0e324428cc865f12b38ca8662d037937b4767f60e8cc758d1b173aac0950ec",
+      "byte_length": 61794,
+      "kind": "audio",
+      "scope": {
+        "language": "en",
+        "variety": "en-GB"
+      },
+      "decorative": false
+    },
+    {
+      "asset_id": "c423ca97-19cf-5ce7-b622-d3eb9fbe2d3d",
+      "stable_code": "AUD_ENG_M01_WORDS_LETTER_Z",
+      "asset_version": 2,
+      "checksum": "d5bc2b0c14578701ee16e936a9540a8cacb36dfb83f48d54145d4f7e09d80819",
+      "byte_length": 22336,
+      "kind": "audio",
+      "scope": {
+        "language": "en",
+        "variety": "en-GB"
+      },
+      "decorative": false
+    },
+    {
+      "asset_id": "296abb88-78d8-5c0c-a35a-68638b055066",
+      "stable_code": "AUD_ENG_M01_WORDS_LETTER_Z_SLOW",
+      "asset_version": 2,
+      "checksum": "1376e7be00964137e71a6a61d21e89ca7e59b1f8bb50d0d544776e6d7d079f1f",
+      "byte_length": 26968,
+      "kind": "audio",
+      "scope": {
+        "language": "en",
+        "variety": "en-GB"
+      },
+      "decorative": false
+    },
+    {
+      "asset_id": "af34b826-6579-571d-976e-f606d51b5a81",
+      "stable_code": "AUD_ENG_M01_WORDS_LETTER_B",
+      "asset_version": 2,
+      "checksum": "0809db38ff1edd052ca416808008277fbf361bb0d27df6059d8814152aed1567",
+      "byte_length": 21778,
+      "kind": "audio",
+      "scope": {
+        "language": "en",
+        "variety": "en-GB"
+      },
+      "decorative": false
+    },
+    {
+      "asset_id": "d52e6d70-35ca-54b0-a430-7a14ca33bf49",
+      "stable_code": "AUD_ENG_M01_WORDS_LETTER_B_SLOW",
+      "asset_version": 2,
+      "checksum": "28145b0c09c4b8b56cec1121f1dcde5dea06f1665b894fd8a332691cd18c7453",
+      "byte_length": 26544,
+      "kind": "audio",
+      "scope": {
+        "language": "en",
+        "variety": "en-GB"
+      },
+      "decorative": false
+    },
+    {
+      "asset_id": "e8329dd9-32ed-5a24-8114-426065f9b573",
+      "stable_code": "AUD_ENG_M01_WORDS_LETTER_E",
+      "asset_version": 2,
+      "checksum": "773d6622c6086abd75cd9c179aea67ba7d667b2c9582abd6f4c7fadc2f565d44",
+      "byte_length": 16206,
+      "kind": "audio",
+      "scope": {
+        "language": "en",
+        "variety": "en-GB"
+      },
+      "decorative": false
+    },
+    {
+      "asset_id": "8b05a065-4a93-584f-a85b-01826ae221d0",
+      "stable_code": "AUD_ENG_M01_WORDS_LETTER_E_SLOW",
+      "asset_version": 2,
+      "checksum": "a446c7717e94ecfb6c090051ffc24c24891f545b91a744e8859b30fc53b3f284",
+      "byte_length": 19208,
+      "kind": "audio",
+      "scope": {
+        "language": "en",
+        "variety": "en-GB"
+      },
+      "decorative": false
+    },
+    {
+      "asset_id": "0028ade5-4c3f-5b01-becb-078e9a1b07d0",
+      "stable_code": "AUD_ENG_M01_WORDS_LETTER_N",
+      "asset_version": 2,
+      "checksum": "4a014269c84c9cd6b5742e23c26d1e8c0b1b8c91af21e28d7fd5c096e431e511",
+      "byte_length": 16206,
+      "kind": "audio",
+      "scope": {
+        "language": "en",
+        "variety": "en-GB"
+      },
+      "decorative": false
+    },
+    {
+      "asset_id": "d8638e57-cbce-5305-9669-83cf5a5187ac",
+      "stable_code": "AUD_ENG_M01_WORDS_LETTER_N_SLOW",
+      "asset_version": 2,
+      "checksum": "f3006983139a5e20fd73a3c7fd32abceeb745baeb74a34eeeb495920492375eb",
+      "byte_length": 19464,
+      "kind": "audio",
+      "scope": {
+        "language": "en",
+        "variety": "en-GB"
+      },
+      "decorative": false
+    }
+  ]
+}

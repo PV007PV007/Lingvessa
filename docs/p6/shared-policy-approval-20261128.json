@@ -1,0 +1,15 @@
+{
+  "status": "OWNER_APPROVED",
+  "date": "2026-11-28",
+  "proposal_commit": "6a3c906bca7c1712b79e207d0cd5beda963c7f34",
+  "proposal_path": "docs/p6/shared-contract-proposals.md",
+  "proposal_sha256": "9afdd9c625f8a3e136541ba5594b1b65173275688ae9c1d3110b73a8c1f7c8fa",
+  "decision_context": "Owner answered the explicit two-rule question and instructed implementation in the project conversation.",
+  "rules": [
+    "Server-controlled after-attempt transcript with an explicitly enabled, logged accessibility override",
+    "Recognized non-target forms receive specific feedback and retry/reveal without completing the target"
+  ],
+  "accepted_addendum": "docs/adr/adr-p6-shared-learning-policies.md",
+  "p7_authorized": false,
+  "production_publication": false
+}

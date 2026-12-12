@@ -38,6 +38,11 @@ export const answerPolicySchema = z.object({
   accepted_sets: z.array(z.array(stableCode)).optional(),
   accepted_pairs: z.array(z.object({ left: stableCode, right: stableCode }).strict()).optional(),
   accepted_text: z.array(z.string().min(1).max(500)).optional(),
+  recognized_non_target: z.object({
+    version: z.literal('recognized-non-target-1'),
+    texts: z.array(z.string().trim().min(1).max(500)).min(1).max(40),
+    feedback: z.string().trim().min(1).max(500),
+  }).strict().optional(),
   accepted_order: z.array(stableCode).optional(),
   normalization: normalizationPolicySchema,
 }).strict().superRefine((policy, ctx) => {
@@ -50,6 +55,8 @@ export const answerPolicySchema = z.object({
     exposure: true,
     speech: true,
   } as const;
+  if (policy.recognized_non_target && policy.mode !== 'text')
+    ctx.addIssue({ code: 'custom', message: 'Non-target forms require a text policy' });
   if (!populated[policy.mode]) ctx.addIssue({ code: 'custom', message: `Answer policy ${policy.mode} has no accepted answer` });
   if (policy.normalization.locale === 'cs-CZ' && policy.mode === 'text' && !policy.normalization.diacritics_sensitive)
     ctx.addIssue({ code: 'custom', message: 'Czech form evaluation cannot strip diacritics globally' });
@@ -63,7 +70,7 @@ const optionSchema = z.object({
 }).strict();
 
 export const activityContractSchema = z.object({
-  schema_version: z.literal('1.7'),
+  schema_version: z.enum(['1.7', '1.8']),
   id: uuid,
   stable_code: stableCode,
   type: activityTypeSchema,
@@ -113,6 +120,10 @@ export const activityContractSchema = z.object({
     difficulty: z.number().min(0).max(1),
   }).strict(),
   runtime: z.object({
+    transcript_policy: z.object({
+      version: z.literal('after-attempt-1'),
+      allow_accessibility_override: z.boolean(),
+    }).strict().optional(),
     completion_policy: z.enum(['exposure_v1', 'correct_or_reveal_v1', 'optional_speech_v1','speech_binary_nonblocking_v1']),
     evaluator_version: versionCode,
     presentation_seed: z.string().min(1).max(128),
@@ -122,6 +133,16 @@ export const activityContractSchema = z.object({
     optional_ai: z.object({ capability: stableCode, deterministic_fallback: z.string().min(1) }).strict().optional(),
   }).strict(),
 }).strict().superRefine((activity, ctx) => {
+  const guarded = activity.runtime.transcript_policy;
+  const alternative = activity.response.answer_policy.recognized_non_target;
+  if ((guarded || alternative) && activity.schema_version !== '1.8')
+    ctx.addIssue({code:'custom', message:'New policies require a 1.8 activity'});
+  if (alternative && (activity.runtime.evaluator_version !== 'deterministic-text-1.1.0' || activity.runtime.max_retries < 1))
+    ctx.addIssue({code:'custom', message:'Non-target feedback requires a versioned text evaluator and a retry'});
+  if (guarded && (!['listening_gist','listening_detail','dictation'].includes(activity.type)
+    || activity.runtime.completion_policy !== 'correct_or_reveal_v1' || !UUID_PATTERN.test(activity.runtime.presentation_seed)
+    || activity.presentation.media_refs.some(r => !/^(audio|avatar|visual)_[0-9]+$/u.test(r.role))))
+    ctx.addIssue({code:'custom', message:'Protected listening requires scored input, an opaque seed and numbered media roles'});
   if ((activity.language === 'cs') !== (activity.variety === 'cs-CZ'))
     ctx.addIssue({ code: 'custom', path: ['variety'], message: 'Activity language/variety mismatch' });
   if (activity.response.kind !== activity.response.answer_policy.mode && activity.response.answer_policy.mode !== 'exposure')
@@ -156,7 +177,7 @@ export type ActivityType = z.infer<typeof activityTypeSchema>;
 export type AnswerPolicy = z.infer<typeof answerPolicySchema>;
 
 export const lessonManifestSchema = z.object({
-  schema_version: z.literal('1.7'),
+  schema_version: z.enum(['1.7', '1.8']),
   publication_id: uuid,
   publication_checksum: z.string().regex(/^[0-9a-f]{64}$/u),
   lesson_id: uuid,
@@ -169,6 +190,8 @@ export const lessonManifestSchema = z.object({
   if ((manifest.language === 'cs') !== (manifest.variety === 'cs-CZ'))
     ctx.addIssue({ code: 'custom', path: ['variety'], message: 'Manifest language/variety mismatch' });
   for (const [index, activity] of manifest.activities.entries()) {
+    if (manifest.schema_version === '1.7' && activity.schema_version !== '1.7')
+      ctx.addIssue({code:'custom', path:['activities',index], message:'New policy requires a new manifest'});
     if (activity.content_version_id !== manifest.content_version_id || activity.language !== manifest.language)
       ctx.addIssue({ code: 'custom', path: ['activities', index], message: 'Activity is not pinned to manifest language/content version' });
   }

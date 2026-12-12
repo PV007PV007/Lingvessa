@@ -16,7 +16,7 @@ import {ReviewRepository} from '../../infra/persistence/review.js';
 import {CollectionRepository} from '../../infra/persistence/collections.js';
 import {ResetRepository} from '../../infra/persistence/resets.js';
 
-export async function l01BrowserGate(pool:pg.Pool,store:AssetStore,speech:SpeechRepository,mode:'--real-l01'|'--svg-text-slice',users:Array<{viewport:string;email:string;password:string;run_id:string}>){
+export async function l01BrowserGate(pool:pg.Pool,store:AssetStore,speech:SpeechRepository,mode:'--real-l01'|'--svg-text-slice'|'--module-text'|'--module-full',users:Array<{viewport:string;email:string;password:string;run_id?:string}>){
   const app=await createApi({ready:async()=>true,close:async()=>undefined},{identity:new IdentityRepository(pool),content:new ContentRepository(pool,store),lessons:new LessonRepository(pool),media:new MediaRepository(pool,store),speech:{repository:speech},p4:{mastery:new MasteryRepository(pool),review:new ReviewRepository(pool,'test'),collections:new CollectionRepository(pool),resets:new ResetRepository(pool)}});
   await app.listen(0,'127.0.0.1');
   const server=createServer().listen(0,'127.0.0.1');await once(server,'listening');const address=server.address();if(!address||typeof address==='string')throw new Error('Loopback port unavailable');

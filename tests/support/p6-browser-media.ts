@@ -15,6 +15,12 @@ export async function checkItemMedia(page:Page,runId:string,item:AuthoredUnit['a
   },base+'?item_id='+item.id);
   expect(list.status).toBe(200);
   const assets=deliveredMediaListSchema.parse(list.value);
+  if(item.runtime.transcript_policy){
+    for(const m of assets){
+      expect(m.transcript).toBeUndefined();
+      expect(m.turns?.some(t=>t.text)).toBeFalsy();
+    }
+  }
   expect(assets.map(a=>a.asset_id).sort()).toEqual(refs.map(r=>r.asset_id).sort());
   for(const ref of refs){
     const pin=pins.find(p=>p.asset_id===ref.asset_id)!,a=assets.find(m=>m.asset_id===ref.asset_id)!;

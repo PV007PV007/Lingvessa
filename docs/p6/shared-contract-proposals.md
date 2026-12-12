@@ -1,6 +1,6 @@
-# P6 shared contract review — proposed, not approved
+# P6 shared contract review — approved 2026-11-28
 
-These proposals are reviewable implementation decisions for Reference Module Design v1.6. No changed learner policy, migration, owner approval or production publication is implemented here. The [change-control procedure](../governance/change-control.md) applies before changing shared behavior.
+[Owner decision](shared-policy-approval-20261128.json) and [controlled addendum](../adr/adr-p6-shared-learning-policies.md). The original technical review follows for traceability.
 
 ## Listening transcript disclosure
 
@@ -20,7 +20,7 @@ Proposed decision: an optional author-controlled list of recognized non-target f
 
 Pin new schema/policy/evaluator versions. Store new feedback fields additively and preserve historical attempts, publication pins, evidence and replay responses. Verify target/non-target/unrelated responses, apostrophe variants, both English locales, replay, and a separate meaning objective that accepts full forms.
 
-For both proposals, rollback disables new versions for future publication; it never rewrites immutable history. Owner review remains pending. OD-004 production delivery and OD-006 usable speech scoring are separate open decisions.
+For both proposals, rollback disables new versions for future publication; it never rewrites immutable history. Both behavior changes were approved on 2026-11-28. OD-004 production delivery and OD-006 usable speech scoring are separate open decisions.
 
 ## Remaining authored-media review
 

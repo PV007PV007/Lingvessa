@@ -29,6 +29,20 @@ test('authored L01: exact media delivery, wrong/reveal, reload, native remediati
     }
     await page.getByLabel('Автоматично переходити після відповіді').uncheck();
     await checkItemMedia(page,user.run_id,a,unit.media_pins);
+    if(a.runtime.transcript_policy){
+      const route='/api/v1/lesson-runs/'+user.run_id;
+      const view=await page.evaluate(async path=>(await (await fetch(path)).json()).manifest.activities,route);
+      expect(view[index].transcript_access.state).toBe('locked');
+      expect(view[index].stable_code).toBeUndefined();
+      expect(JSON.stringify(view[index])).not.toContain('AUD_ENG_');
+      await expect(page.locator('.lesson-media summary')).toHaveCount(0);
+      if(a.stable_code.endsWith('LISTEN-HELLO')){
+        const button=page.getByRole('button',{name:'Текст для доступності (допомога)'});
+        await button.focus();await page.keyboard.press('Enter');
+        await expect(page.locator('.lesson-media summary')).toBeVisible();
+        await page.reload();await expect(page.locator('.lesson-media summary')).toBeVisible();
+      }
+    }
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
     if(a.response.kind==='speech'){
       await page.getByRole('button',{name:'Увімкнути мікрофон',exact:true}).click();
@@ -43,6 +57,11 @@ test('authored L01: exact media delivery, wrong/reveal, reload, native remediati
       if(policy.mode==='single')await page.getByRole('radio',{name:a.presentation.options!.find(o=>o.id===policy.accepted_option_ids![0])!.label,exact:true}).check();
       if(policy.mode==='text')await page.getByRole('textbox',{name:'Ваша відповідь',exact:true}).fill(a.stable_code.endsWith('BUILD-HELLO')?'HELLO':a.stable_code.endsWith('RETRIEVE-BYE')?'Bye':'Could you repeat that please?');
       await page.getByRole('button',{name:policy.mode==='exposure'?'Продовжити':'Перевірити',exact:true}).click();
+    }
+    if(a.runtime.transcript_policy){
+      const toggle=page.locator('.lesson-media summary');
+      await toggle.focus();await page.keyboard.press('Enter');
+      await expect(page.locator('.lesson-media details[open]')).toContainText(a.feedback.reveal);
     }
     await page.getByRole('button',{name:'Далі',exact:true}).click();
   }

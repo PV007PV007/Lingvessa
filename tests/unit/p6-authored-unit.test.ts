@@ -1,3 +1,7 @@
+import {compileAuthoredModule} from '../../packages/content-tools/src/authored-module.js';
+import {learnerActivity} from '../../packages/activity-schemas/src/learner.js';
+import {activityContractSchema} from '../../packages/activity-schemas/src/lesson.js';
+import {practiceUnits} from '../support/p6-module.js';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -55,4 +59,63 @@ test('publication references are canonical even when the lesson starts in a diff
   assert.deepEqual(lesson.activities!.slice(0,2).map(a=>suffix(a.stable_code)),['SCENE-MORNING','SCENE-EVENING']);
   const repair=compileAuthoredUnit(raw()).payloads.find(p=>p.stable_code==='E-A1-M01-L01-REPAIR')!;
   assert.deepEqual(repair.refs.map(r=>[r.relation,r.stable_code]),[['knowledge','ENG_K_DONT_UNDERSTAND'],['knowledge','ENG_K_REPEAT'],['outcome','E-A1-M01-OUTCOME-CONTACT']]);
+});
+
+test('module has one pinned hierarchy, correct order, coherent audio pairs and 115 executable activities',async()=>{
+  const units=practiceUnits(true);
+  const plan=compileAuthoredModule(units);
+  const lib=await loadMediaLibrary(process.cwd(),{metadataOnly:true});
+  for(const u of units)verifyAuthoredMedia(u,lib.entries.map(e=>e.metadata));
+  assert.deepEqual(units.map(u=>u.activities.length),[29,20,24,20,22]);
+  assert.equal(plan.parents[0]!.refs.length,5);
+  assert.equal(plan.versionIds.length,204);
+  assert.throws(()=>compileAuthoredModule(units.toReversed()));
+  const duplicate=structuredClone(units);
+  duplicate[1]!.entities[0]!.title+=' Other';
+  assert.throws(()=>compileAuthoredModule(duplicate));
+});
+test('legacy readers preserve transcripts and all 35 L01 media pins; new policy fails closed',()=>{
+  const old=compileAuthoredUnit(JSON.parse(readFileSync('tests/fixtures/p6/legacy/l01.json','utf8'))).unit;
+  const unit=compileAuthoredUnit(raw()).unit;
+  assert.deepEqual(unit.media_pins,old.media_pins);
+  assert(old.entities.every(e=>!unit.entities.some(n=>n.version_id===e.version_id)));
+  const prior=old.activities.find(a=>a.type==='listening_detail')!;
+  prior.presentation.accessibility.transcript='legacy';
+  assert.equal(learnerActivity(prior).presentation.accessibility.transcript,'legacy');
+  const guarded=unit.activities.filter(a=>a.runtime.transcript_policy);
+  assert.equal(guarded.length,4);
+  for(const item of guarded){
+    const secret='hidden passage';
+    item.presentation.accessibility.transcript=secret;
+    item.presentation.stimulus=secret;item.presentation.steps=[secret];
+    item.presentation.segments=[{language:'en',text:secret,speaker:'NAME'}];
+    item.runtime.optional_ai={capability:'hint',deterministic_fallback:secret};
+    const hidden=learnerActivity(item);
+    assert.equal(hidden.transcript_access?.state,'locked');
+    assert(!JSON.stringify(hidden).includes(secret));assert(!JSON.stringify(hidden).includes('AUD_ENG_'));
+    assert(!hidden.stable_code);assert(!hidden.presentation.instruction_key);
+    assert.equal(item.presentation.stimulus,secret);
+    assert(!activityContractSchema.safeParse({...item,schema_version:'1.7'}).success);
+    assert(!activityContractSchema.safeParse({...item,runtime:{...item.runtime,presentation_seed:'HELLO'}}).success);
+  }
+});
+test('recognized full form prompts retry; targets take precedence and unrelated text stays ordinary',()=>{
+  const units=practiceUnits(true);
+  for(const locale of ['en-GB','en-US'] as const){
+    const a=units[1]!.activities.find(a=>a.stable_code.endsWith('SHORT-I'))!;
+    const p=a.response.answer_policy;
+    a.variety=locale;p.normalization.locale=locale;
+    const evaluate=(text:string)=>evaluateActivity(a,{kind:'text',text});
+    for(const value of ["I'm","I’m","Iʼm"," i’M! "])assert.equal(evaluate(value).result,'correct');
+    assert.equal(evaluate(' I  AM. ').feedback_code,'target_form_needed');
+    assert.equal(evaluate('I am').result,'incorrect');
+    assert.equal(evaluate('I are').feedback_code,undefined);
+    assert(!JSON.stringify(learnerActivity(a)).includes('recognized_non_target'));
+    assert(!activityContractSchema.safeParse({...a,schema_version:'1.7'}).success);
+    p.recognized_non_target!.texts.push("I'm");
+    assert.equal(evaluate("I'm").feedback_code,undefined);
+    const role=units[2]!.activities.find(a=>a.type==='role_play')!;
+    role.variety=locale;role.response.answer_policy.normalization.locale=locale;
+    assert.equal(evaluateActivity(role,{kind:'text',text:'I am from Ukraine.'}).result,'correct');
+  }
 });

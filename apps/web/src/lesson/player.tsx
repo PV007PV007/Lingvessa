@@ -70,6 +70,24 @@ export function LessonPlayer({runId,embedded=false,sessionCsrf}:{runId:string;em
     if(!autoAdvance||!activity?.runtime.auto_advance_allowed||!result||!mayAutoAdvance(player,true))return;
     const timer=setTimeout(()=>void next(),1200);return()=>clearTimeout(timer);
   },[autoAdvance,result]);
+  const current=run?.manifest.activities[run.position];
+  const access=current?.transcript_access;
+  const [transcriptError,setTranscriptError]=useState('');
+  async function refreshTranscript(override=false){
+    if(!current||!client.current)return;
+    setTranscriptError('');
+    try{
+      if(override){
+        const response=await fetch(`/api/v1/lesson-runs/${runId}/media/support`,{method:'POST',credentials:'include',
+          headers:{'content-type':'application/json','x-csrf-token':csrf.current,'x-lingvessa-client':'web'},
+          body:JSON.stringify({item_id:current.id,kind:'accessibility_override'})});
+        if(!response.ok)throw new Error();
+      }
+      // Preserve the current feedback screen until the learner explicitly advances.
+      const fresh=await client.current.getRun(runId);
+      setRun(previous=>previous?.id===fresh.id?{...previous,manifest:fresh.manifest}:previous);
+    }catch{setTranscriptError(current.id);}
+  }
   async function answer(response:ActivityResponse,reveal=false){
     if(!run||!client.current||!queue.current||inflight.current)return;
     const activity=run.manifest.activities[run.position];if(!activity)return;
@@ -85,6 +103,7 @@ export function LessonPlayer({runId,embedded=false,sessionCsrf}:{runId:string;em
       const accepted=await client.current.submitAttempt(runId,command);await queue.current.acknowledge(command.attempt_id);
       dispatch({type:'AUTHORITATIVE_RESULT',attempt_id:accepted.attempt_id,outcome:accepted.outcome,feedback:accepted.feedback,revision:accepted.run.revision});
       setResult(accepted);setRun({...run,client_sequence:command.client_sequence,revision:accepted.run.revision,retry_available:accepted.run.retry_available});
+      if(access?.state==='locked')await refreshTranscript();
     }catch(error){
       captureProblem(error);
       dispatch({type:'FAIL',code:error instanceof ApiProblem?error.problem.code:'NETWORK_UNAVAILABLE'});
@@ -107,7 +126,14 @@ export function LessonPlayer({runId,embedded=false,sessionCsrf}:{runId:string;em
     {!loginRequired&&<>
       {run&&run.state!=='completed'&&<>{!embedded&&<p>{run.manifest.language==='en'?'English':'Čeština'} · {run.position+1} / {run.manifest.activities.length}</p>}
         {run.state==='remediation'&&<p>Повторення: невирішених вправ — {run.unresolved_count}.</p>}
-        {run.manifest.activities[run.position]&&<MediaPanel key={`media:${run.id}:${run.position}`} runId={run.id} itemId={run.manifest.activities[run.position]!.id} hasMedia={run.manifest.activities[run.position]!.presentation.media_refs.length>0} onTranscript={recordTranscript}/>}
+        {access?.state==='locked'&&<div lang="uk">
+          {!result&&<p>Текст запису відкриється після відповіді.</p>}
+          {!result&&access.accessibility_override_allowed&&<button type="button" disabled={busy} onClick={async()=>{
+            setBusy(true);try{await refreshTranscript(true);}finally{setBusy(false);}
+          }}>Текст для доступності (допомога)</button>}
+          {transcriptError===current?.id&&<p role="status">Не вдалося відкрити текст. {result&&<button type="button" disabled={busy} onClick={()=>void refreshTranscript()}>Повторити завантаження тексту</button>}</p>}
+        </div>}
+        {run.manifest.activities[run.position]&&<MediaPanel key={`media:${run.id}:${run.position}:${access?.state??'legacy'}`} runId={run.id} itemId={run.manifest.activities[run.position]!.id} hasMedia={run.manifest.activities[run.position]!.presentation.media_refs.length>0} onTranscript={recordTranscript}/>}
         {run.manifest.activities[run.position]?.response_kind==='speech'&&<SpeechPanel key={`speech:${run.id}:${run.position}`} run={run} csrf={()=>csrf.current} state={player} dispatch={dispatch} autoAdvance={autoAdvance} onNext={value=>{restore(value);setResult(null);setNotice('');}}/>}
         {run.manifest.activities[run.position]&&run.manifest.activities[run.position]?.response_kind!=='speech'&&<ActivityRenderer key={`${run.id}:${run.position}:${result?.attempt_id??'active'}`} activity={run.manifest.activities[run.position]!} disabled={busy||result!==null||notice!==''||(!run.retry_available&&run.manifest.activities[run.position]?.response_kind!=='none')} onAnswer={response=>void answer(response)} onTranscript={recordTranscript}/>}
         {result&&<div className="lesson-feedback" aria-live="polite" role="status"><strong>{result.outcome==='correct'?'Правильно':result.outcome==='incorrect'?'Спробуйте ще раз':result.outcome==='assisted'?'Завершено з допомогою':'Продовжуймо'}</strong><p>{result.feedback}</p>
@@ -119,6 +145,7 @@ export function LessonPlayer({runId,embedded=false,sessionCsrf}:{runId:string;em
         {run.state==='remediation'&&<button disabled={busy} onClick={()=>void exit()}>Завершити з невирішеними вправами</button>}
       </>}
       {run?.state==='completed'&&<section><h2>{embedded?'Вправу опрацьовано':'Урок завершено'}</h2><p>{run.unresolved_count?`Залишилося для повторення: ${run.unresolved_count}.`:'Усі вправи опрацьовано.'}</p>{indicators.length>0&&<ul>{indicators.map(s=><li key={s.skill}>{({vocabulary:'Словниковий запас',grammar:'Граматика',listening:'Аудіювання',speaking:'Говоріння',writing:'Письмо',pronunciation:'Вимова'} as Record<string,string>)[s.skill]}: {s.evidence_count?`${Math.round(s.estimate*100)}% · невизначеність ${Math.round(s.uncertainty*100)}%`:'ще немає самостійних результатів'}</li>)}</ul>}</section>}
+      {!embedded&&run&&<p><a href="/">До моїх уроків</a></p>}
       <p><a href={`/review?profile=${run?.language_profile_id??''}`}>До повторення та колекцій</a></p><button disabled={busy} onClick={()=>void load()}>Відновити урок</button>
     </>}
   </Wrapper>;

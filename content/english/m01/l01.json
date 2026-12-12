@@ -12,8 +12,8 @@
       "stable_code": "E-COURSE",
       "kind": "course",
       "title": "English",
-      "version_id": "63aa66e9-03da-5a92-9763-5e9c3307dd28",
-      "version_code": "p6-l01-2",
+      "version_id": "21fda5a7-743a-59eb-ae64-26e062865256",
+      "version_code": "p6-l01-3",
       "variety_scope": "common",
       "metadata": {}
     },
@@ -22,8 +22,8 @@
       "stable_code": "E-A1",
       "kind": "level",
       "title": "A1",
-      "version_id": "24c8c0e7-4078-573e-96e0-1c59e9ab7c3d",
-      "version_code": "p6-l01-2",
+      "version_id": "51412f30-903b-54cc-8fa5-ca8c772e46f3",
+      "version_code": "p6-l01-3",
       "variety_scope": "common",
       "metadata": {
         "cefr": "A1",
@@ -36,8 +36,8 @@
       "stable_code": "E-A1-M01",
       "kind": "module",
       "title": "Hello & first contact",
-      "version_id": "609a6482-e8b7-5be0-beb4-489875d28082",
-      "version_code": "p6-l01-2",
+      "version_id": "eca3979a-4ea0-59d9-8526-01b0ea720390",
+      "version_code": "p6-l01-3",
       "variety_scope": "common",
       "metadata": {
         "position": 0
@@ -49,8 +49,8 @@
       "stable_code": "E-A1-M01-L01",
       "kind": "lesson",
       "title": "Hello!",
-      "version_id": "cb7b20b7-f4a8-5c68-ab3a-685fd5f47f0a",
-      "version_code": "p6-l01-2",
+      "version_id": "fdc5ea47-1c5b-59b4-b00e-e4fd45e86a55",
+      "version_code": "p6-l01-3",
       "variety_scope": "common",
       "metadata": {
         "position": 0,
@@ -63,8 +63,8 @@
       "stable_code": "ENG_K_GREET_HELLO",
       "kind": "knowledge",
       "title": "Hello.",
-      "version_id": "c15015ad-6e81-5a2d-8da6-652ecb768cec",
-      "version_code": "p6-l01-2",
+      "version_id": "e2509fcf-ccc3-5579-a1b7-60a12426f824",
+      "version_code": "p6-l01-3",
       "variety_scope": "common",
       "metadata": {
         "knowledge_type": "chunk",
@@ -79,8 +79,8 @@
       "stable_code": "ENG_K_GREET_HI",
       "kind": "knowledge",
       "title": "Hi.",
-      "version_id": "fb2bf43f-c4de-5236-a92b-a8c8aefef490",
-      "version_code": "p6-l01-2",
+      "version_id": "027deeae-6d60-512e-8d77-b58173e2d707",
+      "version_code": "p6-l01-3",
       "variety_scope": "common",
       "metadata": {
         "knowledge_type": "chunk",
@@ -103,8 +103,8 @@
         "cefr": "A1",
         "learning_scope": "active"
       },
-      "version_id": "548cb42d-e33a-5bf4-8060-bd6fc267dea1",
-      "version_code": "p6-l01-2"
+      "version_id": "eb17af6f-b9f2-5172-9191-ce1bb936f1fc",
+      "version_code": "p6-l01-3"
     },
     {
       "id": "020b01d7-30f8-5445-ad8b-6a32e1a3d3ae",
@@ -119,8 +119,8 @@
         "cefr": "A1",
         "learning_scope": "active"
       },
-      "version_id": "0a3562f0-641e-59e6-abba-27e8362624c4",
-      "version_code": "p6-l01-2"
+      "version_id": "1d24fc27-9566-5a97-b8dd-0872a95a2cd1",
+      "version_code": "p6-l01-3"
     },
     {
       "id": "58118423-c0b8-5760-83a9-f77c25c4e278",
@@ -135,8 +135,8 @@
         "cefr": "A1",
         "learning_scope": "active"
       },
-      "version_id": "dd8acbd6-8912-5b10-b1a2-2580fcca4b0a",
-      "version_code": "p6-l01-2"
+      "version_id": "0cd40d37-74d6-5fcd-935e-92fea8190370",
+      "version_code": "p6-l01-3"
     },
     {
       "id": "133c28fc-0e3c-5589-8c61-0b0870c7f936",
@@ -151,8 +151,8 @@
         "cefr": "A1",
         "learning_scope": "active"
       },
-      "version_id": "ace390e4-86b6-5567-868f-740b68e7f176",
-      "version_code": "p6-l01-2"
+      "version_id": "b8e68e53-681d-54c4-8b97-a62f21a8389a",
+      "version_code": "p6-l01-3"
     },
     {
       "id": "fc0533b7-c5da-5f2f-b774-243bd4727c71",
@@ -167,8 +167,8 @@
         "cefr": "A1",
         "learning_scope": "active"
       },
-      "version_id": "2204751f-1020-5080-b682-546071c4cf77",
-      "version_code": "p6-l01-2"
+      "version_id": "c7351c7f-4ae0-54a6-bcd2-37a80cb02c99",
+      "version_code": "p6-l01-3"
     },
     {
       "id": "52f368d8-cc22-531c-8baa-e58b764a2b3d",
@@ -183,16 +183,16 @@
         "cefr": "A1",
         "learning_scope": "active"
       },
-      "version_id": "dc062c16-a629-5108-aef3-d286d955c647",
-      "version_code": "p6-l01-2"
+      "version_id": "8ed89552-fcc8-5af2-8811-fc628da38091",
+      "version_code": "p6-l01-3"
     },
     {
       "id": "a500d387-d89a-4de7-9057-9fa4de8e15d2",
       "stable_code": "ENG_K_REPEAT",
       "kind": "knowledge",
       "title": "Can you repeat, please?",
-      "version_id": "e9daeb2e-5c5a-5e10-aac3-f67109b24069",
-      "version_code": "p6-l01-2",
+      "version_id": "96943b1c-dc52-5c76-9b54-6cf634cdc4e8",
+      "version_code": "p6-l01-3",
       "variety_scope": "common",
       "metadata": {
         "knowledge_type": "chunk",
@@ -207,8 +207,8 @@
       "stable_code": "ENG_K_PRON_H",
       "kind": "knowledge",
       "title": "/h/ awareness",
-      "version_id": "8b7d3ed9-8d1c-5b2e-8a26-4532e0857c2e",
-      "version_code": "p6-l01-2",
+      "version_id": "4b6de16a-c919-5940-8d75-386956cefd8a",
+      "version_code": "p6-l01-3",
       "variety_scope": "common",
       "metadata": {
         "knowledge_type": "pronunciation",
@@ -223,8 +223,8 @@
       "stable_code": "E-A1-M01-OUTCOME-CONTACT",
       "kind": "outcome",
       "title": "First contact",
-      "version_id": "23e63194-247f-5d90-a8c5-7667ea91bd52",
-      "version_code": "p6-l01-2",
+      "version_id": "6c654adc-9e1d-556d-8866-ca24cd79d514",
+      "version_code": "p6-l01-3",
       "variety_scope": "common",
       "metadata": {
         "cefr": "A1",
@@ -245,8 +245,8 @@
         "source_step": 1,
         "source_page": 9
       },
-      "version_id": "1ebff3c8-75a9-51be-9772-db115b174e59",
-      "version_code": "p6-l01-2",
+      "version_id": "f55b7c9e-0008-501a-9adb-ca45c487d949",
+      "version_code": "p6-l01-3",
       "parent_id": "61e48434-ac36-442b-8feb-4cc724e38948"
     },
     {
@@ -262,8 +262,8 @@
         "source_step": 2,
         "source_page": 9
       },
-      "version_id": "12471935-181d-5ae7-9548-8740b585774e",
-      "version_code": "p6-l01-2",
+      "version_id": "f7362e8f-15df-503a-b95c-700b4b36db08",
+      "version_code": "p6-l01-3",
       "parent_id": "61e48434-ac36-442b-8feb-4cc724e38948"
     },
     {
@@ -279,8 +279,8 @@
         "source_step": 2,
         "source_page": 9
       },
-      "version_id": "999a5a32-148e-56e0-8b7a-0e9c5fb53c4e",
-      "version_code": "p6-l01-2",
+      "version_id": "a52e5001-6d72-574c-8577-d9fb97324b94",
+      "version_code": "p6-l01-3",
       "parent_id": "61e48434-ac36-442b-8feb-4cc724e38948"
     },
     {
@@ -296,8 +296,8 @@
         "source_step": 2,
         "source_page": 9
       },
-      "version_id": "b212214d-598d-5216-8c1b-71363fbfe5f5",
-      "version_code": "p6-l01-2",
+      "version_id": "6ac49169-e68a-57c0-a5af-7c724c0e6863",
+      "version_code": "p6-l01-3",
       "parent_id": "61e48434-ac36-442b-8feb-4cc724e38948"
     },
     {
@@ -313,8 +313,8 @@
         "source_step": 2,
         "source_page": 9
       },
-      "version_id": "1c38c070-1bdb-5730-b320-d82a180954ce",
-      "version_code": "p6-l01-2",
+      "version_id": "fdfe8f2c-a2ad-535a-9687-e7747a233812",
+      "version_code": "p6-l01-3",
       "parent_id": "61e48434-ac36-442b-8feb-4cc724e38948"
     },
     {
@@ -330,8 +330,8 @@
         "source_step": 2,
         "source_page": 9
       },
-      "version_id": "036dcb6e-3aca-57f3-be48-d790670f2086",
-      "version_code": "p6-l01-2",
+      "version_id": "f0c98adb-c1fe-5914-abff-1925bfc0391c",
+      "version_code": "p6-l01-3",
       "parent_id": "61e48434-ac36-442b-8feb-4cc724e38948"
     },
     {
@@ -347,8 +347,8 @@
         "source_step": 2,
         "source_page": 9
       },
-      "version_id": "11dd6b22-9da9-5269-9953-86eed00a9c81",
-      "version_code": "p6-l01-2",
+      "version_id": "b476fd93-ce07-542e-816f-15792b796706",
+      "version_code": "p6-l01-3",
       "parent_id": "61e48434-ac36-442b-8feb-4cc724e38948"
     },
     {
@@ -364,8 +364,8 @@
         "source_step": 3,
         "source_page": 9
       },
-      "version_id": "6f187704-06d9-5b96-90a4-85e28592bc64",
-      "version_code": "p6-l01-2",
+      "version_id": "463cd714-41ac-5399-a5e5-948218a8bc38",
+      "version_code": "p6-l01-3",
       "parent_id": "61e48434-ac36-442b-8feb-4cc724e38948"
     },
     {
@@ -381,8 +381,8 @@
         "source_step": 3,
         "source_page": 9
       },
-      "version_id": "ac99e9de-ea88-52e5-889c-d7869a57a59b",
-      "version_code": "p6-l01-2",
+      "version_id": "28473eee-b4f4-56ae-bae3-3ceee4e0db77",
+      "version_code": "p6-l01-3",
       "parent_id": "61e48434-ac36-442b-8feb-4cc724e38948"
     },
     {
@@ -398,8 +398,8 @@
         "source_step": 4,
         "source_page": 9
       },
-      "version_id": "c63d30e6-c492-54a1-9230-0383065c192c",
-      "version_code": "p6-l01-2",
+      "version_id": "90afa19b-ba6f-589b-80e7-da21551ebd4c",
+      "version_code": "p6-l01-3",
       "parent_id": "61e48434-ac36-442b-8feb-4cc724e38948"
     },
     {
@@ -415,8 +415,8 @@
         "source_step": 4,
         "source_page": 9
       },
-      "version_id": "1e6a72fd-94e7-5066-96df-ca1951acc67e",
-      "version_code": "p6-l01-2",
+      "version_id": "40ad2d50-068a-5f73-85a9-546327522267",
+      "version_code": "p6-l01-3",
       "parent_id": "61e48434-ac36-442b-8feb-4cc724e38948"
     },
     {
@@ -432,8 +432,8 @@
         "source_step": 4,
         "source_page": 9
       },
-      "version_id": "5221617c-ba95-5385-9826-6df799b74107",
-      "version_code": "p6-l01-2",
+      "version_id": "83190265-3e16-5221-ab47-ee3181dc8de8",
+      "version_code": "p6-l01-3",
       "parent_id": "61e48434-ac36-442b-8feb-4cc724e38948"
     },
     {
@@ -449,8 +449,8 @@
         "source_step": 4,
         "source_page": 9
       },
-      "version_id": "db4ffe6a-30d0-5617-9110-c4445e0f5354",
-      "version_code": "p6-l01-2",
+      "version_id": "ba49d3ee-4a59-50ec-b6b5-5097796c42db",
+      "version_code": "p6-l01-3",
       "parent_id": "61e48434-ac36-442b-8feb-4cc724e38948"
     },
     {
@@ -466,8 +466,8 @@
         "source_step": 5,
         "source_page": 9
       },
-      "version_id": "00dd3b9b-791f-5fed-9d6c-8b1002bf8cc9",
-      "version_code": "p6-l01-2",
+      "version_id": "3f36ad94-170f-5ec7-bcf1-f8591599fc44",
+      "version_code": "p6-l01-3",
       "parent_id": "61e48434-ac36-442b-8feb-4cc724e38948"
     },
     {
@@ -483,8 +483,8 @@
         "source_step": 6,
         "source_page": 9
       },
-      "version_id": "a9bb5044-a8c4-5be9-9f8b-0ebb51834c9c",
-      "version_code": "p6-l01-2",
+      "version_id": "ec4e753e-6b6d-5393-b42b-d38a1e726444",
+      "version_code": "p6-l01-3",
       "parent_id": "61e48434-ac36-442b-8feb-4cc724e38948"
     },
     {
@@ -500,8 +500,8 @@
         "source_step": 7,
         "source_page": 9
       },
-      "version_id": "a596c0c2-c28d-5010-a4a5-ca4179eab79d",
-      "version_code": "p6-l01-2",
+      "version_id": "0943383d-b51c-5dca-bdec-36092f7f79c6",
+      "version_code": "p6-l01-3",
       "parent_id": "61e48434-ac36-442b-8feb-4cc724e38948"
     },
     {
@@ -517,8 +517,8 @@
         "source_step": 7,
         "source_page": 9
       },
-      "version_id": "f9b5e0a2-4e05-5003-b3c5-8796a64983cc",
-      "version_code": "p6-l01-2",
+      "version_id": "24c58c61-0009-52f5-bf09-a8691d055fd0",
+      "version_code": "p6-l01-3",
       "parent_id": "61e48434-ac36-442b-8feb-4cc724e38948"
     },
     {
@@ -534,8 +534,8 @@
         "source_step": 8,
         "source_page": 9
       },
-      "version_id": "42f9bebe-6741-554a-849a-9c7bc6db88f6",
-      "version_code": "p6-l01-2",
+      "version_id": "c798ecb8-54ba-59c0-88fe-da084f3eab20",
+      "version_code": "p6-l01-3",
       "parent_id": "61e48434-ac36-442b-8feb-4cc724e38948"
     },
     {
@@ -551,8 +551,8 @@
         "source_step": 8,
         "source_page": 9
       },
-      "version_id": "b03078c9-d082-5518-a0ae-8428a287c8aa",
-      "version_code": "p6-l01-2",
+      "version_id": "09103bf3-fb8a-5c03-8b89-8fd824aeec6f",
+      "version_code": "p6-l01-3",
       "parent_id": "61e48434-ac36-442b-8feb-4cc724e38948"
     },
     {
@@ -568,8 +568,8 @@
         "source_step": 8,
         "source_page": 9
       },
-      "version_id": "e809208d-40e6-5008-b9f6-2362cde80de6",
-      "version_code": "p6-l01-2",
+      "version_id": "e93bf46a-a605-5901-8acb-f50edd760a71",
+      "version_code": "p6-l01-3",
       "parent_id": "61e48434-ac36-442b-8feb-4cc724e38948"
     },
     {
@@ -585,8 +585,8 @@
         "source_step": 8,
         "source_page": 9
       },
-      "version_id": "c6b5e181-9219-55dc-b37a-812e069560bf",
-      "version_code": "p6-l01-2",
+      "version_id": "bc712d68-b1c9-5e7f-9f31-f7d7132a6922",
+      "version_code": "p6-l01-3",
       "parent_id": "61e48434-ac36-442b-8feb-4cc724e38948"
     },
     {
@@ -602,8 +602,8 @@
         "source_step": 9,
         "source_page": 9
       },
-      "version_id": "7e8dd57d-2098-5451-8e5a-5fd6087eab9f",
-      "version_code": "p6-l01-2",
+      "version_id": "17aa059c-a170-5e43-b1bf-ceba2f402b63",
+      "version_code": "p6-l01-3",
       "parent_id": "61e48434-ac36-442b-8feb-4cc724e38948"
     },
     {
@@ -619,8 +619,8 @@
         "source_step": 9,
         "source_page": 9
       },
-      "version_id": "d12cca63-4b18-53ab-bcd6-a32e90064cd5",
-      "version_code": "p6-l01-2",
+      "version_id": "5bc1c140-7aeb-5c2a-ac9c-25128c12c8ea",
+      "version_code": "p6-l01-3",
       "parent_id": "61e48434-ac36-442b-8feb-4cc724e38948"
     },
     {
@@ -636,8 +636,8 @@
         "source_step": 9,
         "source_page": 9
       },
-      "version_id": "4af08646-e896-5a2d-8766-64141146035f",
-      "version_code": "p6-l01-2",
+      "version_id": "90c51193-5b7e-56b1-b712-fe11a78a9cf0",
+      "version_code": "p6-l01-3",
       "parent_id": "61e48434-ac36-442b-8feb-4cc724e38948"
     },
     {
@@ -653,8 +653,8 @@
         "source_step": 10,
         "source_page": 10
       },
-      "version_id": "a3f4960d-85ca-556f-af5c-deabcfe1630c",
-      "version_code": "p6-l01-2",
+      "version_id": "f8f408e6-3e47-5111-bbc6-f30c90dfdf4c",
+      "version_code": "p6-l01-3",
       "parent_id": "61e48434-ac36-442b-8feb-4cc724e38948"
     },
     {
@@ -670,8 +670,8 @@
         "source_step": 10,
         "source_page": 10
       },
-      "version_id": "d3024909-b055-5ed5-b7ba-1a916fa3b021",
-      "version_code": "p6-l01-2",
+      "version_id": "f0990e96-3986-500e-863c-085b2d8bb7e6",
+      "version_code": "p6-l01-3",
       "parent_id": "61e48434-ac36-442b-8feb-4cc724e38948"
     },
     {
@@ -687,8 +687,8 @@
         "source_step": 11,
         "source_page": 10
       },
-      "version_id": "ba48edd6-6596-53e6-8de7-6fb885c15b0b",
-      "version_code": "p6-l01-2",
+      "version_id": "38594dd4-4921-5fd5-8cb3-e6b176147b47",
+      "version_code": "p6-l01-3",
       "parent_id": "61e48434-ac36-442b-8feb-4cc724e38948"
     },
     {
@@ -704,8 +704,8 @@
         "source_step": 11,
         "source_page": 10
       },
-      "version_id": "4f3bc16a-06cf-5150-90d8-27744767ff14",
-      "version_code": "p6-l01-2",
+      "version_id": "494b8f26-147f-59ea-a7c7-5d5653c9a20c",
+      "version_code": "p6-l01-3",
       "parent_id": "61e48434-ac36-442b-8feb-4cc724e38948"
     },
     {
@@ -721,8 +721,8 @@
         "source_step": 11,
         "source_page": 10
       },
-      "version_id": "37bc5972-1fe8-5f0a-a4cb-1f312ce178cd",
-      "version_code": "p6-l01-2",
+      "version_id": "43c2ab38-c826-5f44-af78-e3b6dca1abe4",
+      "version_code": "p6-l01-3",
       "parent_id": "61e48434-ac36-442b-8feb-4cc724e38948"
     }
   ],
@@ -735,7 +735,7 @@
       "language": "en",
       "variety": "en-GB",
       "cefr": "A1",
-      "content_version_id": "cb7b20b7-f4a8-5c68-ab3a-685fd5f47f0a",
+      "content_version_id": "fdc5ea47-1c5b-59b4-b00e-e4fd45e86a55",
       "presentation": {
         "instruction_key": "P6_SCENE_INTRO",
         "prompt": "Arriving at the language club",
@@ -828,7 +828,7 @@
       "language": "en",
       "variety": "en-GB",
       "cefr": "A1",
-      "content_version_id": "cb7b20b7-f4a8-5c68-ab3a-685fd5f47f0a",
+      "content_version_id": "fdc5ea47-1c5b-59b4-b00e-e4fd45e86a55",
       "presentation": {
         "instruction_key": "P6_VOCABULARY_INTRO",
         "prompt": "Hello.",
@@ -909,7 +909,7 @@
       "language": "en",
       "variety": "en-GB",
       "cefr": "A1",
-      "content_version_id": "cb7b20b7-f4a8-5c68-ab3a-685fd5f47f0a",
+      "content_version_id": "fdc5ea47-1c5b-59b4-b00e-e4fd45e86a55",
       "presentation": {
         "instruction_key": "P6_VOCABULARY_INTRO",
         "prompt": "Hi.",
@@ -990,7 +990,7 @@
       "language": "en",
       "variety": "en-GB",
       "cefr": "A1",
-      "content_version_id": "cb7b20b7-f4a8-5c68-ab3a-685fd5f47f0a",
+      "content_version_id": "fdc5ea47-1c5b-59b4-b00e-e4fd45e86a55",
       "presentation": {
         "instruction_key": "P6_VOCABULARY_INTRO",
         "prompt": "Good morning.",
@@ -1071,7 +1071,7 @@
       "language": "en",
       "variety": "en-GB",
       "cefr": "A1",
-      "content_version_id": "cb7b20b7-f4a8-5c68-ab3a-685fd5f47f0a",
+      "content_version_id": "fdc5ea47-1c5b-59b4-b00e-e4fd45e86a55",
       "presentation": {
         "instruction_key": "P6_VOCABULARY_INTRO",
         "prompt": "Good evening.",
@@ -1152,7 +1152,7 @@
       "language": "en",
       "variety": "en-GB",
       "cefr": "A1",
-      "content_version_id": "cb7b20b7-f4a8-5c68-ab3a-685fd5f47f0a",
+      "content_version_id": "fdc5ea47-1c5b-59b4-b00e-e4fd45e86a55",
       "presentation": {
         "instruction_key": "P6_VOCABULARY_INTRO",
         "prompt": "Goodbye.",
@@ -1233,7 +1233,7 @@
       "language": "en",
       "variety": "en-GB",
       "cefr": "A1",
-      "content_version_id": "cb7b20b7-f4a8-5c68-ab3a-685fd5f47f0a",
+      "content_version_id": "fdc5ea47-1c5b-59b4-b00e-e4fd45e86a55",
       "presentation": {
         "instruction_key": "P6_VOCABULARY_INTRO",
         "prompt": "Bye.",
@@ -1314,7 +1314,7 @@
       "language": "en",
       "variety": "en-GB",
       "cefr": "A1",
-      "content_version_id": "cb7b20b7-f4a8-5c68-ab3a-685fd5f47f0a",
+      "content_version_id": "fdc5ea47-1c5b-59b4-b00e-e4fd45e86a55",
       "presentation": {
         "instruction_key": "P6_IMAGE_CHOICE",
         "prompt": "Choose a greeting for this scene.",
@@ -1415,7 +1415,7 @@
       "language": "en",
       "variety": "en-GB",
       "cefr": "A1",
-      "content_version_id": "cb7b20b7-f4a8-5c68-ab3a-685fd5f47f0a",
+      "content_version_id": "fdc5ea47-1c5b-59b4-b00e-e4fd45e86a55",
       "presentation": {
         "instruction_key": "P6_IMAGE_CHOICE",
         "prompt": "Choose a greeting for this scene.",
@@ -1509,14 +1509,14 @@
       }
     },
     {
-      "schema_version": "1.7",
+      "schema_version": "1.8",
       "id": "27cb7c2d-b505-5eb7-ac7a-fc622f69deba",
       "stable_code": "E-A1-M01-L01-LISTEN-HELLO",
       "type": "listening_detail",
       "language": "en",
       "variety": "en-GB",
       "cefr": "A1",
-      "content_version_id": "cb7b20b7-f4a8-5c68-ab3a-685fd5f47f0a",
+      "content_version_id": "fdc5ea47-1c5b-59b4-b00e-e4fd45e86a55",
       "presentation": {
         "instruction_key": "P6_LISTENING_DETAIL",
         "prompt": "Listen and choose the greeting you hear.",
@@ -1525,13 +1525,13 @@
             "asset_id": "7a567fc4-f9a0-5f71-9a6d-c564b14ee472",
             "asset_stable_code": "AUD_ENG_M01_WORDS_HELLO",
             "asset_version": 2,
-            "role": "use_AUD_ENG_M01_WORDS_HELLO"
+            "role": "audio_0"
           },
           {
             "asset_id": "fe32df64-de79-5e81-8fc6-71732060850a",
             "asset_stable_code": "AUD_ENG_M01_WORDS_HELLO_SLOW",
             "asset_version": 2,
-            "role": "use_AUD_ENG_M01_WORDS_HELLO_SLOW"
+            "role": "audio_1"
           }
         ],
         "accessibility": {
@@ -1609,7 +1609,7 @@
       "runtime": {
         "completion_policy": "correct_or_reveal_v1",
         "evaluator_version": "deterministic-1.0.0",
-        "presentation_seed": "E-A1-M01-L01-LISTEN-HELLO-1",
+        "presentation_seed": "27cb7c2d-b505-5eb7-ac7a-fc622f69deba",
         "presentation_order": [
           "HELLO",
           "HI",
@@ -1617,18 +1617,22 @@
           "BYE"
         ],
         "max_retries": 3,
-        "auto_advance_allowed": false
+        "auto_advance_allowed": false,
+        "transcript_policy": {
+          "version": "after-attempt-1",
+          "allow_accessibility_override": true
+        }
       }
     },
     {
-      "schema_version": "1.7",
+      "schema_version": "1.8",
       "id": "fcd214ca-25e1-5839-9983-a501c2eb11af",
       "stable_code": "E-A1-M01-L01-LISTEN-HI",
       "type": "listening_detail",
       "language": "en",
       "variety": "en-GB",
       "cefr": "A1",
-      "content_version_id": "cb7b20b7-f4a8-5c68-ab3a-685fd5f47f0a",
+      "content_version_id": "fdc5ea47-1c5b-59b4-b00e-e4fd45e86a55",
       "presentation": {
         "instruction_key": "P6_LISTENING_DETAIL",
         "prompt": "Listen and choose the greeting you hear.",
@@ -1637,13 +1641,13 @@
             "asset_id": "b5f5ddd4-2163-58a7-837c-93ec0cc66e9d",
             "asset_stable_code": "AUD_ENG_M01_WORDS_HI",
             "asset_version": 2,
-            "role": "use_AUD_ENG_M01_WORDS_HI"
+            "role": "audio_0"
           },
           {
             "asset_id": "05b33953-9d28-5087-b13d-c6071efd2ae0",
             "asset_stable_code": "AUD_ENG_M01_WORDS_HI_SLOW",
             "asset_version": 2,
-            "role": "use_AUD_ENG_M01_WORDS_HI_SLOW"
+            "role": "audio_1"
           }
         ],
         "accessibility": {
@@ -1721,7 +1725,7 @@
       "runtime": {
         "completion_policy": "correct_or_reveal_v1",
         "evaluator_version": "deterministic-1.0.0",
-        "presentation_seed": "E-A1-M01-L01-LISTEN-HI-1",
+        "presentation_seed": "fcd214ca-25e1-5839-9983-a501c2eb11af",
         "presentation_order": [
           "HELLO",
           "HI",
@@ -1729,18 +1733,22 @@
           "BYE"
         ],
         "max_retries": 3,
-        "auto_advance_allowed": false
+        "auto_advance_allowed": false,
+        "transcript_policy": {
+          "version": "after-attempt-1",
+          "allow_accessibility_override": true
+        }
       }
     },
     {
-      "schema_version": "1.7",
+      "schema_version": "1.8",
       "id": "9ab72a0c-7a5b-552c-a9ba-7901bfd9a0fc",
       "stable_code": "E-A1-M01-L01-LISTEN-GOODBYE",
       "type": "listening_detail",
       "language": "en",
       "variety": "en-GB",
       "cefr": "A1",
-      "content_version_id": "cb7b20b7-f4a8-5c68-ab3a-685fd5f47f0a",
+      "content_version_id": "fdc5ea47-1c5b-59b4-b00e-e4fd45e86a55",
       "presentation": {
         "instruction_key": "P6_LISTENING_DETAIL",
         "prompt": "Listen and choose the greeting you hear.",
@@ -1749,13 +1757,13 @@
             "asset_id": "85176529-1d14-582f-a76b-e48978c46f0a",
             "asset_stable_code": "AUD_ENG_M01_WORDS_GOODBYE",
             "asset_version": 2,
-            "role": "use_AUD_ENG_M01_WORDS_GOODBYE"
+            "role": "audio_0"
           },
           {
             "asset_id": "b8a73775-fdda-56a1-bf88-ca7d22c1b685",
             "asset_stable_code": "AUD_ENG_M01_WORDS_GOODBYE_SLOW",
             "asset_version": 2,
-            "role": "use_AUD_ENG_M01_WORDS_GOODBYE_SLOW"
+            "role": "audio_1"
           }
         ],
         "accessibility": {
@@ -1833,7 +1841,7 @@
       "runtime": {
         "completion_policy": "correct_or_reveal_v1",
         "evaluator_version": "deterministic-1.0.0",
-        "presentation_seed": "E-A1-M01-L01-LISTEN-GOODBYE-1",
+        "presentation_seed": "9ab72a0c-7a5b-552c-a9ba-7901bfd9a0fc",
         "presentation_order": [
           "HELLO",
           "HI",
@@ -1841,18 +1849,22 @@
           "BYE"
         ],
         "max_retries": 3,
-        "auto_advance_allowed": false
+        "auto_advance_allowed": false,
+        "transcript_policy": {
+          "version": "after-attempt-1",
+          "allow_accessibility_override": true
+        }
       }
     },
     {
-      "schema_version": "1.7",
+      "schema_version": "1.8",
       "id": "056355db-0ebd-5ac4-a147-516a9f6696b9",
       "stable_code": "E-A1-M01-L01-LISTEN-BYE",
       "type": "listening_detail",
       "language": "en",
       "variety": "en-GB",
       "cefr": "A1",
-      "content_version_id": "cb7b20b7-f4a8-5c68-ab3a-685fd5f47f0a",
+      "content_version_id": "fdc5ea47-1c5b-59b4-b00e-e4fd45e86a55",
       "presentation": {
         "instruction_key": "P6_LISTENING_DETAIL",
         "prompt": "Listen and choose the greeting you hear.",
@@ -1861,13 +1873,13 @@
             "asset_id": "78ac7f8c-b986-5fb4-974e-7118ed2b0c32",
             "asset_stable_code": "AUD_ENG_M01_WORDS_BYE",
             "asset_version": 2,
-            "role": "use_AUD_ENG_M01_WORDS_BYE"
+            "role": "audio_0"
           },
           {
             "asset_id": "b506b6d6-fefc-5662-bffa-f7afd2ae9cd8",
             "asset_stable_code": "AUD_ENG_M01_WORDS_BYE_SLOW",
             "asset_version": 2,
-            "role": "use_AUD_ENG_M01_WORDS_BYE_SLOW"
+            "role": "audio_1"
           }
         ],
         "accessibility": {
@@ -1945,7 +1957,7 @@
       "runtime": {
         "completion_policy": "correct_or_reveal_v1",
         "evaluator_version": "deterministic-1.0.0",
-        "presentation_seed": "E-A1-M01-L01-LISTEN-BYE-1",
+        "presentation_seed": "056355db-0ebd-5ac4-a147-516a9f6696b9",
         "presentation_order": [
           "HELLO",
           "HI",
@@ -1953,7 +1965,11 @@
           "BYE"
         ],
         "max_retries": 3,
-        "auto_advance_allowed": false
+        "auto_advance_allowed": false,
+        "transcript_policy": {
+          "version": "after-attempt-1",
+          "allow_accessibility_override": true
+        }
       }
     },
     {
@@ -1964,7 +1980,7 @@
       "language": "en",
       "variety": "en-GB",
       "cefr": "A1",
-      "content_version_id": "cb7b20b7-f4a8-5c68-ab3a-685fd5f47f0a",
+      "content_version_id": "fdc5ea47-1c5b-59b4-b00e-e4fd45e86a55",
       "presentation": {
         "instruction_key": "P6_SENTENCE_INTRO",
         "prompt": "Neutral and informal greetings",
@@ -2029,7 +2045,7 @@
       "language": "en",
       "variety": "en-GB",
       "cefr": "A1",
-      "content_version_id": "cb7b20b7-f4a8-5c68-ab3a-685fd5f47f0a",
+      "content_version_id": "fdc5ea47-1c5b-59b4-b00e-e4fd45e86a55",
       "presentation": {
         "instruction_key": "P6_WORD_BUILDER",
         "prompt": "Listen and type the letters of the greeting.",
@@ -2118,7 +2134,7 @@
       "language": "en",
       "variety": "en-GB",
       "cefr": "A1",
-      "content_version_id": "cb7b20b7-f4a8-5c68-ab3a-685fd5f47f0a",
+      "content_version_id": "fdc5ea47-1c5b-59b4-b00e-e4fd45e86a55",
       "presentation": {
         "instruction_key": "P6_LISTEN_REPEAT",
         "prompt": "Listen and repeat: Hello",
@@ -2208,7 +2224,7 @@
       "language": "en",
       "variety": "en-GB",
       "cefr": "A1",
-      "content_version_id": "cb7b20b7-f4a8-5c68-ab3a-685fd5f47f0a",
+      "content_version_id": "fdc5ea47-1c5b-59b4-b00e-e4fd45e86a55",
       "presentation": {
         "instruction_key": "P6_LISTEN_REPEAT",
         "prompt": "Listen and repeat: Hi",
@@ -2298,7 +2314,7 @@
       "language": "en",
       "variety": "en-GB",
       "cefr": "A1",
-      "content_version_id": "cb7b20b7-f4a8-5c68-ab3a-685fd5f47f0a",
+      "content_version_id": "fdc5ea47-1c5b-59b4-b00e-e4fd45e86a55",
       "presentation": {
         "instruction_key": "P6_VOCABULARY_INTRO",
         "prompt": "Thank you.",
@@ -2379,7 +2395,7 @@
       "language": "en",
       "variety": "en-GB",
       "cefr": "A1",
-      "content_version_id": "cb7b20b7-f4a8-5c68-ab3a-685fd5f47f0a",
+      "content_version_id": "fdc5ea47-1c5b-59b4-b00e-e4fd45e86a55",
       "presentation": {
         "instruction_key": "P6_VOCABULARY_INTRO",
         "prompt": "Sorry.",
@@ -2460,7 +2476,7 @@
       "language": "en",
       "variety": "en-GB",
       "cefr": "A1",
-      "content_version_id": "cb7b20b7-f4a8-5c68-ab3a-685fd5f47f0a",
+      "content_version_id": "fdc5ea47-1c5b-59b4-b00e-e4fd45e86a55",
       "presentation": {
         "instruction_key": "P6_VOCABULARY_INTRO",
         "prompt": "I don't understand.",
@@ -2541,7 +2557,7 @@
       "language": "en",
       "variety": "en-GB",
       "cefr": "A1",
-      "content_version_id": "cb7b20b7-f4a8-5c68-ab3a-685fd5f47f0a",
+      "content_version_id": "fdc5ea47-1c5b-59b4-b00e-e4fd45e86a55",
       "presentation": {
         "instruction_key": "P6_VOCABULARY_INTRO",
         "prompt": "Can you repeat, please?",
@@ -2622,7 +2638,7 @@
       "language": "en",
       "variety": "en-GB",
       "cefr": "A1",
-      "content_version_id": "cb7b20b7-f4a8-5c68-ab3a-685fd5f47f0a",
+      "content_version_id": "fdc5ea47-1c5b-59b4-b00e-e4fd45e86a55",
       "presentation": {
         "instruction_key": "P6_CLASSIFICATION",
         "prompt": "What is this phrase for?",
@@ -2724,7 +2740,7 @@
       "language": "en",
       "variety": "en-GB",
       "cefr": "A1",
-      "content_version_id": "cb7b20b7-f4a8-5c68-ab3a-685fd5f47f0a",
+      "content_version_id": "fdc5ea47-1c5b-59b4-b00e-e4fd45e86a55",
       "presentation": {
         "instruction_key": "P6_CLASSIFICATION",
         "prompt": "What is this phrase for?",
@@ -2826,7 +2842,7 @@
       "language": "en",
       "variety": "en-GB",
       "cefr": "A1",
-      "content_version_id": "cb7b20b7-f4a8-5c68-ab3a-685fd5f47f0a",
+      "content_version_id": "fdc5ea47-1c5b-59b4-b00e-e4fd45e86a55",
       "presentation": {
         "instruction_key": "P6_CLASSIFICATION",
         "prompt": "What is this phrase for?",
@@ -2928,7 +2944,7 @@
       "language": "en",
       "variety": "en-GB",
       "cefr": "A1",
-      "content_version_id": "cb7b20b7-f4a8-5c68-ab3a-685fd5f47f0a",
+      "content_version_id": "fdc5ea47-1c5b-59b4-b00e-e4fd45e86a55",
       "presentation": {
         "instruction_key": "P6_DIALOGUE_CHAIN",
         "prompt": "You did not catch the teacher. Choose a repair phrase.",
@@ -3047,7 +3063,7 @@
       "language": "en",
       "variety": "en-GB",
       "cefr": "A1",
-      "content_version_id": "cb7b20b7-f4a8-5c68-ab3a-685fd5f47f0a",
+      "content_version_id": "fdc5ea47-1c5b-59b4-b00e-e4fd45e86a55",
       "presentation": {
         "instruction_key": "P6_SCENE_INTRO",
         "prompt": "Listen to the completed repair exchange.",
@@ -3133,7 +3149,7 @@
       "language": "en",
       "variety": "en-GB",
       "cefr": "A1",
-      "content_version_id": "cb7b20b7-f4a8-5c68-ab3a-685fd5f47f0a",
+      "content_version_id": "fdc5ea47-1c5b-59b4-b00e-e4fd45e86a55",
       "presentation": {
         "instruction_key": "P6_MULTIPLE_CHOICE",
         "prompt": "Choose the English phrase for «Дякую».",
@@ -3227,7 +3243,7 @@
       "language": "en",
       "variety": "en-GB",
       "cefr": "A1",
-      "content_version_id": "cb7b20b7-f4a8-5c68-ab3a-685fd5f47f0a",
+      "content_version_id": "fdc5ea47-1c5b-59b4-b00e-e4fd45e86a55",
       "presentation": {
         "instruction_key": "P6_TRANSLATION",
         "prompt": "Write an English way to say «До побачення».",
@@ -3309,7 +3325,7 @@
       "language": "en",
       "variety": "en-GB",
       "cefr": "A1",
-      "content_version_id": "cb7b20b7-f4a8-5c68-ab3a-685fd5f47f0a",
+      "content_version_id": "fdc5ea47-1c5b-59b4-b00e-e4fd45e86a55",
       "presentation": {
         "instruction_key": "P6_TRANSLATION",
         "prompt": "Write an English request: «Повторіть, будь ласка».",

@@ -197,7 +197,7 @@
             "AV_ENG_TEACHER_01"
           ],
           "target_facets": [],
-          "runtime_status": "NOT_IMPLEMENTED"
+          "runtime_status": "PRACTICE_BOUND_PENDING_REVIEW"
         },
         {
           "position": 2,
@@ -208,7 +208,7 @@
           "target_facets": [
             "grammar/grammar_form"
           ],
-          "runtime_status": "NOT_IMPLEMENTED"
+          "runtime_status": "PRACTICE_BOUND_PENDING_REVIEW"
         },
         {
           "position": 3,
@@ -228,7 +228,7 @@
           "target_facets": [
             "grammar/grammar_form"
           ],
-          "runtime_status": "NOT_IMPLEMENTED"
+          "runtime_status": "PRACTICE_BOUND_PENDING_REVIEW"
         },
         {
           "position": 4,
@@ -244,7 +244,7 @@
             "vocabulary/meaning",
             "grammar/grammar_form"
           ],
-          "runtime_status": "NOT_IMPLEMENTED"
+          "runtime_status": "PRACTICE_BOUND_PENDING_REVIEW"
         },
         {
           "position": 5,
@@ -259,7 +259,7 @@
           "target_facets": [
             "grammar/context_use"
           ],
-          "runtime_status": "NOT_IMPLEMENTED"
+          "runtime_status": "PRACTICE_BOUND_PENDING_REVIEW"
         },
         {
           "position": 6,
@@ -270,7 +270,7 @@
           "target_facets": [
             "grammar/grammar_form"
           ],
-          "runtime_status": "NOT_IMPLEMENTED"
+          "runtime_status": "PRACTICE_BOUND_PENDING_REVIEW"
         },
         {
           "position": 7,
@@ -282,7 +282,7 @@
             "writing/spelling",
             "grammar/grammar_form"
           ],
-          "runtime_status": "NOT_IMPLEMENTED"
+          "runtime_status": "PRACTICE_BOUND_PENDING_REVIEW"
         },
         {
           "position": 8,
@@ -293,7 +293,7 @@
           "target_facets": [
             "listening/listening_recognition"
           ],
-          "runtime_status": "NOT_IMPLEMENTED"
+          "runtime_status": "PRACTICE_BOUND_PENDING_REVIEW"
         },
         {
           "position": 9,
@@ -302,7 +302,7 @@
           "objective": "Contractions common; full forms valid in other objectives",
           "candidate_media_codes": [],
           "target_facets": [],
-          "runtime_status": "NOT_IMPLEMENTED"
+          "runtime_status": "PRACTICE_BOUND_PENDING_REVIEW"
         },
         {
           "position": 10,
@@ -317,7 +317,7 @@
             "writing/production",
             "grammar/grammar_form"
           ],
-          "runtime_status": "NOT_IMPLEMENTED"
+          "runtime_status": "PRACTICE_BOUND_PENDING_REVIEW"
         },
         {
           "position": 11,
@@ -328,7 +328,7 @@
           "target_facets": [
             "pronunciation/intelligibility"
           ],
-          "runtime_status": "NOT_IMPLEMENTED"
+          "runtime_status": "PRACTICE_BOUND_PENDING_REVIEW"
         },
         {
           "position": 12,
@@ -337,7 +337,7 @@
           "objective": "No unresolved scored items; unassessed speech distinct",
           "candidate_media_codes": [],
           "target_facets": [],
-          "runtime_status": "NOT_IMPLEMENTED"
+          "runtime_status": "NATIVE_RESULT_BOUND"
         }
       ]
     },
@@ -368,7 +368,7 @@
             "AUD_ENG_M01_WORDS_COUNTRY_ES"
           ],
           "target_facets": [],
-          "runtime_status": "NOT_IMPLEMENTED"
+          "runtime_status": "PRACTICE_BOUND_PENDING_REVIEW"
         },
         {
           "position": 2,
@@ -380,7 +380,7 @@
             "AUD_ENG_M01_WORDS_FROM_UA"
           ],
           "target_facets": [],
-          "runtime_status": "NOT_IMPLEMENTED"
+          "runtime_status": "PRACTICE_BOUND_PENDING_REVIEW"
         },
         {
           "position": 3,
@@ -392,7 +392,7 @@
             "grammar/grammar_form",
             "grammar/context_use"
           ],
-          "runtime_status": "NOT_IMPLEMENTED"
+          "runtime_status": "PRACTICE_BOUND_PENDING_REVIEW"
         },
         {
           "position": 4,
@@ -403,7 +403,7 @@
           "target_facets": [
             "grammar/context_use"
           ],
-          "runtime_status": "NOT_IMPLEMENTED"
+          "runtime_status": "PRACTICE_BOUND_PENDING_REVIEW"
         },
         {
           "position": 5,
@@ -414,7 +414,7 @@
           "target_facets": [
             "vocabulary/meaning"
           ],
-          "runtime_status": "NOT_IMPLEMENTED"
+          "runtime_status": "PRACTICE_BOUND_PENDING_REVIEW"
         },
         {
           "position": 6,
@@ -425,7 +425,7 @@
           "target_facets": [
             "listening/listening_gist"
           ],
-          "runtime_status": "NOT_IMPLEMENTED"
+          "runtime_status": "PRACTICE_BOUND_PENDING_REVIEW"
         },
         {
           "position": 7,
@@ -440,7 +440,7 @@
             "AUD_ENG_M01_WORDS_SPELL_Q"
           ],
           "target_facets": [],
-          "runtime_status": "NOT_IMPLEMENTED"
+          "runtime_status": "PRACTICE_BOUND_PENDING_REVIEW"
         },
         {
           "position": 8,
@@ -456,7 +456,7 @@
             "listening/listening_recognition",
             "writing/spelling"
           ],
-          "runtime_status": "NOT_IMPLEMENTED"
+          "runtime_status": "PRACTICE_BOUND_PENDING_REVIEW"
         },
         {
           "position": 9,
@@ -467,7 +467,7 @@
             "AUD_ENG_M01_WORDS_COUNTRY_GB"
           ],
           "target_facets": [],
-          "runtime_status": "NOT_IMPLEMENTED"
+          "runtime_status": "PRACTICE_BOUND_PENDING_REVIEW"
         },
         {
           "position": 10,
@@ -480,7 +480,7 @@
           "target_facets": [
             "writing/production"
           ],
-          "runtime_status": "NOT_IMPLEMENTED"
+          "runtime_status": "PRACTICE_BOUND_PENDING_REVIEW"
         },
         {
           "position": 11,
@@ -492,7 +492,7 @@
             "writing/production",
             "grammar/grammar_form"
           ],
-          "runtime_status": "NOT_IMPLEMENTED"
+          "runtime_status": "PRACTICE_BOUND_PENDING_REVIEW"
         },
         {
           "position": 12,
@@ -501,7 +501,7 @@
           "objective": "Resolve scored errors; partial speech evidence explicit",
           "candidate_media_codes": [],
           "target_facets": [],
-          "runtime_status": "NOT_IMPLEMENTED"
+          "runtime_status": "NATIVE_RESULT_BOUND"
         }
       ]
     },
@@ -521,7 +521,7 @@
           "target_facets": [
             "vocabulary/recall_l1_to_l2"
           ],
-          "runtime_status": "NOT_IMPLEMENTED"
+          "runtime_status": "PRACTICE_BOUND_PENDING_REVIEW"
         },
         {
           "position": 2,
@@ -534,7 +534,7 @@
           "target_facets": [
             "listening/listening_gist"
           ],
-          "runtime_status": "NOT_IMPLEMENTED"
+          "runtime_status": "PRACTICE_BOUND_PENDING_REVIEW"
         },
         {
           "position": 3,
@@ -545,7 +545,7 @@
           "target_facets": [
             "vocabulary/context_use"
           ],
-          "runtime_status": "NOT_IMPLEMENTED"
+          "runtime_status": "PRACTICE_BOUND_PENDING_REVIEW"
         },
         {
           "position": 4,
@@ -557,7 +557,7 @@
             "vocabulary/context_use",
             "grammar/grammar_form"
           ],
-          "runtime_status": "NOT_IMPLEMENTED"
+          "runtime_status": "PRACTICE_BOUND_PENDING_REVIEW"
         },
         {
           "position": 5,
@@ -569,7 +569,7 @@
             "AUD_ENG_M01_WORDS_NICE_MEET_TOO"
           ],
           "target_facets": [],
-          "runtime_status": "NOT_IMPLEMENTED"
+          "runtime_status": "PRACTICE_BOUND_PENDING_REVIEW"
         },
         {
           "position": 6,
@@ -582,7 +582,7 @@
           "target_facets": [
             "pronunciation/pronunciation_target"
           ],
-          "runtime_status": "NOT_IMPLEMENTED"
+          "runtime_status": "PRACTICE_BOUND_PENDING_REVIEW"
         },
         {
           "position": 7,
@@ -593,7 +593,7 @@
           "target_facets": [
             "writing/production"
           ],
-          "runtime_status": "NOT_IMPLEMENTED"
+          "runtime_status": "PRACTICE_BOUND_PENDING_REVIEW"
         },
         {
           "position": 8,
@@ -604,7 +604,7 @@
           "target_facets": [
             "writing/context_use"
           ],
-          "runtime_status": "NOT_IMPLEMENTED"
+          "runtime_status": "PRACTICE_BOUND_PENDING_REVIEW"
         },
         {
           "position": 9,
@@ -616,7 +616,7 @@
             "vocabulary/meaning",
             "vocabulary/context_use"
           ],
-          "runtime_status": "NOT_IMPLEMENTED"
+          "runtime_status": "PRACTICE_BOUND_PENDING_REVIEW"
         },
         {
           "position": 10,
@@ -627,7 +627,7 @@
           "target_facets": [
             "writing/production"
           ],
-          "runtime_status": "NOT_IMPLEMENTED"
+          "runtime_status": "PRACTICE_BOUND_PENDING_REVIEW"
         },
         {
           "position": 11,
@@ -636,7 +636,7 @@
           "objective": "Keep exchange short; ask for repetition when needed",
           "candidate_media_codes": [],
           "target_facets": [],
-          "runtime_status": "NOT_IMPLEMENTED"
+          "runtime_status": "PRACTICE_BOUND_PENDING_REVIEW"
         },
         {
           "position": 12,
@@ -645,7 +645,7 @@
           "objective": "Zero unresolved scored items; readiness and recap recommendation",
           "candidate_media_codes": [],
           "target_facets": [],
-          "runtime_status": "NOT_IMPLEMENTED"
+          "runtime_status": "NATIVE_RESULT_BOUND"
         }
       ]
     },
@@ -665,7 +665,7 @@
           "target_facets": [
             "vocabulary/recall_l1_to_l2"
           ],
-          "runtime_status": "NOT_IMPLEMENTED"
+          "runtime_status": "PRACTICE_BOUND_PENDING_REVIEW"
         },
         {
           "position": 2,
@@ -678,7 +678,7 @@
           "target_facets": [
             "listening/listening_gist"
           ],
-          "runtime_status": "NOT_IMPLEMENTED"
+          "runtime_status": "PRACTICE_BOUND_PENDING_REVIEW"
         },
         {
           "position": 3,
@@ -691,7 +691,7 @@
           "target_facets": [
             "listening/listening_detail"
           ],
-          "runtime_status": "NOT_IMPLEMENTED"
+          "runtime_status": "PRACTICE_BOUND_PENDING_REVIEW"
         },
         {
           "position": 4,
@@ -705,7 +705,7 @@
           "target_facets": [
             "vocabulary/register"
           ],
-          "runtime_status": "NOT_IMPLEMENTED"
+          "runtime_status": "PRACTICE_BOUND_PENDING_REVIEW"
         },
         {
           "position": 5,
@@ -716,7 +716,7 @@
           "target_facets": [
             "grammar/grammar_form"
           ],
-          "runtime_status": "NOT_IMPLEMENTED"
+          "runtime_status": "PRACTICE_BOUND_PENDING_REVIEW"
         },
         {
           "position": 6,
@@ -727,7 +727,7 @@
           "target_facets": [
             "writing/production"
           ],
-          "runtime_status": "NOT_IMPLEMENTED"
+          "runtime_status": "PRACTICE_BOUND_PENDING_REVIEW"
         },
         {
           "position": 7,
@@ -739,7 +739,7 @@
             "vocabulary/context_use",
             "grammar/grammar_form"
           ],
-          "runtime_status": "NOT_IMPLEMENTED"
+          "runtime_status": "PRACTICE_BOUND_PENDING_REVIEW"
         },
         {
           "position": 8,
@@ -753,7 +753,7 @@
           "target_facets": [
             "pronunciation/pronunciation_target"
           ],
-          "runtime_status": "NOT_IMPLEMENTED"
+          "runtime_status": "PRACTICE_BOUND_PENDING_REVIEW"
         },
         {
           "position": 9,
@@ -764,7 +764,7 @@
           "target_facets": [
             "writing/production"
           ],
-          "runtime_status": "NOT_IMPLEMENTED"
+          "runtime_status": "PRACTICE_BOUND_PENDING_REVIEW"
         },
         {
           "position": 10,
@@ -773,7 +773,7 @@
           "objective": "Remediate scored mistakes; speech separate; immutable analytics",
           "candidate_media_codes": [],
           "target_facets": [],
-          "runtime_status": "NOT_IMPLEMENTED"
+          "runtime_status": "NATIVE_RESULT_BOUND"
         }
       ]
     }

@@ -17,11 +17,18 @@ import {assetObjectKey} from '../../packages/provider-adapters/storage/asset-int
 import {s3TestFixture,minioTestRevision} from '../p5/s3-test-fixture.js';
 import {loadL01} from './l01-input.js';
 import {command} from '../../tests/support/p4-fixtures.js';
+import {files,practiceUnits} from '../../tests/support/p6-module.js';
+import {moduleJourney} from './module-journey.js';
+import {moduleBrowser} from './module-browser.js';
 import {l01BrowserGate} from './l01-browser-gate.js';
 
 const mode=process.argv[2];
 if(process.argv.length!==3||(mode!=='--real-l01'&&mode!=='--svg-text-slice'))throw new Error('Select --real-l01 or --svg-text-slice explicitly; no fallback');
 const {unit,lesson,library,entries}=await loadL01(mode),base=localDatabaseUrl(process.env);
+const practice=mode==='--real-l01'?practiceUnits(true):[];
+const needed=new Set(practice.flatMap(u=>u.media_pins.map(p=>p.asset_id)));
+const imports=practice.length?library.entries.filter(e=>needed.has(e.metadata.asset_id)):entries;
+if(practice.length)assert.equal(imports.length,needed.size);
 const source_sha=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();if(process.env.GITHUB_HEAD_SHA)assert.equal(source_sha,process.env.GITHUB_HEAD_SHA);
 const admin=new pg.Client({connectionString:base,connectionTimeoutMillis:3000}),name='lingvessa_p6_test_'+randomBytes(8).toString('hex'),url=new URL(base);url.pathname='/'+name;
 let pool:pg.Pool|undefined,storage:Awaited<ReturnType<typeof s3TestFixture>>|undefined,created=false;
@@ -49,12 +56,12 @@ try{
   for(const b of library.registry.batches)await media.registerLibraryBatch(author,b.batch);
   const jobs=new Map<string,string>(),outputs:Array<{asset_id:string;asset_version:number;checksum:string;metadata_checksum:string}>=[];
   await gate('real approved media bytes import and replay; no generation',async()=>{
-    for(const e of entries){const m=e.metadata,id=randomUUID();
+    for(const e of imports){const m=e.metadata,id=randomUUID();
       await media.declareRequirement(author,{id,library_batch_id:e.batch_id,role:m.stable_code,required:true,kind:m.kind,scope:m.scope,specification_version:m.version_code,specification:'Immutable approved source '+e.file+'; sha256 '+m.checksum,accessibility_role:m.decorative?'decorative':'semantic'});
       const job=await media.enqueueLibraryImport(author,id,randomUUID(),m.rights.generator_version);jobs.set(m.asset_id,job);
       const out=await media.ingest(author,job,m,e.bytes);outputs.push(out);assert.deepEqual(await media.ingest(author,job,m,e.bytes),out);
     }
-    assert.equal(await count('asset_versions'),entries.length);
+    assert.equal(await count('asset_versions'),imports.length);
     assert.equal((await pool!.query("SELECT count(*) FROM media_jobs WHERE job_kind='generation'")).rows[0].count,'0');
     const first=entries[0]!,job=jobs.get(first.metadata.asset_id)!;const altered=Buffer.from(first.bytes);altered[altered.length-1]=altered[altered.length-1]!^1;
     await assert.rejects(media.ingest(author,job,first.metadata,altered),{code:'INVALID_INPUT'});
@@ -77,7 +84,7 @@ try{
     await pool!.end();pool=undefined;await storage!.stop();await assert.rejects(old.inspect(key));await storage!.start();pool=createFoundationPool(url.toString());
     media=new MediaRepository(pool,storage!.store());identity=new IdentityRepository(pool);
     assert.equal((await importAuthoredUnit(pool,author,unit)).status,'unchanged');
-    for(const e of entries){const a=e.metadata;assert.deepEqual(Buffer.from(await storage!.store().readVerified(assetObjectKey(a.asset_id,a.asset_version,a.checksum),a.checksum,a.byte_length)),e.bytes);
+    for(const e of imports){const a=e.metadata;assert.deepEqual(Buffer.from(await storage!.store().readVerified(assetObjectKey(a.asset_id,a.asset_version,a.checksum),a.checksum,a.byte_length)),e.bytes);
       assert.deepEqual(await media.ingest(author,jobs.get(a.asset_id)!,a,e.bytes),outputs.find(o=>o.asset_id===a.asset_id));}
   });
   const content=new ContentRepository(pool!,storage.store());
@@ -89,7 +96,7 @@ try{
       for(const gate of ['linguistic','pedagogical','technical','accessibility','media','originality'])await content.approve(reviewer,id,v.checksum,v.revision,gate,'approved','DISPOSABLE_TEST_PERMISSION_ONLY; exercise authored publication path, not human review.');}
     await content.publish({id:publicationId,actorId:reviewer,courseId:unit.entities.find(e=>e.kind==='course')!.id,languageId:unit.language_id,channel:'test',versionCode:lesson.version_code,versionIds:imported!.version_ids});
     await content.activate(reviewer,publicationId,null);
-    assert.deepEqual((await pool!.query('SELECT asset_id,asset_version,checksum,metadata_checksum FROM publication_assets WHERE publication_id=$1 ORDER BY asset_id',[publicationId])).rows,outputs.toSorted((a,b)=>a.asset_id.localeCompare(b.asset_id)));
+    assert.deepEqual((await pool!.query('SELECT asset_id,asset_version,checksum,metadata_checksum FROM publication_assets WHERE publication_id=$1 ORDER BY asset_id',[publicationId])).rows,outputs.filter(m=>unit.media_pins.some(p=>p.asset_id===m.asset_id)).toSorted((a,b)=>a.asset_id.localeCompare(b.asset_id)));
     assert.equal((await importAuthoredUnit(pool!,author,unit)).status,'unchanged');
     await assert.rejects(pool!.query("UPDATE content_versions SET payload=payload||'{\"title\":\"changed\"}'::jsonb WHERE id=$1",[lesson.version_id]),{code:'23514'});
   });
@@ -100,7 +107,15 @@ try{
   const speech=new SpeechRepository(pool!,{put:async()=>{throw new Error('No speech bytes expected');},read:async()=>{throw new Error('No speech bytes expected');},delete:async()=>undefined,prune:async()=>0},
       {code:'p6_unavailable',modelVersion:'none-1',available:false,evaluate:async()=>{throw new Error('No provider invocation permitted');}},randomBytes(32));
   await gate('authored lesson journey, wrong/reveal, reload, replay, remediation and Review seed',async()=>{
-    let wrong=false,turns=0;
+    let wrong=false,turns=0,revealed=false;
+    const guarded=unit.activities.filter(a=>a.runtime.transcript_policy);
+    if(guarded.length){
+      const future=guarded[0]!;
+      await assert.rejects(media.recordTranscriptSupport(learner,run.id,future.id,'accessibility_override'),{code:'CONFLICT'});
+      await assert.rejects(media.recordTranscriptSupport(author,run.id,future.id,'accessibility_override'),{code:'NOT_FOUND'});
+      const listed=(await lessons.list(learner,profileId)).find(r=>r.id===run.id)!;
+      for(const a of guarded)assert.equal(listed.manifest.activities.find(v=>v.id===a.id)?.transcript_access?.state,'locked');
+    }
     while(run.state!=='completed'){
       assert(turns++<45);const a=unit.activities.find(a=>a.id===run.current_activity_id)!;
       const resume=await lessons.start(learner,start);assert.equal(resume.id,run.id);assert.equal(resume.position,run.position);
@@ -110,7 +125,13 @@ try{
         const j=await speech.create(learner,randomUUID(),{attempt_id:randomUUID(),language_profile_id:profileId,lesson_run_id:run.id,item_id:a.id,content_version_id:run.content_version_id});
         assert.equal(j.outcome,'speech_unavailable');run=await speech.next(learner,run.id,j.job_id);neutral++;continue;
       }
-      if(!wrong&&a.stable_code.endsWith('SCENE-MORNING')){
+      if(!revealed&&a.runtime.transcript_policy){
+        const pos=run.position;
+        assert.equal((await lessons.submit(learner,run.id,command(run,a,{kind:'none'},true))).outcome,'assisted');
+        revealed=true;
+        assert.equal((await lessons.get(learner,run.id)).manifest.activities[pos]!.transcript_access?.reason,'answer_revealed');
+        assert((await media.forRun(learner,run.id,a.id)).some(m=>m.transcript));
+      }else if(!wrong&&a.stable_code.endsWith('SCENE-MORNING')){
         const bad=command(run,a,{kind:'single',option_id:'BYE'}),receipt=await lessons.submit(learner,run.id,bad);
         assert.equal(receipt.outcome,'incorrect');assert.equal((await lessons.submit(learner,run.id,bad)).replayed,true);
         run=await lessons.get(learner,run.id);assert.equal(run.current_activity_id,a.id);
@@ -118,7 +139,7 @@ try{
       }else await lessons.submit(learner,run.id,command(run,a));
       run=await lessons.get(learner,run.id);
     }
-    assert(wrong);assert.equal(run.unresolved_count,0);assert.equal((await lessons.get(learner,run.id)).state,'completed');
+    assert.equal(revealed,mode==='--real-l01');assert(wrong);assert.equal(run.unresolved_count,0);assert.equal((await lessons.get(learner,run.id)).state,'completed');
     assert.equal(neutral,mode==='--real-l01'?2:0);
     assert.equal((await pool!.query("SELECT count(*) FROM evidence_events WHERE skill IN ('speaking','pronunciation')")).rows[0].count,'0');
     assert(Number((await pool!.query('SELECT count(*) FROM review_schedules WHERE language_profile_id=$1',[profileId])).rows[0].count)>0);
@@ -134,6 +155,21 @@ try{
     for(const u of users){const counter=await pool!.query("SELECT count(*) FROM activity_attempts WHERE lesson_run_id=$1 AND outcome='speech_unavailable'",[u.run_id]);assert.equal(Number(counter.rows[0].count),mode==='--real-l01'?2:0);}
     assert.equal((await pool!.query("SELECT count(*) FROM evidence_events WHERE skill IN ('speaking','pronunciation')")).rows[0].count,'0');browserExecuted=true;
   });
+  if(mode==='--real-l01'){
+    const id=await identity.provision('module-'+suffix+'@example.invalid',password);
+    const result=await moduleJourney(pool!,content,author,reviewer,id,await profile(id),practice,media,speech);
+    assert.equal(result.activities,115);
+    console.log('P6_MODULE_DB PASS '+JSON.stringify(result));
+    await moduleBrowser(pool!,storage!.store(),speech,result.publication_id,practice,true);
+    const paths=[...files,'tools/p6/module-journey.ts','tools/p6/module-browser.ts','tests/support/p6-module.ts',
+      'packages/content-tools/src/authored-module.ts','infra/persistence/authored-unit.ts','infra/persistence/transcripts.ts',
+      'infra/persistence/lessons.ts','infra/persistence/media.ts','apps/web/src/app/page.tsx','tests/browser/p6-module.spec.ts'];
+    const moduleReport={...result,status:'PASS',source_sha,scope:'Authored practice; not all source criteria',milestone_status:'NOT_READY',
+      browser_projects:['mobile','desktop'],production_publication_created:false,
+      code_bindings:Object.fromEntries(await Promise.all(paths.map(async p=>[p,createHash('sha256').update(await readFile(p)).digest('hex')])))};
+    await writeFile('artifacts/p6/module-practice.json',JSON.stringify(moduleReport,null,2)+'\n');
+    console.log('P6_MODULE_BROWSER PASS mobile desktop');
+  }
   assert.equal((await pool!.query("SELECT count(*) FROM publications WHERE channel<>'test'")).rows[0].count,'0');
   const paths=['content/english/m01/l01.json','packages/content-tools/src/authored-unit.ts','infra/persistence/authored-unit.ts','tools/p6/l01-input.ts','tools/p6/l01-postgres.ts','tools/p6/l01-browser-gate.ts','tools/p6/playwright.config.ts','tests/browser/p6-l01.spec.ts','tests/support/p6-browser-media.ts','tests/fixtures/p6/l01-test-slice.json','tests/support/p6-authored-slice.ts','infra/local/database-guard.ts','.github/workflows/p6.yml'];
   const report={status:'PASS',source_sha,mode,scope:unit.scope,activities:unit.activities.length,content_versions:unit.entities.length,media_pins:unit.media_pins,media_uses:delivered,postgresql_server_version:'180006',postgresql_executed:true,s3_executed:true,adapter_restarted:true,import_replayed:true,immutable_changes_rejected:true,browser_executed:browserExecuted,browser_projects:browserExecuted?['mobile','desktop']:[],neutral_speech_continues:neutral,full_audio_l01_executed:mode==='--real-l01',full_audio_browser_executed:mode==='--real-l01'&&browserExecuted,production_profile_approved:false,production_publication_created:false,owner_content_approval_created:false,milestone_status:'NOT_READY',gates,test_server_revision:minioTestRevision,test_server_binary_sha256:storage.binary_sha256,code_bindings:Object.fromEntries(await Promise.all(paths.map(async p=>[p,createHash('sha256').update(await readFile(p)).digest('hex')])))};

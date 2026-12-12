@@ -13,6 +13,7 @@ export type EvaluationResult = {
   error_category: 'none' | 'selection' | 'mapping' | 'form' | 'order';
   normalized_response: unknown;
   feedback: string;
+  feedback_code?: 'target_form_needed';
   evaluator_version: string;
   answer_policy_id: string;
   answer_policy_version: string;
@@ -60,7 +61,11 @@ export function evaluateActivity(activity: ActivityContract, response: ActivityR
     case 'text': {
       const text = (response as Extract<ActivityResponse, { kind: 'text' }>).text;
       normalized = normalizeAnswer(text, policy.normalization); category = 'form';
-      correct = (policy.accepted_text ?? []).some((candidate) => normalizeAnswer(candidate, policy.normalization) === normalized); break;
+      correct = (policy.accepted_text ?? []).some((candidate) => normalizeAnswer(candidate, policy.normalization) === normalized);
+      if (!correct && policy.recognized_non_target?.texts.some(candidate => normalizeAnswer(candidate, policy.normalization) === normalized)) {
+        return {...result(activity, 'incorrect', 'form', normalized), feedback_code: 'target_form_needed', feedback: policy.recognized_non_target.feedback};
+      }
+      break;
     }
     case 'order': {
       const values = (response as Extract<ActivityResponse, { kind: 'order' }>).option_ids;
