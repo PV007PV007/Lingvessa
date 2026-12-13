@@ -1,9 +1,11 @@
 /// <reference lib="dom" />
 import {test,expect} from '@playwright/test';
+import {setTimeout as delay} from 'node:timers/promises';
 import {practiceUnits} from '../support/p6-module.js';
 import {checkItemMedia} from '../support/p6-browser-media.js';
 
 test('Sign in, navigate all assigned lessons, practise target forms and return to saved progress',async({page},info)=>{
+  page.setDefaultTimeout(15000);
   const users=JSON.parse(process.env.P6_BROWSER_USERS!) as Array<{viewport:string;email:string;password:string}>;
   const user=users.find(v=>v.viewport===info.project.name)!;
   const full=process.env.P6_BROWSER_MODE==='--module-full';
@@ -16,20 +18,41 @@ test('Sign in, navigate all assigned lessons, practise target forms and return t
   await page.getByLabel('Електронна пошта').fill(user.email);
   await page.getByLabel('Пароль').fill(user.password);
   await page.getByRole('button',{name:'Увійти'}).click();
+  const initial=info.project.name==='mobile'?'en-GB':'en-US';
+  const variety=page.getByRole('combobox',{name:'Англійська для нових уроків'});
+  await expect(variety).toHaveValue(initial);
   const check=page.getByRole('button',{name:'Перевірити',exact:true});
   const input=page.getByRole('textbox',{name:'Ваша відповідь',exact:true});
-  let practice=0;
+  let practice=0,firstAnswerAt=0;
   for(const [index,unit] of units.entries()){
     await expect(page.locator('.course li')).toHaveCount(5);
     await expect(page.getByText('Завершено: '+index+' з 5')).toBeVisible();
     const link=page.locator('.course li a').nth(index);
     await expect(link).toContainText(unit.entities.find(e=>e.id===unit.lesson_id)!.title);
+    // 118 items plus four retries exceed the real 120-actions/minute allowance.
+    // Keep the same learner, limits and assertions even on a fast runner.
+    if(full&&index===units.length-1){
+      const remaining=60_100-(Date.now()-firstAnswerAt);
+      if(remaining>0)await delay(remaining);
+    }
     await link.click();
+    const history=page.getByRole('region',{name:'Попередні репліки'});
+    let replies:string[]=[];
     for(const [ordinal,a] of unit.activities.entries()){
       await expect(page.getByText(`English · ${ordinal+1} / ${unit.activities.length}`,{exact:true})).toBeVisible();
       await expect(page.getByRole('heading',{name:a.presentation.prompt,exact:true})).toBeVisible();
+      if(unit.activities[ordinal-1]?.type!==a.type)replies=[];
+      if(replies.length){
+        if(replies.length===2)await page.reload();
+        await expect(history.locator('.my-reply span')).toHaveText(replies);
+        await expect(history.locator('li')).toHaveCount(replies.length);
+      }else await expect(history).toHaveCount(0);
       await page.getByLabel('Автоматично переходити після відповіді').uncheck();
       if(full)await checkItemMedia(page,new URL(page.url()).pathname.split('/').at(-1)!,a,unit.media_pins);
+      if(full&&a.stable_code.endsWith('Z-NOTE')){
+        await expect(page.locator('.recording-note')).toHaveCount(initial==='en-US'?1:0);
+        await expect(page.locator('.media-audio')).toHaveAttribute('aria-label','Запис · en-GB');
+      }
       if(a.runtime.transcript_policy){
         await expect(page.locator('.lesson-media summary')).toHaveCount(0);
         await expect(page.getByRole('button',{name:'Текст для доступності (допомога)'})).toHaveCount(a.runtime.transcript_policy.allow_accessibility_override?1:0);
@@ -49,7 +72,11 @@ test('Sign in, navigate all assigned lessons, practise target forms and return t
         await expect(page.getByText('Оцінювання недоступне',{exact:true})).toBeVisible();
       }else{
         if(policy.mode==='single')await page.getByRole('radio',{name:a.presentation.options!.find(o=>o.id===policy.accepted_option_ids![0])!.label,exact:true}).check();
-        if(policy.mode==='text')await input.fill(policy.accepted_text![0]!.replaceAll("'","’"));
+        if(policy.mode==='text'){
+          const reply=policy.accepted_text![0]!.replaceAll("'","’");
+          await input.fill(reply);
+          if(['role_play','dialogue_chain'].includes(a.type))replies.push(reply);
+        }
         if(policy.mode==='mapping')for(const pair of policy.accepted_pairs!){
           const item=a.presentation.pairs!.find(v=>v.left.id===pair.left)!;
           await page.getByRole('combobox',{name:item.left.label,exact:true}).selectOption(pair.right);
@@ -57,15 +84,66 @@ test('Sign in, navigate all assigned lessons, practise target forms and return t
         if(policy.mode==='exposure')await page.getByRole('button',{name:'Продовжити',exact:true}).click();
         else await check.click();
         if(a.runtime.transcript_policy)await expect(page.locator('.lesson-media summary').first()).toBeVisible();
+        if(a.type==='listening_detail'&&a.runtime.transcript_policy){
+          for(const avatar of a.presentation.media_refs.filter(r=>r.role.startsWith('avatar_'))){
+            const image=page.locator(`.lesson-media img[src*="${avatar.asset_id}"]`);
+            await expect(image).toBeVisible();
+            await expect.poll(()=>image.evaluate(el=>(el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+          }
+        }
       }
       await page.getByRole('button',{name:'Далі',exact:true}).click();
+      firstAnswerAt ||= Date.now();
     }
     await expect(page.getByRole('heading',{name:'Урок завершено',exact:true})).toBeVisible();
+    const result=page.locator('.lesson-result');
+    await expect(result).toContainText(`Пройдено в модулі — ${index+1} з 5`);
+    const speech=unit.activities.filter(a=>a.response.kind==='speech').length;
+    if(speech)await expect(result.locator('.speech-result')).toContainText('Без оцінки — '+speech);
+    else await expect(result.locator('.speech-result')).toHaveCount(0);
+    const corrections=unit.activities.filter(a=>a.response.answer_policy.recognized_non_target).length;
+    await expect(result.locator('.result-counts dd').nth(1)).toHaveText(String(corrections));
+    if(corrections){
+      await result.locator('.result-review summary').click();
+      await expect(result.locator('.result-review li')).toHaveCount(corrections);
+    }
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+    const nextUnit=units[index+1];
+    if(nextUnit){
+      await expect(result.locator('.next-unit')).toContainText(nextUnit.entities.find(e=>e.id===nextUnit.lesson_id)!.title);
+      if(nextUnit===units.at(-1)){
+        await result.getByRole('link',{name:/Перейти до підсумкового повторення/}).click();
+        await expect(page.getByRole('heading',{name:nextUnit.activities[0]!.presentation.prompt,exact:true})).toBeVisible();
+      }
+    }else await expect(result.locator('.next-unit')).toHaveCount(0);
     await page.getByRole('link',{name:'До моїх уроків'}).click();
   }
   expect(practice).toBe(full?4:3);
   await expect(page.getByText('Завершено: 5 з 5')).toBeVisible();
   await page.reload();await expect(page.getByText('Завершено: 5 з 5')).toBeVisible();
+  const other=initial==='en-GB'?'en-US':'en-GB';
+  const assigned=await page.evaluate(async()=>(await (await fetch('/api/v1/lesson-runs/assigned')).json())[0]);
+  expect(assigned.variety).toBe(initial);
+  const change={language_profile_id:assigned.language_profile_id,variety:other};
+  const unprotected=await page.evaluate(async body=>(await fetch('/api/v1/me/language-profiles/variety',{
+    method:'PUT',headers:{'content-type':'application/json','x-lingvessa-client':'web'},body:JSON.stringify(body),
+  })).status,change);
+  expect(unprotected).toBe(403);
+  await variety.selectOption(other);
+  await expect(page.getByText('Вибір збережено.')).toBeVisible();
+  await page.reload();await expect(variety).toHaveValue(other);
+  // The next run uses the saved preference and the completed run keeps its original variant and state.
+  const checked=await page.evaluate(async({prior,lesson})=>{
+    const headers={'x-lingvessa-client':'web','content-type':'application/json'};
+    const path='/api/v1/lesson-runs';
+    const old=await (await fetch(path+'/'+prior.id)).json();
+    const csrf=await (await fetch('/api/v1/auth/csrf',{method:'POST',headers})).json();
+    const started=await fetch(path,{method:'POST',headers:{...headers,'x-csrf-token':csrf.csrf_token},
+      body:JSON.stringify({language_profile_id:prior.language_profile_id,publication_id:prior.publication_id,lesson_id:lesson})});
+    const fresh=await started.json();
+    return [old.state,old.manifest.variety,started.status,fresh.manifest?.variety,fresh.id!==old.id];
+  },{prior:assigned,lesson:units[0]!.lesson_id});
+  expect(checked).toEqual(['completed',initial,201,other,true]);
   await page.getByRole('button',{name:'Вийти',exact:true}).click();
   await expect(page.getByLabel('Пароль')).toBeVisible();
   expect(await page.evaluate(async()=>(await fetch('/api/v1/lesson-runs/assigned')).status)).toBe(401);

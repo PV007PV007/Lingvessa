@@ -5,7 +5,8 @@ import type {AuthoredUnit} from '../../packages/content-tools/src/authored-unit.
 
 /** Match the learner endpoint and the actual rendered media to the author's immutable pins. */
 export async function checkItemMedia(page:Page,runId:string,item:AuthoredUnit['activities'][number],pins:AuthoredUnit['media_pins']){
-  const refs=item.presentation.media_refs,base='/api/v1/lesson-runs/'+runId+'/media';
+  const lockedDetail=item.runtime.transcript_policy&&item.type==='listening_detail';
+  const refs=item.presentation.media_refs.filter(r=>!lockedDetail||!r.role.startsWith('avatar_')),base='/api/v1/lesson-runs/'+runId+'/media';
   const url=(id:string,version:number)=>base+'/'+id+'/'+version+'?item_id='+item.id;
   if(!refs.length){await expect(page.locator('.lesson-media')).toHaveCount(0);return;}
   // Use the signed-in browser, including its Secure HttpOnly session on loopback.
@@ -19,7 +20,15 @@ export async function checkItemMedia(page:Page,runId:string,item:AuthoredUnit['a
     for(const m of assets){
       expect(m.transcript).toBeUndefined();
       expect(m.turns?.some(t=>t.text)).toBeFalsy();
+      if(lockedDetail)for(const turn of m.turns??[]){
+        expect(turn.speaker).toMatch(/^SPEAKER_\d+$/);
+        expect(turn.character_id).toBeUndefined();
+      }
     }
+  }
+  if(lockedDetail)for(const avatar of item.presentation.media_refs.filter(r=>r.role.startsWith('avatar_'))){
+    await expect(page.locator('.lesson-media img')).toHaveCount(0);
+    expect(await page.evaluate(async src=>(await fetch(src)).status,url(avatar.asset_id,avatar.asset_version))).toBe(404);
   }
   expect(assets.map(a=>a.asset_id).sort()).toEqual(refs.map(r=>r.asset_id).sort());
   for(const ref of refs){

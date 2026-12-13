@@ -158,12 +158,17 @@ try{
   if(mode==='--real-l01'){
     const id=await identity.provision('module-'+suffix+'@example.invalid',password);
     const result=await moduleJourney(pool!,content,author,reviewer,id,await profile(id),practice,media,speech);
-    assert.equal(result.activities,115);
+    assert.equal(result.activities,118);
     console.log('P6_MODULE_DB PASS '+JSON.stringify(result));
     await moduleBrowser(pool!,storage!.store(),speech,result.publication_id,practice,true);
     const paths=[...files,'tools/p6/module-journey.ts','tools/p6/module-browser.ts','tests/support/p6-module.ts',
       'packages/content-tools/src/authored-module.ts','infra/persistence/authored-unit.ts','infra/persistence/transcripts.ts',
-      'infra/persistence/lessons.ts','infra/persistence/media.ts','apps/web/src/app/page.tsx','tests/browser/p6-module.spec.ts'];
+      'infra/persistence/lessons.ts','infra/persistence/media.ts','apps/web/src/app/page.tsx','tests/browser/p6-module.spec.ts',
+      'infra/persistence/dialogue.ts','infra/persistence/lesson-result.ts','infra/persistence/mastery.ts','apps/api/src/lessons.ts',
+      'apps/web/src/lesson/dialogue-history.tsx','apps/web/src/lesson/result.tsx','apps/web/src/lesson/player.tsx',
+      'apps/web/src/lesson/media.tsx','tests/support/p6-browser-media.ts','packages/activity-schemas/src/learner.ts',
+      'packages/activity-schemas/src/lesson-result.ts','packages/api-client/src/lesson.ts','apps/api/src/foundation.ts',
+      'infra/persistence/identity.ts','infra/persistence/review.ts','apps/web/src/app/english-preference.tsx','apps/web/src/app/globals.css'];
     const moduleReport={...result,status:'PASS',source_sha,scope:'Authored practice; not all source criteria',milestone_status:'NOT_READY',
       browser_projects:['mobile','desktop'],production_publication_created:false,
       code_bindings:Object.fromEntries(await Promise.all(paths.map(async p=>[p,createHash('sha256').update(await readFile(p)).digest('hex')])))};

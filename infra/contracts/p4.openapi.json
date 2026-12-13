@@ -61,7 +61,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Owned language-scoped result"
+            "description": "Owned language-scoped result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LessonSummary"
+                }
+              }
+            }
           },
           "400": {
             "description": "Invalid contract"
@@ -1038,6 +1045,161 @@
           "confirmed"
         ],
         "additionalProperties": false
+      },
+      "LessonSummary": {
+        "type": "object",
+        "properties": {
+          "run_id": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+          },
+          "skills": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "skill": {
+                  "type": "string"
+                },
+                "estimate": {
+                  "type": "number"
+                },
+                "uncertainty": {
+                  "type": "number"
+                },
+                "evidence_count": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": [
+                "skill",
+                "estimate",
+                "uncertainty",
+                "evidence_count"
+              ],
+              "additionalProperties": {}
+            }
+          },
+          "practice": {
+            "type": "object",
+            "properties": {
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "item_id": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+                    },
+                    "had_error": {
+                      "type": "boolean"
+                    },
+                    "revealed": {
+                      "type": "boolean"
+                    },
+                    "unresolved": {
+                      "type": "boolean"
+                    },
+                    "outcome": {
+                      "type": "string",
+                      "enum": [
+                        "accepted",
+                        "correct",
+                        "assisted",
+                        "incorrect",
+                        "speech_correct",
+                        "speech_incorrect",
+                        "speech_unavailable"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "item_id",
+                    "had_error",
+                    "revealed",
+                    "unresolved",
+                    "outcome"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "module": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "total": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "completed": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "next": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+                              },
+                              "title": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "unit_kind": {
+                                "type": "string",
+                                "enum": [
+                                  "lesson",
+                                  "recap"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "title",
+                              "unit_kind"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "total",
+                      "completed",
+                      "next"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "items",
+              "module"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "run_id",
+          "skills"
+        ],
+        "additionalProperties": {}
       }
     }
   }

@@ -9,11 +9,12 @@ import type { LessonPlayerState } from '../../../../packages/lesson-engine/src/s
 import { MediaPanel } from './media';
 import { SpeechPanel } from './speech';
 import { ActivityRenderer } from './activity';
+import { DialogueHistory } from './dialogue-history';
+import { LessonResult } from './result';
 import { IndexedAttemptStorage } from './queue';
 
 export function LessonPlayer({runId,embedded=false,sessionCsrf}:{runId:string;embedded?:boolean;sessionCsrf?:()=>string}) {
   const Wrapper=embedded?'section':'main';
-  const [indicators,setIndicators]=useState<Array<{skill:string;estimate:number;uncertainty:number;evidence_count:number}>>([]);
   const [player,dispatch]=useReducer(lessonPlayerReducer,{kind:'loading'});
   const restore=(value:LearnerRun)=>{const state:LessonPlayerState=value.state==='completed'?{kind:'completed',revision:value.revision,unresolved_count:value.unresolved_count}:
     value.state==='remediation'?{kind:'remediation',activity_id:value.current_activity_id!,position:value.position,revision:value.revision,unresolved_count:value.unresolved_count}:
@@ -59,12 +60,12 @@ export function LessonPlayer({runId,embedded=false,sessionCsrf}:{runId:string;em
         try{await client.current.submitAttempt(runId,record.command);await queue.current.acknowledge(record.command.attempt_id);}
         catch(error){if(error instanceof ApiProblem&&error.problem.status===409)setConflictingAttempt(record.command.attempt_id);throw error;}
       }
-      restore(await client.current.getRun(runId));setResult(null);setLoginRequired(false);setNotice('');
+      restore(await client.current.getRun(runId,!embedded));setResult(null);setLoginRequired(false);setNotice('');
     } catch(error){captureProblem(error);setNotice(error instanceof ApiProblem && error.problem.code==='VERSION_CONFLICT'?'Позиція уроку змінилася. Відновіть її з сервера; непідтверджена відповідь збережена.':'Не вдалося відновити урок. Повторіть спробу, коли з’єднання відновиться.');}
     finally{setBusy(false);loading.current=false;}
   }
   useEffect(()=>{void load();const reconnect=()=>{if(!inflight.current)void load();};window.addEventListener('online',reconnect);return()=>window.removeEventListener('online',reconnect);},[runId]);
-  async function next(){setHint('');if(!client.current)return;setBusy(true);try{restore(await client.current.getRun(runId));setResult(null);setNotice('');}catch{setNotice('Не вдалося відновити позицію. Спробуйте ще раз.');}finally{setBusy(false);}}
+  async function next(){setHint('');if(!client.current)return;setBusy(true);try{restore(await client.current.getRun(runId,!embedded));setResult(null);setNotice('');}catch{setNotice('Не вдалося відновити позицію. Спробуйте ще раз.');}finally{setBusy(false);}}
   useEffect(()=>{
     const activity=run?.manifest.activities[run.position];
     if(!autoAdvance||!activity?.runtime.auto_advance_allowed||!result||!mayAutoAdvance(player,true))return;
@@ -113,7 +114,6 @@ export function LessonPlayer({runId,embedded=false,sessionCsrf}:{runId:string;em
       }else setNotice('З’єднання перервано. Відповідь збережена й буде повторно надіслана з тим самим номером.');
     }finally{setBusy(false);inflight.current=false;}
   }
-  useEffect(()=>{if(run?.state!=='completed')return;let active=true;void fetch(`/api/v1/lesson-runs/${runId}/summary`,{credentials:'include'}).then(async response=>{if(response.ok){const body=await response.json();if(active)setIndicators(body.skills??[]);}}).catch(()=>undefined);return()=>{active=false;};},[run?.state,runId]);
   async function exit(){if(!run||!client.current)return;setBusy(true);try{restore(await client.current.exitRun(runId,run.revision,true));setResult(null);}catch{setNotice('Не вдалося завершити повторення. Відновіть урок.');}finally{setBusy(false);}}
   return <Wrapper className="lesson-player">{!embedded&&<header><a href="/">Lingvessa</a><h1>Урок</h1></header>}
     <p role="status" aria-live="polite">{notice}</p>{hint&&<p role="status">{hint}</p>}
@@ -126,6 +126,7 @@ export function LessonPlayer({runId,embedded=false,sessionCsrf}:{runId:string;em
     {!loginRequired&&<>
       {run&&run.state!=='completed'&&<>{!embedded&&<p>{run.manifest.language==='en'?'English':'Čeština'} · {run.position+1} / {run.manifest.activities.length}</p>}
         {run.state==='remediation'&&<p>Повторення: невирішених вправ — {run.unresolved_count}.</p>}
+        {!embedded&&<DialogueHistory run={run}/>}
         {access?.state==='locked'&&<div lang="uk">
           {!result&&<p>Текст запису відкриється після відповіді.</p>}
           {!result&&access.accessibility_override_allowed&&<button type="button" disabled={busy} onClick={async()=>{
@@ -133,7 +134,8 @@ export function LessonPlayer({runId,embedded=false,sessionCsrf}:{runId:string;em
           }}>Текст для доступності (допомога)</button>}
           {transcriptError===current?.id&&<p role="status">Не вдалося відкрити текст. {result&&<button type="button" disabled={busy} onClick={()=>void refreshTranscript()}>Повторити завантаження тексту</button>}</p>}
         </div>}
-        {run.manifest.activities[run.position]&&<MediaPanel key={`media:${run.id}:${run.position}:${access?.state??'legacy'}`} runId={run.id} itemId={run.manifest.activities[run.position]!.id} hasMedia={run.manifest.activities[run.position]!.presentation.media_refs.length>0} onTranscript={recordTranscript}/>}
+        {current&&<MediaPanel key={`media:${run.id}:${run.position}:${access?.state??'legacy'}`} runId={run.id} itemId={current.id}
+          variety={run.manifest.variety} hasMedia={current.presentation.media_refs.length>0} onTranscript={recordTranscript}/>}
         {run.manifest.activities[run.position]?.response_kind==='speech'&&<SpeechPanel key={`speech:${run.id}:${run.position}`} run={run} csrf={()=>csrf.current} state={player} dispatch={dispatch} autoAdvance={autoAdvance} onNext={value=>{restore(value);setResult(null);setNotice('');}}/>}
         {run.manifest.activities[run.position]&&run.manifest.activities[run.position]?.response_kind!=='speech'&&<ActivityRenderer key={`${run.id}:${run.position}:${result?.attempt_id??'active'}`} activity={run.manifest.activities[run.position]!} disabled={busy||result!==null||notice!==''||(!run.retry_available&&run.manifest.activities[run.position]?.response_kind!=='none')} onAnswer={response=>void answer(response)} onTranscript={recordTranscript}/>}
         {result&&<div className="lesson-feedback" aria-live="polite" role="status"><strong>{result.outcome==='correct'?'Правильно':result.outcome==='incorrect'?'Спробуйте ще раз':result.outcome==='assisted'?'Завершено з допомогою':'Продовжуймо'}</strong><p>{result.feedback}</p>
@@ -144,7 +146,7 @@ export function LessonPlayer({runId,embedded=false,sessionCsrf}:{runId:string;em
         <label><input type="checkbox" checked={autoAdvance} onChange={event=>setAutoAdvance(event.target.checked)}/>Автоматично переходити після відповіді</label>
         {run.state==='remediation'&&<button disabled={busy} onClick={()=>void exit()}>Завершити з невирішеними вправами</button>}
       </>}
-      {run?.state==='completed'&&<section><h2>{embedded?'Вправу опрацьовано':'Урок завершено'}</h2><p>{run.unresolved_count?`Залишилося для повторення: ${run.unresolved_count}.`:'Усі вправи опрацьовано.'}</p>{indicators.length>0&&<ul>{indicators.map(s=><li key={s.skill}>{({vocabulary:'Словниковий запас',grammar:'Граматика',listening:'Аудіювання',speaking:'Говоріння',writing:'Письмо',pronunciation:'Вимова'} as Record<string,string>)[s.skill]}: {s.evidence_count?`${Math.round(s.estimate*100)}% · невизначеність ${Math.round(s.uncertainty*100)}%`:'ще немає самостійних результатів'}</li>)}</ul>}</section>}
+      {run?.state==='completed'&&<LessonResult key={run.id} run={run} embedded={embedded}/>}
       {!embedded&&run&&<p><a href="/">До моїх уроків</a></p>}
       <p><a href={`/review?profile=${run?.language_profile_id??''}`}>До повторення та колекцій</a></p><button disabled={busy} onClick={()=>void load()}>Відновити урок</button>
     </>}

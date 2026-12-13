@@ -12,8 +12,8 @@
       "stable_code": "E-COURSE",
       "kind": "course",
       "title": "English",
-      "version_id": "57143d98-c0f2-5c6d-bc0b-e5f880f8b0ca",
-      "version_code": "p6-l02-practice-1",
+      "version_id": "7101ec48-1f49-5129-bc97-1c776d49943f",
+      "version_code": "p6-l02-practice-2",
       "variety_scope": "common",
       "metadata": {}
     },
@@ -22,8 +22,8 @@
       "stable_code": "E-A1",
       "kind": "level",
       "title": "A1",
-      "version_id": "61246ca3-d81b-59a6-bf98-c6ed15f31583",
-      "version_code": "p6-l02-practice-1",
+      "version_id": "c2414d52-e2af-5364-81d0-df9edcfac1eb",
+      "version_code": "p6-l02-practice-2",
       "variety_scope": "common",
       "metadata": {
         "cefr": "A1",
@@ -36,8 +36,8 @@
       "stable_code": "E-A1-M01",
       "kind": "module",
       "title": "Hello & first contact",
-      "version_id": "ed5ddf8b-6c9e-5ef4-992e-4dafb5958536",
-      "version_code": "p6-l02-practice-1",
+      "version_id": "1d4c7bf9-29b9-54ca-9876-946cf85e5951",
+      "version_code": "p6-l02-practice-2",
       "variety_scope": "common",
       "metadata": {
         "position": 0
@@ -54,8 +54,8 @@
         "position": 1,
         "unit_kind": "lesson"
       },
-      "version_code": "p6-l02-practice-1",
-      "version_id": "0727114b-4c39-5b9b-bef2-6b6dfd74762a",
+      "version_code": "p6-l02-practice-2",
+      "version_id": "5a60263d-2a73-5ff6-96c9-101708668afb",
       "parent_id": "9426bc83-58c1-4abc-8f7b-3251e2feed29"
     },
     {
@@ -69,8 +69,8 @@
         "can_do": "I can introduce myself and use forms of be with a name or a role.",
         "source_reference": "Reference Module Design v1.6 §7"
       },
-      "version_code": "p6-l02-practice-1",
-      "version_id": "9f2ba26c-743a-53e7-9400-719656e90f91"
+      "version_code": "p6-l02-practice-2",
+      "version_id": "1b66ea89-7974-502f-b184-503bef229da0"
     },
     {
       "id": "8851a602-d039-5129-9a74-2b52797d9912",
@@ -85,8 +85,8 @@
         "source_step": 1,
         "source_page": 10
       },
-      "version_code": "p6-l02-practice-1",
-      "version_id": "a4a9f337-1a7a-5e6e-9d2f-0cc316dfc9e8",
+      "version_code": "p6-l02-practice-2",
+      "version_id": "adcc2a59-95e1-55b6-b1b3-dd4a7b715810",
       "parent_id": "ce6e2ae2-d195-4bf7-bef1-b8bbde0fcdff"
     },
     {
@@ -102,8 +102,25 @@
         "source_step": 1,
         "source_page": 10
       },
-      "version_code": "p6-l02-practice-1",
-      "version_id": "fc1fbd35-a672-5acb-a9da-6e2e4be52789",
+      "version_code": "p6-l02-practice-2",
+      "version_id": "f1616349-1b70-574d-9ffc-8091e192ff42",
+      "parent_id": "ce6e2ae2-d195-4bf7-bef1-b8bbde0fcdff"
+    },
+    {
+      "id": "b5467e9d-eda5-5e31-af35-34da31cac4aa",
+      "kind": "activity",
+      "stable_code": "E-A1-M01-L02-MEET-ALEX",
+      "title": "Meet Alex",
+      "variety_scope": "common",
+      "metadata": {
+        "activity_type": "sentence_intro",
+        "response_modality": "none",
+        "position": 102,
+        "source_step": 1,
+        "source_page": 10
+      },
+      "version_code": "p6-l02-practice-2",
+      "version_id": "7fefa3c2-e066-5862-a114-bdbafd9c8600",
       "parent_id": "ce6e2ae2-d195-4bf7-bef1-b8bbde0fcdff"
     },
     {
@@ -119,8 +136,8 @@
         "source_step": 2,
         "source_page": 10
       },
-      "version_code": "p6-l02-practice-1",
-      "version_id": "7a3f6a7d-3960-5f03-a853-d54fee0541b8",
+      "version_code": "p6-l02-practice-2",
+      "version_id": "e040a7f7-7a95-594f-b252-ff83f33754c8",
       "parent_id": "ce6e2ae2-d195-4bf7-bef1-b8bbde0fcdff"
     },
     {
@@ -136,8 +153,8 @@
         "cefr": "A1",
         "learning_scope": "active"
       },
-      "version_code": "p6-l02-practice-1",
-      "version_id": "1698b805-9e41-5272-bdb4-d7aae7d1e55b"
+      "version_code": "p6-l02-practice-2",
+      "version_id": "3ef0df65-18c4-5cc9-ab13-1cfe7f671a08"
     },
     {
       "id": "99a3c918-98a6-55ca-b822-b7f85b9c9bee",
@@ -152,8 +169,8 @@
         "source_step": 2,
         "source_page": 10
       },
-      "version_code": "p6-l02-practice-1",
-      "version_id": "ad29b62f-70ca-5606-827a-a237aa5c2d32",
+      "version_code": "p6-l02-practice-2",
+      "version_id": "eedc3d2b-3610-5197-a815-8c9c04f5be80",
       "parent_id": "ce6e2ae2-d195-4bf7-bef1-b8bbde0fcdff"
     },
     {
@@ -169,8 +186,8 @@
         "cefr": "A1",
         "learning_scope": "active"
       },
-      "version_code": "p6-l02-practice-1",
-      "version_id": "4b847fa5-e53b-54bc-abe1-407e8360fe53"
+      "version_code": "p6-l02-practice-2",
+      "version_id": "29da23d1-c9c4-5bc8-9b33-80857b641f82"
     },
     {
       "id": "21662c27-e43a-5b64-89ca-abb318cc8c35",
@@ -185,8 +202,8 @@
         "source_step": 3,
         "source_page": 10
       },
-      "version_code": "p6-l02-practice-1",
-      "version_id": "5150f779-5573-5622-a74b-f7140d406553",
+      "version_code": "p6-l02-practice-2",
+      "version_id": "70ffd877-1f9e-59ae-85ba-1ae903c699fc",
       "parent_id": "ce6e2ae2-d195-4bf7-bef1-b8bbde0fcdff"
     },
     {
@@ -202,8 +219,8 @@
         "cefr": "A1",
         "learning_scope": "active"
       },
-      "version_code": "p6-l02-practice-1",
-      "version_id": "ca4e482d-adca-501a-8590-89c95b4ce2e2"
+      "version_code": "p6-l02-practice-2",
+      "version_id": "55013b57-9be7-5df7-b233-a0a997840341"
     },
     {
       "id": "df725f09-6454-5c33-8393-7d1e8ea3e2d7",
@@ -218,8 +235,8 @@
         "source_step": 4,
         "source_page": 10
       },
-      "version_code": "p6-l02-practice-1",
-      "version_id": "a0474a81-1a7e-5764-80b6-e15879ac8c06",
+      "version_code": "p6-l02-practice-2",
+      "version_id": "ce3f25f0-5207-5876-bf79-4f791c78c384",
       "parent_id": "ce6e2ae2-d195-4bf7-bef1-b8bbde0fcdff"
     },
     {
@@ -235,8 +252,8 @@
         "cefr": "A1",
         "learning_scope": "active"
       },
-      "version_code": "p6-l02-practice-1",
-      "version_id": "19fbeb22-7e74-5479-bd96-6356a8d3f3cb"
+      "version_code": "p6-l02-practice-2",
+      "version_id": "3eea3d00-0fd3-5947-b3eb-854a5aeddcf5"
     },
     {
       "id": "b447e6df-8086-5dad-bd89-aaa3926e10f0",
@@ -251,8 +268,8 @@
         "source_step": 5,
         "source_page": 10
       },
-      "version_code": "p6-l02-practice-1",
-      "version_id": "a80fb86a-934a-54e1-ad67-db5c9e0e2dc0",
+      "version_code": "p6-l02-practice-2",
+      "version_id": "2cf5ebd4-1c8f-5bee-a876-ce3685d495e2",
       "parent_id": "ce6e2ae2-d195-4bf7-bef1-b8bbde0fcdff"
     },
     {
@@ -268,8 +285,8 @@
         "cefr": "A1",
         "learning_scope": "active"
       },
-      "version_code": "p6-l02-practice-1",
-      "version_id": "4796a750-cff7-58d0-8924-ae59905846af"
+      "version_code": "p6-l02-practice-2",
+      "version_id": "c21d77b0-7663-5989-a12e-818f2104017f"
     },
     {
       "id": "c81d9f58-5bc8-5089-ae5b-ee9e69b0f567",
@@ -284,8 +301,8 @@
         "source_step": 5,
         "source_page": 10
       },
-      "version_code": "p6-l02-practice-1",
-      "version_id": "cf8490d9-dc3a-5a7d-b373-672f3d32c6d7",
+      "version_code": "p6-l02-practice-2",
+      "version_id": "6a12ec19-4134-5809-91a5-5c1f9978c8fc",
       "parent_id": "ce6e2ae2-d195-4bf7-bef1-b8bbde0fcdff"
     },
     {
@@ -301,8 +318,8 @@
         "cefr": "A1",
         "learning_scope": "active"
       },
-      "version_code": "p6-l02-practice-1",
-      "version_id": "ace9b38e-bb3a-5973-85c4-c44a0777fb33"
+      "version_code": "p6-l02-practice-2",
+      "version_id": "27082d22-f615-5170-8439-45d264f889cf"
     },
     {
       "id": "57e2b5b7-4373-5c1c-a615-662484d110d3",
@@ -317,8 +334,8 @@
         "source_step": 5,
         "source_page": 10
       },
-      "version_code": "p6-l02-practice-1",
-      "version_id": "0a2b21d0-a76f-5e79-9403-4ba9fa0f57ed",
+      "version_code": "p6-l02-practice-2",
+      "version_id": "df60577e-8612-52fb-b4f2-3b2c7fdccd3e",
       "parent_id": "ce6e2ae2-d195-4bf7-bef1-b8bbde0fcdff"
     },
     {
@@ -334,8 +351,8 @@
         "cefr": "A1",
         "learning_scope": "active"
       },
-      "version_code": "p6-l02-practice-1",
-      "version_id": "4e0a2e76-fd8c-5d28-9490-da2961538cdc"
+      "version_code": "p6-l02-practice-2",
+      "version_id": "dce7f98a-312e-5332-a5e9-9dcd34946242"
     },
     {
       "id": "e1c0a817-00d1-5247-86ce-3138f5cd4f69",
@@ -350,8 +367,8 @@
         "source_step": 6,
         "source_page": 10
       },
-      "version_code": "p6-l02-practice-1",
-      "version_id": "db01b0f0-c826-5104-a00b-0f78a0597a08",
+      "version_code": "p6-l02-practice-2",
+      "version_id": "aa1c363f-1eaa-5ace-8b34-ce88cc819bed",
       "parent_id": "ce6e2ae2-d195-4bf7-bef1-b8bbde0fcdff"
     },
     {
@@ -367,8 +384,8 @@
         "cefr": "A1",
         "learning_scope": "active"
       },
-      "version_code": "p6-l02-practice-1",
-      "version_id": "934421c8-7829-5c67-a66d-0c3a43972ed9"
+      "version_code": "p6-l02-practice-2",
+      "version_id": "903d6ebe-417d-5a0c-bfae-18bbfdf64169"
     },
     {
       "id": "bcf79054-d2de-5b84-9cc6-018aca2842ac",
@@ -383,8 +400,8 @@
         "source_step": 6,
         "source_page": 10
       },
-      "version_code": "p6-l02-practice-1",
-      "version_id": "58331cc3-467b-5769-8c8f-404f571d926c",
+      "version_code": "p6-l02-practice-2",
+      "version_id": "b853029a-fc38-5455-9303-beb931206e98",
       "parent_id": "ce6e2ae2-d195-4bf7-bef1-b8bbde0fcdff"
     },
     {
@@ -400,8 +417,8 @@
         "cefr": "A1",
         "learning_scope": "active"
       },
-      "version_code": "p6-l02-practice-1",
-      "version_id": "94080a7d-231c-5d16-8ee2-bfbd41ebd278"
+      "version_code": "p6-l02-practice-2",
+      "version_id": "8cf9f064-17e1-59de-a050-c8a481b74adc"
     },
     {
       "id": "e1209a54-0829-531d-be53-7c2b292beb9e",
@@ -416,8 +433,8 @@
         "source_step": 7,
         "source_page": 10
       },
-      "version_code": "p6-l02-practice-1",
-      "version_id": "e0215382-6570-507b-8f94-ebc6c46d384d",
+      "version_code": "p6-l02-practice-2",
+      "version_id": "5a756838-a3de-59f2-bf30-22838b45ee98",
       "parent_id": "ce6e2ae2-d195-4bf7-bef1-b8bbde0fcdff"
     },
     {
@@ -433,8 +450,8 @@
         "cefr": "A1",
         "learning_scope": "active"
       },
-      "version_code": "p6-l02-practice-1",
-      "version_id": "87b9be96-2557-5b96-aed5-593fcf20de21"
+      "version_code": "p6-l02-practice-2",
+      "version_id": "e9b599fb-bc25-5160-ba1b-abf2889a4a81"
     },
     {
       "id": "6563657c-e7a0-5aba-b944-aaf0048c0cb8",
@@ -449,8 +466,8 @@
         "source_step": 7,
         "source_page": 10
       },
-      "version_code": "p6-l02-practice-1",
-      "version_id": "ca29bbe5-578c-5c68-9b89-0add7cf096bd",
+      "version_code": "p6-l02-practice-2",
+      "version_id": "278cc28c-b5c2-5895-9853-e168c6a69cb9",
       "parent_id": "ce6e2ae2-d195-4bf7-bef1-b8bbde0fcdff"
     },
     {
@@ -466,8 +483,8 @@
         "cefr": "A1",
         "learning_scope": "active"
       },
-      "version_code": "p6-l02-practice-1",
-      "version_id": "9e85a6f7-44fc-5732-90c1-fb8f2773b888"
+      "version_code": "p6-l02-practice-2",
+      "version_id": "d07276ba-76c1-5ad4-a45a-4a39edb2d847"
     },
     {
       "id": "2c224544-219b-53ed-b69d-4717fc532492",
@@ -482,8 +499,8 @@
         "source_step": 7,
         "source_page": 10
       },
-      "version_code": "p6-l02-practice-1",
-      "version_id": "ffaf4a15-2924-54aa-8954-d97891ae574e",
+      "version_code": "p6-l02-practice-2",
+      "version_id": "ed83e1e8-ec25-5e7e-a76d-8717b1b3bce6",
       "parent_id": "ce6e2ae2-d195-4bf7-bef1-b8bbde0fcdff"
     },
     {
@@ -499,8 +516,8 @@
         "cefr": "A1",
         "learning_scope": "active"
       },
-      "version_code": "p6-l02-practice-1",
-      "version_id": "197fd9e3-3453-51da-b28e-15275c44c113"
+      "version_code": "p6-l02-practice-2",
+      "version_id": "133a62bd-bb01-5466-b3f5-8b413cd05325"
     },
     {
       "id": "f8e44ee9-af55-5b9e-af73-8766a0cd9161",
@@ -515,8 +532,8 @@
         "source_step": 8,
         "source_page": 10
       },
-      "version_code": "p6-l02-practice-1",
-      "version_id": "fb9168d7-7aab-552c-887e-a15b92605bbe",
+      "version_code": "p6-l02-practice-2",
+      "version_id": "b8c32132-fa34-5adf-8b0f-4f988389111a",
       "parent_id": "ce6e2ae2-d195-4bf7-bef1-b8bbde0fcdff"
     },
     {
@@ -532,8 +549,8 @@
         "cefr": "A1",
         "learning_scope": "active"
       },
-      "version_code": "p6-l02-practice-1",
-      "version_id": "585510a4-1195-5f94-ad11-01eb56eec850"
+      "version_code": "p6-l02-practice-2",
+      "version_id": "3781bd69-954f-53d0-bbc3-22761ba1966a"
     },
     {
       "id": "82c1f7ac-8ceb-5bc5-b691-2af8691cdba7",
@@ -548,8 +565,8 @@
         "source_step": 8,
         "source_page": 10
       },
-      "version_code": "p6-l02-practice-1",
-      "version_id": "f836124e-069c-53f6-8cfa-b284cd34aa12",
+      "version_code": "p6-l02-practice-2",
+      "version_id": "92138668-5a05-54eb-9f2e-753ce1e0de4f",
       "parent_id": "ce6e2ae2-d195-4bf7-bef1-b8bbde0fcdff"
     },
     {
@@ -565,8 +582,8 @@
         "cefr": "A1",
         "learning_scope": "active"
       },
-      "version_code": "p6-l02-practice-1",
-      "version_id": "79ff64e4-16fd-5a96-ac27-d45f3325b263"
+      "version_code": "p6-l02-practice-2",
+      "version_id": "adfc8140-175b-5278-bb74-50fbd6754e1a"
     },
     {
       "id": "d1888a64-e4d3-575d-aa88-2c011a1197a5",
@@ -581,8 +598,8 @@
         "source_step": 8,
         "source_page": 10
       },
-      "version_code": "p6-l02-practice-1",
-      "version_id": "c06fb115-6ce8-5d21-9ecb-f3c4f1003d02",
+      "version_code": "p6-l02-practice-2",
+      "version_id": "bdf52c7c-a84d-5889-bd89-cafc46324c1c",
       "parent_id": "ce6e2ae2-d195-4bf7-bef1-b8bbde0fcdff"
     },
     {
@@ -598,8 +615,8 @@
         "cefr": "A1",
         "learning_scope": "active"
       },
-      "version_code": "p6-l02-practice-1",
-      "version_id": "fea2a008-5146-52e5-8768-c620631fffaf"
+      "version_code": "p6-l02-practice-2",
+      "version_id": "87512619-6131-5c16-8cd7-af3c74608534"
     },
     {
       "id": "c24df4cc-e41f-56fa-9753-183c099a132a",
@@ -614,8 +631,8 @@
         "source_step": 9,
         "source_page": 10
       },
-      "version_code": "p6-l02-practice-1",
-      "version_id": "73eeb345-783f-526b-99d7-c7477ba0f03e",
+      "version_code": "p6-l02-practice-2",
+      "version_id": "b59f4e4f-17fc-53ab-ab5b-e2955bd6ec7f",
       "parent_id": "ce6e2ae2-d195-4bf7-bef1-b8bbde0fcdff"
     },
     {
@@ -631,8 +648,8 @@
         "source_step": 10,
         "source_page": 10
       },
-      "version_code": "p6-l02-practice-1",
-      "version_id": "9d9aa781-c0f1-53ec-bf4e-c498d6d7419b",
+      "version_code": "p6-l02-practice-2",
+      "version_id": "244657c7-64d3-5e65-8d15-52bbfd4bef27",
       "parent_id": "ce6e2ae2-d195-4bf7-bef1-b8bbde0fcdff"
     },
     {
@@ -648,8 +665,8 @@
         "cefr": "A1",
         "learning_scope": "active"
       },
-      "version_code": "p6-l02-practice-1",
-      "version_id": "fb040fca-ad8c-5f53-9c17-ff6dc942fb75"
+      "version_code": "p6-l02-practice-2",
+      "version_id": "3ef373bc-80b2-5037-b931-ffaae35768b4"
     },
     {
       "id": "ad74da5f-f532-5c31-80bc-bce4eff1544f",
@@ -664,8 +681,8 @@
         "source_step": 11,
         "source_page": 10
       },
-      "version_code": "p6-l02-practice-1",
-      "version_id": "b00893fd-f899-545c-8b6d-dccbd6707661",
+      "version_code": "p6-l02-practice-2",
+      "version_id": "3d9b6358-b5b5-5c75-a08a-eb9f99ce98ab",
       "parent_id": "ce6e2ae2-d195-4bf7-bef1-b8bbde0fcdff"
     },
     {
@@ -681,8 +698,8 @@
         "cefr": "A1",
         "learning_scope": "active"
       },
-      "version_code": "p6-l02-practice-1",
-      "version_id": "e7540cb0-2b83-523a-a7bd-3e6892df0d30"
+      "version_code": "p6-l02-practice-2",
+      "version_id": "e8563683-1c0b-56c2-9766-89c1a16a4288"
     }
   ],
   "activities": [
@@ -694,7 +711,7 @@
       "language": "en",
       "variety": "en-GB",
       "cefr": "A1",
-      "content_version_id": "0727114b-4c39-5b9b-bef2-6b6dfd74762a",
+      "content_version_id": "5a60263d-2a73-5ff6-96c9-101708668afb",
       "presentation": {
         "instruction_key": "P6_SCENE_INTRO",
         "prompt": "Meet Maya.",
@@ -775,21 +792,21 @@
       "language": "en",
       "variety": "en-GB",
       "cefr": "A1",
-      "content_version_id": "0727114b-4c39-5b9b-bef2-6b6dfd74762a",
+      "content_version_id": "5a60263d-2a73-5ff6-96c9-101708668afb",
       "presentation": {
         "instruction_key": "P6_SENTENCE_INTRO",
         "prompt": "Meet Daniel.",
         "media_refs": [
           {
-            "asset_id": "0ea483e4-92e0-5537-93c8-e2497fb735a6",
+            "asset_id": "c182fb2b-8396-56be-918c-c20af6de3032",
             "asset_version": 2,
-            "asset_stable_code": "AUD_ENG_M01_WORDS_IM_DANIEL",
+            "asset_stable_code": "AUD_ENG_M01_DIALOGUES_L04_FIRST_CONTACT_TURN_02",
             "role": "audio_0"
           },
           {
-            "asset_id": "523a27d6-342c-51bc-a8d1-e1827fcdbe88",
+            "asset_id": "c3026242-19af-525c-9a69-b875ee52375a",
             "asset_version": 2,
-            "asset_stable_code": "AUD_ENG_M01_WORDS_IM_DANIEL_SLOW",
+            "asset_stable_code": "AUD_ENG_M01_DIALOGUES_L04_FIRST_CONTACT_TURN_02_SLOW",
             "role": "audio_1"
           },
           {
@@ -803,7 +820,7 @@
           "keyboard_action": "Use Tab to move, Space to choose and Enter on the submit button.",
           "feedback_live_region": true
         },
-        "stimulus": "I'm Daniel."
+        "stimulus": "Hi. I'm Daniel. Where are you from?"
       },
       "response": {
         "kind": "none",
@@ -826,7 +843,7 @@
         "correct": "Correct.",
         "incorrect": "Try once more.",
         "remediation": "Look at the example again.",
-        "reveal": "I'm Daniel."
+        "reveal": "Hi. I'm Daniel. Where are you from?"
       },
       "learning": {
         "knowledge_refs": [],
@@ -850,13 +867,94 @@
     },
     {
       "schema_version": "1.8",
+      "id": "b5467e9d-eda5-5e31-af35-34da31cac4aa",
+      "stable_code": "E-A1-M01-L02-MEET-ALEX",
+      "type": "sentence_intro",
+      "language": "en",
+      "variety": "en-GB",
+      "cefr": "A1",
+      "content_version_id": "5a60263d-2a73-5ff6-96c9-101708668afb",
+      "presentation": {
+        "instruction_key": "P6_SENTENCE_INTRO",
+        "prompt": "Meet Alex, the teacher.",
+        "media_refs": [
+          {
+            "asset_id": "832e929e-3546-5f0a-9a28-950ea6aae4ef",
+            "asset_version": 2,
+            "asset_stable_code": "AUD_ENG_M01_DIALOGUES_L01_REPAIR_TURN_01",
+            "role": "audio_0"
+          },
+          {
+            "asset_id": "6aae2e5b-863f-5486-ba1c-d3d4fb71975b",
+            "asset_version": 2,
+            "asset_stable_code": "AUD_ENG_M01_DIALOGUES_L01_REPAIR_TURN_01_SLOW",
+            "role": "audio_1"
+          },
+          {
+            "asset_id": "87b4ae9f-e331-57e1-856b-175ca3d3879b",
+            "asset_version": 2,
+            "asset_stable_code": "AV_ENG_TEACHER_01",
+            "role": "avatar_2"
+          }
+        ],
+        "accessibility": {
+          "keyboard_action": "Use Tab to move, Space to choose and Enter on the submit button.",
+          "feedback_live_region": true
+        },
+        "stimulus": "Hello. My name is Alex."
+      },
+      "response": {
+        "kind": "none",
+        "answer_policy": {
+          "id": "E-A1-M01-L02-MEET-ALEX-ANSWER",
+          "version": "1.0.0",
+          "mode": "exposure",
+          "normalization": {
+            "unicode": "NFC",
+            "locale": "en-GB",
+            "case_sensitive": false,
+            "collapse_whitespace": true,
+            "punctuation_sensitive": false,
+            "apostrophe_equivalent": true,
+            "diacritics_sensitive": true
+          }
+        }
+      },
+      "feedback": {
+        "correct": "Correct.",
+        "incorrect": "Try once more.",
+        "remediation": "Look at the example again.",
+        "reveal": "Hello. My name is Alex."
+      },
+      "learning": {
+        "knowledge_refs": [],
+        "outcome_refs": [
+          {
+            "outcome_id": "f4c8a125-6b2a-5f86-b0e4-43db55892d3e",
+            "stable_code": "E-A1-M01-L02-OUTCOME"
+          }
+        ],
+        "evidence_map": [],
+        "difficulty": 0.15
+      },
+      "runtime": {
+        "completion_policy": "exposure_v1",
+        "evaluator_version": "deterministic-1.0.0",
+        "presentation_seed": "b5467e9d-eda5-5e31-af35-34da31cac4aa",
+        "presentation_order": [],
+        "max_retries": 3,
+        "auto_advance_allowed": false
+      }
+    },
+    {
+      "schema_version": "1.8",
       "id": "989ac913-4b85-5ead-9558-2f2dcabf66d5",
       "stable_code": "E-A1-M01-L02-BE-I",
       "type": "interactive_grammar",
       "language": "en",
       "variety": "en-GB",
       "cefr": "A1",
-      "content_version_id": "0727114b-4c39-5b9b-bef2-6b6dfd74762a",
+      "content_version_id": "5a60263d-2a73-5ff6-96c9-101708668afb",
       "presentation": {
         "instruction_key": "P6_INTERACTIVE_GRAMMAR",
         "prompt": "Choose the missing verb.",
@@ -951,7 +1049,7 @@
       "language": "en",
       "variety": "en-GB",
       "cefr": "A1",
-      "content_version_id": "0727114b-4c39-5b9b-bef2-6b6dfd74762a",
+      "content_version_id": "5a60263d-2a73-5ff6-96c9-101708668afb",
       "presentation": {
         "instruction_key": "P6_INTERACTIVE_GRAMMAR",
         "prompt": "Choose the missing verb.",
@@ -1046,7 +1144,7 @@
       "language": "en",
       "variety": "en-GB",
       "cefr": "A1",
-      "content_version_id": "0727114b-4c39-5b9b-bef2-6b6dfd74762a",
+      "content_version_id": "5a60263d-2a73-5ff6-96c9-101708668afb",
       "presentation": {
         "instruction_key": "P6_MATCHING",
         "prompt": "Match each full form to its short form.",
@@ -1233,7 +1331,7 @@
       "language": "en",
       "variety": "en-GB",
       "cefr": "A1",
-      "content_version_id": "0727114b-4c39-5b9b-bef2-6b6dfd74762a",
+      "content_version_id": "5a60263d-2a73-5ff6-96c9-101708668afb",
       "presentation": {
         "instruction_key": "P6_PAIR_MATCH",
         "prompt": "Maya speaks to Daniel about two other people. Match her words.",
@@ -1389,7 +1487,7 @@
       "language": "en",
       "variety": "en-GB",
       "cefr": "A1",
-      "content_version_id": "0727114b-4c39-5b9b-bef2-6b6dfd74762a",
+      "content_version_id": "5a60263d-2a73-5ff6-96c9-101708668afb",
       "presentation": {
         "instruction_key": "P6_INTERACTIVE_GRAMMAR",
         "prompt": "Choose an article for this role.",
@@ -1479,7 +1577,7 @@
       "language": "en",
       "variety": "en-GB",
       "cefr": "A1",
-      "content_version_id": "0727114b-4c39-5b9b-bef2-6b6dfd74762a",
+      "content_version_id": "5a60263d-2a73-5ff6-96c9-101708668afb",
       "presentation": {
         "instruction_key": "P6_INTERACTIVE_GRAMMAR",
         "prompt": "Choose an article for this role.",
@@ -1569,7 +1667,7 @@
       "language": "en",
       "variety": "en-GB",
       "cefr": "A1",
-      "content_version_id": "0727114b-4c39-5b9b-bef2-6b6dfd74762a",
+      "content_version_id": "5a60263d-2a73-5ff6-96c9-101708668afb",
       "presentation": {
         "instruction_key": "P6_INTERACTIVE_GRAMMAR",
         "prompt": "Choose an article for this role.",
@@ -1659,7 +1757,7 @@
       "language": "en",
       "variety": "en-GB",
       "cefr": "A1",
-      "content_version_id": "0727114b-4c39-5b9b-bef2-6b6dfd74762a",
+      "content_version_id": "5a60263d-2a73-5ff6-96c9-101708668afb",
       "presentation": {
         "instruction_key": "P6_GAP_FILL",
         "prompt": "Type the missing verb.",
@@ -1736,7 +1834,7 @@
       "language": "en",
       "variety": "en-GB",
       "cefr": "A1",
-      "content_version_id": "0727114b-4c39-5b9b-bef2-6b6dfd74762a",
+      "content_version_id": "5a60263d-2a73-5ff6-96c9-101708668afb",
       "presentation": {
         "instruction_key": "P6_GAP_FILL",
         "prompt": "Type the missing verb.",
@@ -1813,7 +1911,7 @@
       "language": "en",
       "variety": "en-GB",
       "cefr": "A1",
-      "content_version_id": "0727114b-4c39-5b9b-bef2-6b6dfd74762a",
+      "content_version_id": "5a60263d-2a73-5ff6-96c9-101708668afb",
       "presentation": {
         "instruction_key": "P6_FULL_TYPING",
         "prompt": "Type the contraction of “I am”.",
@@ -1901,7 +1999,7 @@
       "language": "en",
       "variety": "en-GB",
       "cefr": "A1",
-      "content_version_id": "0727114b-4c39-5b9b-bef2-6b6dfd74762a",
+      "content_version_id": "5a60263d-2a73-5ff6-96c9-101708668afb",
       "presentation": {
         "instruction_key": "P6_FULL_TYPING",
         "prompt": "Type the contraction of “you are”.",
@@ -1989,7 +2087,7 @@
       "language": "en",
       "variety": "en-GB",
       "cefr": "A1",
-      "content_version_id": "0727114b-4c39-5b9b-bef2-6b6dfd74762a",
+      "content_version_id": "5a60263d-2a73-5ff6-96c9-101708668afb",
       "presentation": {
         "instruction_key": "P6_FULL_TYPING",
         "prompt": "Type the contraction of “she is”.",
@@ -2077,7 +2175,7 @@
       "language": "en",
       "variety": "en-GB",
       "cefr": "A1",
-      "content_version_id": "0727114b-4c39-5b9b-bef2-6b6dfd74762a",
+      "content_version_id": "5a60263d-2a73-5ff6-96c9-101708668afb",
       "presentation": {
         "instruction_key": "P6_LISTENING_DETAIL",
         "prompt": "Listen. Which name do you hear?",
@@ -2188,22 +2286,28 @@
       "language": "en",
       "variety": "en-GB",
       "cefr": "A1",
-      "content_version_id": "0727114b-4c39-5b9b-bef2-6b6dfd74762a",
+      "content_version_id": "5a60263d-2a73-5ff6-96c9-101708668afb",
       "presentation": {
         "instruction_key": "P6_LISTENING_DETAIL",
         "prompt": "Listen. Which name do you hear?",
         "media_refs": [
           {
-            "asset_id": "0ea483e4-92e0-5537-93c8-e2497fb735a6",
+            "asset_id": "c182fb2b-8396-56be-918c-c20af6de3032",
             "asset_version": 2,
-            "asset_stable_code": "AUD_ENG_M01_WORDS_IM_DANIEL",
+            "asset_stable_code": "AUD_ENG_M01_DIALOGUES_L04_FIRST_CONTACT_TURN_02",
             "role": "audio_0"
           },
           {
-            "asset_id": "523a27d6-342c-51bc-a8d1-e1827fcdbe88",
+            "asset_id": "c3026242-19af-525c-9a69-b875ee52375a",
             "asset_version": 2,
-            "asset_stable_code": "AUD_ENG_M01_WORDS_IM_DANIEL_SLOW",
+            "asset_stable_code": "AUD_ENG_M01_DIALOGUES_L04_FIRST_CONTACT_TURN_02_SLOW",
             "role": "audio_1"
+          },
+          {
+            "asset_id": "623db132-8f9b-5cfd-af48-63b723c57bee",
+            "asset_version": 2,
+            "asset_stable_code": "AV_ENG_DANIEL_01",
+            "role": "avatar_2"
           }
         ],
         "accessibility": {
@@ -2299,7 +2403,7 @@
       "language": "en",
       "variety": "en-GB",
       "cefr": "A1",
-      "content_version_id": "0727114b-4c39-5b9b-bef2-6b6dfd74762a",
+      "content_version_id": "5a60263d-2a73-5ff6-96c9-101708668afb",
       "presentation": {
         "instruction_key": "P6_LISTENING_DETAIL",
         "prompt": "Listen. Which name do you hear?",
@@ -2416,7 +2520,7 @@
       "language": "en",
       "variety": "en-GB",
       "cefr": "A1",
-      "content_version_id": "0727114b-4c39-5b9b-bef2-6b6dfd74762a",
+      "content_version_id": "5a60263d-2a73-5ff6-96c9-101708668afb",
       "presentation": {
         "instruction_key": "P6_SENTENCE_INTRO",
         "prompt": "Full or short?",
@@ -2478,7 +2582,7 @@
       "language": "en",
       "variety": "en-GB",
       "cefr": "A1",
-      "content_version_id": "0727114b-4c39-5b9b-bef2-6b6dfd74762a",
+      "content_version_id": "5a60263d-2a73-5ff6-96c9-101708668afb",
       "presentation": {
         "instruction_key": "P6_DIALOGUE_COMPLETION",
         "prompt": "Complete Daniel’s reply with a short form.",
@@ -2506,7 +2610,7 @@
           "keyboard_action": "Use Tab to move, Space to choose and Enter on the submit button.",
           "feedback_live_region": true
         },
-        "stimulus": "Maya: Hi, I'm Maya.  Daniel: Hello, ___ Daniel."
+        "stimulus": "Maya: Hello. I'm Maya.  Daniel: Hi, ___ Daniel."
       },
       "response": {
         "kind": "text",
@@ -2586,7 +2690,7 @@
       "language": "en",
       "variety": "en-GB",
       "cefr": "A1",
-      "content_version_id": "0727114b-4c39-5b9b-bef2-6b6dfd74762a",
+      "content_version_id": "5a60263d-2a73-5ff6-96c9-101708668afb",
       "presentation": {
         "instruction_key": "P6_READ_ALOUD",
         "prompt": "Read this sample role aloud.",
@@ -2697,11 +2801,11 @@
       "decorative": false
     },
     {
-      "asset_id": "0ea483e4-92e0-5537-93c8-e2497fb735a6",
-      "stable_code": "AUD_ENG_M01_WORDS_IM_DANIEL",
+      "asset_id": "c182fb2b-8396-56be-918c-c20af6de3032",
+      "stable_code": "AUD_ENG_M01_DIALOGUES_L04_FIRST_CONTACT_TURN_02",
       "asset_version": 2,
-      "checksum": "6e21a3fb6348a82df7f1d68eb06ba8fba03fbaf6c5d07d1c2a3ff8eefe021660",
-      "byte_length": 38498,
+      "checksum": "563334dcec56c177682672f34f2b05f69b16e3b0e0cd6f09f716c1326db28bed",
+      "byte_length": 109272,
       "kind": "audio",
       "scope": {
         "language": "en",
@@ -2710,11 +2814,11 @@
       "decorative": false
     },
     {
-      "asset_id": "523a27d6-342c-51bc-a8d1-e1827fcdbe88",
-      "stable_code": "AUD_ENG_M01_WORDS_IM_DANIEL_SLOW",
+      "asset_id": "c3026242-19af-525c-9a69-b875ee52375a",
+      "stable_code": "AUD_ENG_M01_DIALOGUES_L04_FIRST_CONTACT_TURN_02_SLOW",
       "asset_version": 2,
-      "checksum": "b00e4be109ed3f4298f2e273ebc150dfb41f7613a225100d0d0aaeb6b796055a",
-      "byte_length": 47034,
+      "checksum": "3677d6182031a109654dde15e92e249ad19babfb10cf5e686375a84906384e92",
+      "byte_length": 135818,
       "kind": "audio",
       "scope": {
         "language": "en",
@@ -2728,6 +2832,45 @@
       "asset_version": 2,
       "checksum": "8a33e6c8834c4c6da60b9e321066ce665e22ee3160a2a2166f10a7708844a894",
       "byte_length": 1163,
+      "kind": "avatar",
+      "scope": {
+        "language": "en",
+        "variety": "common"
+      },
+      "decorative": false
+    },
+    {
+      "asset_id": "832e929e-3546-5f0a-9a28-950ea6aae4ef",
+      "stable_code": "AUD_ENG_M01_DIALOGUES_L01_REPAIR_TURN_01",
+      "asset_version": 2,
+      "checksum": "6e0a59fe893f4a4371e327fd13fe28c03a31bfcdb1020a18b5c18a5e110a6c08",
+      "byte_length": 86980,
+      "kind": "audio",
+      "scope": {
+        "language": "en",
+        "variety": "en-GB"
+      },
+      "decorative": false
+    },
+    {
+      "asset_id": "6aae2e5b-863f-5486-ba1c-d3d4fb71975b",
+      "stable_code": "AUD_ENG_M01_DIALOGUES_L01_REPAIR_TURN_01_SLOW",
+      "asset_version": 2,
+      "checksum": "3c16d991a18b9f5c830e7fd803ce583dc39d43195f75e801145acea67d29d880",
+      "byte_length": 107808,
+      "kind": "audio",
+      "scope": {
+        "language": "en",
+        "variety": "en-GB"
+      },
+      "decorative": false
+    },
+    {
+      "asset_id": "87b4ae9f-e331-57e1-856b-175ca3d3879b",
+      "stable_code": "AV_ENG_TEACHER_01",
+      "asset_version": 2,
+      "checksum": "323bce3a1e9c1903cc9a55dcb819cab14c65f3a37b2ad0dd86f25fe902abdc72",
+      "byte_length": 1161,
       "kind": "avatar",
       "scope": {
         "language": "en",
@@ -2862,45 +3005,6 @@
       "scope": {
         "language": "en",
         "variety": "en-GB"
-      },
-      "decorative": false
-    },
-    {
-      "asset_id": "832e929e-3546-5f0a-9a28-950ea6aae4ef",
-      "stable_code": "AUD_ENG_M01_DIALOGUES_L01_REPAIR_TURN_01",
-      "asset_version": 2,
-      "checksum": "6e0a59fe893f4a4371e327fd13fe28c03a31bfcdb1020a18b5c18a5e110a6c08",
-      "byte_length": 86980,
-      "kind": "audio",
-      "scope": {
-        "language": "en",
-        "variety": "en-GB"
-      },
-      "decorative": false
-    },
-    {
-      "asset_id": "6aae2e5b-863f-5486-ba1c-d3d4fb71975b",
-      "stable_code": "AUD_ENG_M01_DIALOGUES_L01_REPAIR_TURN_01_SLOW",
-      "asset_version": 2,
-      "checksum": "3c16d991a18b9f5c830e7fd803ce583dc39d43195f75e801145acea67d29d880",
-      "byte_length": 107808,
-      "kind": "audio",
-      "scope": {
-        "language": "en",
-        "variety": "en-GB"
-      },
-      "decorative": false
-    },
-    {
-      "asset_id": "87b4ae9f-e331-57e1-856b-175ca3d3879b",
-      "stable_code": "AV_ENG_TEACHER_01",
-      "asset_version": 2,
-      "checksum": "323bce3a1e9c1903cc9a55dcb819cab14c65f3a37b2ad0dd86f25fe902abdc72",
-      "byte_length": 1161,
-      "kind": "avatar",
-      "scope": {
-        "language": "en",
-        "variety": "common"
       },
       "decorative": false
     }

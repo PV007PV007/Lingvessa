@@ -45,7 +45,10 @@ export class LessonApiClient {
     return learnerRunSchema.parse(await this.request(P3_API_PATHS.lessonRuns, 'POST', input));
   }
 
-  async getRun(runId: string): Promise<LearnerRun> { return learnerRunSchema.parse(await this.request(`${P3_API_PATHS.lessonRuns}/${runId}`, 'GET')); }
+  async getRun(runId: string, includeDialogue=false): Promise<LearnerRun> {
+    const query=includeDialogue?'?include=dialogue':'';
+    return learnerRunSchema.parse(await this.request(`${P3_API_PATHS.lessonRuns}/${runId}${query}`, 'GET'));
+  }
 
   async listRuns(languageProfileId: string): Promise<LearnerRun[]> {
     return z.array(learnerRunSchema).parse(await this.request(`${P3_API_PATHS.lessonRuns}?language_profile_id=${encodeURIComponent(languageProfileId)}`, 'GET'));

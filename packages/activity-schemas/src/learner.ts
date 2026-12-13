@@ -3,6 +3,9 @@ import { activityContractSchema, lessonManifestSchema } from './lesson.js';
 import type { ActivityContract, LessonManifest } from './lesson.js';
 import { UUID_PATTERN } from '../../domain/src/identity.js';
 const uuid = z.string().regex(UUID_PATTERN);
+export const englishVarietySchema = z.object({
+  language_profile_id: uuid, variety: z.enum(['en-GB','en-US']),
+}).strict();
 
 /** Public presentation contract never exposes accepted answers or reveal feedback. */
 const source = activityContractSchema.shape.presentation;
@@ -44,6 +47,7 @@ export function learnerActivity(activity: ActivityContract, access = lockedTrans
     delete presentation.segments;
     delete presentation.steps;
     delete runtime.optional_ai;
+    if(activity.type==='listening_detail')presentation.media_refs=presentation.media_refs.filter(r=>!r.role.startsWith('avatar_'));
     for (const media of presentation.media_refs) delete media.asset_stable_code;
   }
   return learnerActivitySchema.parse({ schema_version: activity.schema_version, id: activity.id, ...(locked ? {} : {stable_code:activity.stable_code}),
@@ -58,8 +62,16 @@ export function learnerManifest(manifest: LessonManifest, access: ReadonlyMap<st
 }
 export const runPositionSchema = z.object({ id: uuid, state: z.enum(['active','remediation','completed']), position: z.number().int().min(0),
   revision: z.number().int().positive(), current_activity_id: uuid.nullable(), unresolved_count: z.number().int().min(0), retry_available: z.boolean() }).strict();
+// Optional read projection. No answer policy, unsuccessful input or future response.
+export const dialogueSchema=z.object({
+  turn:z.number().int().positive(),total:z.number().int().min(2),
+  previous:z.array(z.object({
+    item_id:uuid,reply:z.string().min(1).max(4000),source:z.enum(['learner','example']),
+  }).strict()),
+}).strict();
+export type Dialogue=z.infer<typeof dialogueSchema>;
 export const learnerRunSchema = runPositionSchema.extend({ language_profile_id: uuid, language_id: uuid, publication_id: uuid, lesson_id: uuid,
-  content_version_id: uuid, client_sequence: z.number().int().min(0), manifest: learnerManifestSchema }).strict();
+  content_version_id: uuid, client_sequence: z.number().int().min(0), manifest: learnerManifestSchema,dialogue:dialogueSchema.optional() }).strict();
 export type LearnerRun = z.infer<typeof learnerRunSchema>;
 export const attemptResultSchema = z.object({ attempt_id: uuid, outcome: z.enum(['correct','incorrect','assisted','accepted']),
   feedback: z.string(), feedback_code:z.literal('target_form_needed').optional(), evaluator_version: z.string(), answer_policy_version: z.string(), run: runPositionSchema, replayed: z.boolean() }).strict();

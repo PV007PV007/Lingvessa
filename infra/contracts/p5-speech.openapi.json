@@ -1482,6 +1482,57 @@
               "activities"
             ],
             "additionalProperties": false
+          },
+          "dialogue": {
+            "type": "object",
+            "properties": {
+              "turn": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              "total": {
+                "type": "integer",
+                "minimum": 2,
+                "maximum": 9007199254740991
+              },
+              "previous": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "item_id": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+                    },
+                    "reply": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 4000
+                    },
+                    "source": {
+                      "type": "string",
+                      "enum": [
+                        "learner",
+                        "example"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "item_id",
+                    "reply",
+                    "source"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "turn",
+              "total",
+              "previous"
+            ],
+            "additionalProperties": false
           }
         },
         "required": [

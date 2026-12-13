@@ -1,5 +1,5 @@
 /// <reference lib="dom" />
-import {test,expect} from '@playwright/test';
+import {test,expect,type Route} from '@playwright/test';
 import {readFileSync} from 'node:fs';
 import {authoredUnitSchema} from '../../packages/content-tools/src/authored-unit.js';
 import {checkItemMedia} from '../support/p6-browser-media.js';
@@ -37,9 +37,26 @@ test('authored L01: exact media delivery, wrong/reveal, reload, native remediati
       expect(JSON.stringify(view[index])).not.toContain('AUD_ENG_');
       await expect(page.locator('.lesson-media summary')).toHaveCount(0);
       if(a.stable_code.endsWith('LISTEN-HELLO')){
+        // Fail an actual media request, including the rejection from play(), then recover on the same source.
+        const player=page.locator('.lesson-media .media-audio');
+        const audio=player.locator('audio');
+        const failed=page.getByText('Запис тимчасово недоступний. Спробуйте ще раз.',{exact:true});
+        const failAudio=async (route:Route)=>route.fulfill({status:503,body:''});
+        const mediaPath=`**/media/*/*?item_id=${a.id}`;
+        await page.route(mediaPath,failAudio);
+        await player.getByRole('button',{name:'Відтворити',exact:true}).click();
+        await expect(failed).toBeVisible();
+        await expect(page.locator('.lesson-media summary')).toHaveCount(0);
+        await page.unroute(mediaPath,failAudio);
+        await audio.evaluate(element=>{delete (element as HTMLAudioElement).dataset.p6Played;});
+        await player.getByRole('button',{name:'Ще раз',exact:true}).click();
+        await expect.poll(()=>audio.evaluate(element=>(element as HTMLAudioElement).dataset.p6Played)).toBe(await audio.getAttribute('src'));
+        await expect(failed).toHaveCount(0);
         const button=page.getByRole('button',{name:'Текст для доступності (допомога)'});
         await button.focus();await page.keyboard.press('Enter');
         await expect(page.locator('.lesson-media summary')).toBeVisible();
+        await audio.dispatchEvent('error');
+        await expect(page.getByText('Запис тимчасово недоступний. Текст залишається доступним.',{exact:true})).toBeVisible();
         await page.reload();await expect(page.locator('.lesson-media summary')).toBeVisible();
       }
     }
@@ -70,6 +87,10 @@ test('authored L01: exact media delivery, wrong/reveal, reload, native remediati
   await page.getByRole('radio',{name:'Good morning.',exact:true}).check();await page.getByRole('button',{name:'Перевірити',exact:true}).click();await page.getByRole('button',{name:'Далі',exact:true}).click();
   await expect(page.getByRole('heading',{name:'Урок завершено',exact:true})).toBeVisible();
   await expect(page.getByText('Словниковий запас:',{exact:false})).toBeVisible();
+  await expect(page.locator('.result-counts dd').last()).toHaveText('1');
+  await page.locator('.result-review summary').click();
+  await expect(page.locator('.result-review li')).toHaveCount(1);
+  await expect(page.locator('.result-review li')).toContainText('Опрацьовано з допомогою');
   await expect(page.getByRole('link',{name:'До повторення та колекцій',exact:true})).toBeVisible();
   await page.reload();await expect(page.getByRole('heading',{name:'Урок завершено',exact:true})).toBeVisible();
 });

@@ -3,6 +3,8 @@ import type pg from 'pg';
 import { attemptCommandSchema, exitLessonRunSchema, P3_VERSIONS, semanticAttemptHash, sha256, startLessonRunSchema } from '../../packages/application/src/lesson.js';
 import type { AttemptCommand, ExitLessonRun, StartLessonRun } from '../../packages/application/src/lesson.js';
 import { transcriptAccess } from './transcripts.js';
+import { readDialogue } from './dialogue.js';
+import type { Dialogue } from '../../packages/activity-schemas/src/learner.js';
 import { learnerManifest, assignedLessonsSchema } from '../../packages/activity-schemas/src/learner.js';
 import type { LearnerManifest } from '../../packages/activity-schemas/src/learner.js';
 import { lessonManifestSchema } from '../../packages/activity-schemas/src/lesson.js';
@@ -38,6 +40,7 @@ export type RunView = {
   unresolved_count: number;
   retry_available: boolean;
   manifest: LearnerManifest;
+  dialogue?: Dialogue;
 };
 
 export type AttemptView = {
@@ -47,7 +50,7 @@ export type AttemptView = {
   feedback_code?: 'target_form_needed';
   evaluator_version: string;
   answer_policy_version: string;
-  run: Omit<RunView, 'manifest' | 'language_profile_id' | 'language_id' | 'publication_id' | 'lesson_id' | 'content_version_id' | 'client_sequence'>;
+  run: Omit<RunView, 'manifest' | 'dialogue' | 'language_profile_id' | 'language_id' | 'publication_id' | 'lesson_id' | 'content_version_id' | 'client_sequence'>;
   replayed: boolean;
 };
 
@@ -147,12 +150,17 @@ export class LessonRepository {
     });
   }
 
-  async get(userId: string, runId: string): Promise<RunView> {
+  async get(userId: string, runId: string, includeDialogue=false): Promise<RunView> {
     assertUuid(userId); assertUuid(runId);
     return transaction(this.pool, async (db) => {
       const row = (await db.query('SELECT * FROM lesson_runs WHERE id=$1 AND user_id=$2', [runId, userId])).rows[0] as RunRow | undefined;
       if (!row) throw new ContractError('NOT_FOUND', 'Lesson run not found');
-      return this.runView(db, row);
+      const view=await this.runView(db,row);
+      if(includeDialogue){
+        const dialogue=await readDialogue(db,row);
+        if(dialogue)view.dialogue=dialogue;
+      }
+      return view;
     });
   }
 

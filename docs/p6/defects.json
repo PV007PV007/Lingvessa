@@ -8,8 +8,8 @@
       "severity": "BLOCKER",
       "status": "OPEN_IMPLEMENTATION",
       "source": "Plan §13; Reference §§6–10 pp9–13",
-      "finding": "Five executable practice units and 115 activities. Compound source steps and missing media are not all complete.",
-      "next_action": "Complete actual introductions, role visuals, adaptive retrieval, contextual turns and recap scenario.",
+      "finding": "Five practice units contain 118 activities. Some compound source steps and media are incomplete.",
+      "next_action": "Complete the fourth profile, role visuals, adaptive retrieval, production rubrics and recap scenario.",
       "evidence": "docs/p6/module-practice.md"
     },
     {
@@ -17,13 +17,13 @@
       "severity": "BLOCKER",
       "status": "IMPLEMENTED_PENDING_VERIFICATION",
       "source": "Reference §6 L01.4 p9; §7 L02.8 p10; §8 L03.6 p11; §9 L04.2 p11; §10 R01.2 p12",
-      "finding": "Policy approved. New protected projections, item-scoped grants and accessible controls apply to 15 listening prompts.",
+      "finding": "Sixteen listening prompts have item-scoped access. Locked detail questions withhold identifying speaker and avatar data.",
       "code": [
         "apps/web/src/lesson/media.tsx",
         "apps/web/src/lesson/activity.tsx",
         "packages/activity-schemas/src/lesson.ts"
       ],
-      "next_action": "Verify disclosure over real HTTP, live playback and keyboard; audit cross-item clues and speaker associations.",
+      "next_action": "Audit keyboard access, screen reader output, cross-item clues and unlock conditions. Check real HTTP and playback recovery on the current SHA.",
       "review_proposal": "docs/p6/shared-contract-proposals.md",
       "evidence": "docs/p6/module-practice.md",
       "approval": "docs/p6/shared-policy-approval-20261128.json"
@@ -33,12 +33,12 @@
       "severity": "IMPORTANT",
       "status": "IMPLEMENTED_PENDING_VERIFICATION",
       "source": "Reference §7 L02.7 p10",
-      "finding": "Target-specific feedback, retry and immutable replay are implemented. Three contraction items passed local PostgreSQL and browser checks; the dialogue item uses audio.",
+      "finding": "Four contraction objectives passed local PostgreSQL and browser exercises including the audio dialogue.",
       "code": [
         "packages/lesson-engine/src/evaluator.ts",
         "packages/activity-schemas/src/lesson.ts"
       ],
-      "next_action": "Verify the fourth objective on approved input; complete editorial and variant review.",
+      "next_action": "Check the hosted run, then complete editorial and variant review.",
       "review_proposal": "docs/p6/shared-contract-proposals.md",
       "evidence": "docs/p6/module-practice.md",
       "approval": "docs/p6/shared-policy-approval-20261128.json"
@@ -57,8 +57,8 @@
       "severity": "IMPORTANT",
       "status": "OPEN_VARIANT_REVIEW",
       "source": "Reference §5 p8; CUR-A1-011",
-      "finding": "The Z note contrasts British and American letter names. Normalization probes cover both locales. Existing audio stays en-GB.",
-      "next_action": "Exercise profile-specific variation and obtain matching voice evidence where required.",
+      "finding": "The profile preference applies to new runs. Assigned runs retain their pinned variety. Shared English text is eligible for Review across varieties. All recordings remain en-GB.",
+      "next_action": "Verify learner-facing distinctions and obtain matching voice evidence where required.",
       "evidence": "docs/p6/module-practice.md"
     },
     {
@@ -66,8 +66,8 @@
       "severity": "BLOCKER",
       "status": "OPEN_EXECUTION_GATE",
       "source": "Plan §13 p7; Reference §§9–11 pp11–14",
-      "finding": "Five-unit text publication passed PostgreSQL and both viewports. Historical d1e19af full audio was L01 only.",
-      "next_action": "Inspect new full M01, L01 and five-unit browser results in PR #6. Complete the unmet source criteria separately.",
+      "finding": "Local full module and L01 passed on two viewports with file-backed HTTP. On parent 2369fe3, hosted P6 audio passed but the separate P5 regression failed for fallback playback in English and Czech.",
+      "next_action": "Check the current P5 regression and the hosted P6 full M01, L01 and five-unit jobs separately. Complete the unmet source criteria.",
       "evidence": "docs/p6/module-practice.md"
     },
     {

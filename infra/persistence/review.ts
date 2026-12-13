@@ -29,7 +29,12 @@ export class ReviewRepository {
       if(input.topic_id&&!((await db.query("SELECT 1 FROM modules WHERE id=$1 AND language_id=$2",[input.topic_id,profile.language_id])).rowCount))throw new ContractError('NOT_FOUND','Topic not found in active language');
       // Active publication pointers only; every candidate is rooted in the selected profile and pinned content.
       const source=(await db.query(`SELECT DISTINCT p.id AS publication_id,pe.entity_id AS lesson_id,cv.id AS content_version_id,cv.payload,
-        v.code AS variety FROM language_profiles lp JOIN variants v ON v.id=lp.variant_id AND v.language_id=lp.language_id
+        v.code AS variety,ARRAY(
+          SELECT ai.id FROM activity_items ai JOIN publication_entries ae
+            ON ae.publication_id=p.id AND ae.entity_id=ai.id AND ae.language_id=lp.language_id
+          JOIN content_versions av ON av.id=ae.content_version_id AND av.entity_id=ai.id AND av.language_id=lp.language_id
+          WHERE ai.lesson_id=pe.entity_id AND ai.language_id=lp.language_id AND av.payload->>'variety_scope'='common'
+        ) AS shared_items FROM language_profiles lp JOIN variants v ON v.id=lp.variant_id AND v.language_id=lp.language_id
         JOIN publication_pointers pp ON pp.language_id=lp.language_id AND pp.channel=$4 JOIN publications p ON p.id=pp.publication_id AND p.language_id=lp.language_id
         JOIN publication_entries pe ON pe.publication_id=p.id AND pe.language_id=lp.language_id
         JOIN lessons l ON l.id=pe.entity_id AND l.language_id=lp.language_id
@@ -46,7 +51,11 @@ export class ReviewRepository {
       const candidates:Candidate[]=[];
       for(const lesson of source)for(const value of (lesson.payload.activities??[]) as Array<{contract?:unknown}>){
         const parsed=activityContractSchema.safeParse(value.contract);if(!parsed.success)continue;const activity=parsed.data;const resolved=resolveActivity(activity);
-        if(activity.variety!==lesson.variety||activity.response.kind==='none'||resolved.status!=='supported'||resolved.adapter.deferred_to_phase)continue;
+        // Both published versions must explicitly allow shared English. A common
+        // lesson alone cannot authorize another variety's audio or speech policy.
+        const sharedText=activity.language==='en'&&lesson.payload.language==='en'&&lesson.payload.variety_scope==='common'
+          &&lesson.shared_items.includes(activity.id)&&!activity.presentation.media_refs.length&&activity.response.kind!=='speech';
+        if((activity.variety!==lesson.variety&&!sharedText)||activity.response.kind==='none'||resolved.status!=='supported'||resolved.adapter.deferred_to_phase)continue;
         for(const target of activity.learning.knowledge_refs)for(const mapping of activity.learning.evidence_map){
           if(input.skill&&mapping.skill!==input.skill)continue;
           if(input.collection_id&&!entries.some(e=>e.knowledge_item_id===target.knowledge_item_id||e.content_entity_id===target.knowledge_item_id||e.content_entity_id===activity.id||e.content_entity_id===lesson.lesson_id))continue;

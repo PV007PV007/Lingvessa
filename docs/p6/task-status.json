@@ -10,10 +10,10 @@
       "task_id": "IMP-P6-001",
       "status": "IN_PROGRESS",
       "goal": "Executable English M01 four lessons and recap",
-      "current_batch": "Five practice units, 115 activities. Owner approved both policies on 2026-11-28. Local PostgreSQL 18.6 and mobile/desktop Chromium exercise 54 intact text activities under separate test pins. Full audio requires a separate exact-commit run.",
+      "current_batch": "Five practice units with 118 activities, 209 versions and 111 distinct media bindings. Local PostgreSQL and Chromium exercised the full module with original media in a local file store. PR #6 records the separate hosted checks.",
       "pending": [
         "Complete missing profile, role and recap stimuli",
-        "Adaptive retrieval, persistent multi-turn context, spelling and variety review",
+        "Adaptive retrieval, multi-turn production rubrics, spelling and variety review",
         "Verify current-source full audio publication and objective coverage",
         "P6 acceptance with all source clauses evidenced"
       ],
@@ -24,7 +24,8 @@
         "Full L01 mobile/desktop audio journey; two neutral speech continuations per learner; no scoring claim",
         "All eight workflows on d1e19af attempt 1; zero production dependency advisories",
         "Two owner decisions recorded: after-attempt transcripts and recognized non-target forms",
-        "Local 2026-12-12: 54 text activities, 117 versions, five units in one test publication, 2 browser viewports"
+        "Local 2026-12-12: 54 text activities, 117 versions, five units in one test publication, 2 browser viewports",
+        "Local 2026-12-13. PostgreSQL 18.6 and file-backed HTTP playback in mobile and desktop Chromium, full L01 and all five practice units. No S3 claim."
       ]
     }
   ],

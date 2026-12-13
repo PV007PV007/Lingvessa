@@ -126,11 +126,25 @@ export class MediaRepository {
         ...(a.voice_id?{voice_id:a.voice_id,voice_version_code:a.voice_version_code}:{}),...(a.turns?{turns:a.turns}:{}),...(a.normal_asset_id?{normal_asset_id:a.normal_asset_id,normal_asset_version:a.normal_asset_version}:{})}));
     }
     if (activity.runtime.transcript_policy && (await transcriptAccess(this.pool,userId,runId,manifest)).get(itemId)?.state !== 'available') {
+      // The original avatar SVG title and the speaker code can both spell out
+      // the name being tested. Defer the original bytes rather than edit a pin.
+      const detail=activity.type==='listening_detail';
+      const speakers=new Map<string,string>();
       for (const asset of media) {
         delete asset.transcript;
         if (asset.kind === 'audio') asset.alt_text = 'Аудіозапис';
-        for (const turn of asset.turns ?? []) delete turn.text;
+        for (const turn of asset.turns ?? []) {
+          delete turn.text;
+          if(detail){
+            const key=turn.character_id??turn.voice_id;
+            if(!speakers.has(key))speakers.set(key,`SPEAKER_${speakers.size+1}`);
+            turn.speaker=speakers.get(key)!;
+            delete turn.character_id;
+            delete turn.character_version_code;
+          }
+        }
       }
+      if(detail)return media.filter(m=>m.kind!=='avatar');
     }
     return media;
   }

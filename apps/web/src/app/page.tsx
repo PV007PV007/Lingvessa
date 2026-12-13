@@ -1,6 +1,7 @@
 'use client';
 import {useEffect,useState} from 'react';
 import {assignedLessonsSchema,type AssignedLesson} from '../../../../packages/activity-schemas/src/learner';
+import {EnglishPreference} from './english-preference';
 
 const names={'en-GB':'Англійська · Британія','en-US':'Англійська · США','cs-CZ':'Чеська'};
 
@@ -85,6 +86,7 @@ export default function Page(){
       </form></div>}
     {status==='ready'&&<><h1>Мої уроки</h1>
       {error&&<p role="alert">{error}</p>}
+      <EnglishPreference/>
       {!rows.length&&<p>Призначених уроків ще немає. Коли з’явиться перший урок, ви побачите його тут.</p>}
       {Array.from(groups,([key,lessons])=><Course key={key} lessons={lessons}/>)}</>}
     <footer><span lang="en">English</span> · <span lang="cs">Čeština</span></footer>

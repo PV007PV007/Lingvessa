@@ -39,9 +39,29 @@ export async function moduleJourney(pool:pg.Pool,content:ContentRepository,autho
   for(const unit of units){
     const start={publication_id,lesson_id:unit.lesson_id,language_profile_id:profile};
     let run=await lessons.start(user,start);
+    const repair=unit.activities.find(a=>a.stable_code.endsWith('-DIALOGUE-REPAIR'));
     for(const a of unit.activities){
       assert.equal(run.current_activity_id,a.id);
       const pos=run.position,view=run.manifest.activities[pos]!;
+      if(a.id===repair?.id){
+        const incorrect=command(run,a,{kind:'text',text:'Unaccepted private draft'});
+        assert.equal((await lessons.submit(user,run.id,incorrect)).outcome,'incorrect');
+        run=await lessons.get(user,run.id,true);
+        assert.equal(run.dialogue?.previous.length,1);
+        assert(!JSON.stringify(run.dialogue).includes('private draft'));
+        const reveal=command(run,a,{kind:'none'},true);
+        const model=await lessons.submit(user,run.id,reveal);
+        assert.equal(model.outcome,'assisted');
+        assert.deepEqual(await lessons.submit(user,run.id,reveal),{...model,replayed:true});
+        run=await lessons.get(user,run.id,true);
+        assert.equal(run.dialogue?.turn,3);
+        assert.equal(run.dialogue?.total,4);
+        assert.equal(run.dialogue?.previous.length,2);
+        assert.deepEqual(run.dialogue?.previous.at(-1),{item_id:a.id,reply:model.feedback,source:'example'});
+        assert.equal((await lessons.get(user,run.id)).dialogue,undefined);
+        await assert.rejects(lessons.get(author,run.id,true),{code:'NOT_FOUND'});
+        activities++;continue;
+      }
       if(a.response.kind==='speech'){
         assert(speech);
         const job=await speech.create(user,randomUUID(),{attempt_id:randomUUID(),language_profile_id:profile,lesson_run_id:run.id,item_id:a.id,content_version_id:run.content_version_id});
@@ -107,10 +127,19 @@ export async function moduleJourney(pool:pg.Pool,content:ContentRepository,autho
         assert.equal(stored.transcript_access_before_attempt.reason,guarded===1?'accessibility_override':guarded===2?'answer_submitted':'attempt_required');
       }
     }
+    if(repair){
+      run=await lessons.get(user,run.id,true);
+      assert.equal(run.state,'remediation');assert.equal(run.current_activity_id,repair.id);
+      assert.equal(run.dialogue?.previous.length,1);
+      assert.equal(run.dialogue?.previous[0]?.source,'learner');
+      assert.equal((await lessons.submit(user,run.id,command(run,repair))).outcome,'assisted');
+      run=await lessons.get(user,run.id,true);
+      assert.equal(run.dialogue,undefined);
+    }
     assert.equal(run.state,'completed');assert.equal(run.unresolved_count,0);
   }
   assert.equal(contractions,media?4:3);
-  assert.equal(guarded,media?15:0);assert.equal(unavailable,media?6:0);
+  assert.equal(guarded,media?16:0);assert.equal(unavailable,media?6:0);
   assert.equal((await pool.query("SELECT count(*) FROM evidence_events WHERE language_profile_id=$1 AND skill IN ('speaking','pronunciation')",[profile])).rows[0].count,'0');
   assert(Number((await pool.query('SELECT count(*) FROM review_schedules WHERE language_profile_id=$1',[profile])).rows[0].count)>0);
   return {publication_id,hash:plan.hash,versions:versionIds.length,units:units.length,activities,contractions,guarded,unavailable,media_pins:pinCount};

@@ -61,14 +61,41 @@ test('publication references are canonical even when the lesson starts in a diff
   assert.deepEqual(repair.refs.map(r=>[r.relation,r.stable_code]),[['knowledge','ENG_K_DONT_UNDERSTAND'],['knowledge','ENG_K_REPEAT'],['outcome','E-A1-M01-OUTCOME-CONTACT']]);
 });
 
-test('module has one pinned hierarchy, correct order, coherent audio pairs and 115 executable activities',async()=>{
+test('module has one pinned hierarchy, correct order, coherent audio pairs and 118 executable activities',async()=>{
   const units=practiceUnits(true);
   const plan=compileAuthoredModule(units);
   const lib=await loadMediaLibrary(process.cwd(),{metadataOnly:true});
   for(const u of units)verifyAuthoredMedia(u,lib.entries.map(e=>e.metadata));
-  assert.deepEqual(units.map(u=>u.activities.length),[29,20,24,20,22]);
+  assert.deepEqual(units.map(u=>u.activities.length),[29,21,25,21,22]);
   assert.equal(plan.parents[0]!.refs.length,5);
-  assert.equal(plan.versionIds.length,204);
+  assert.equal(plan.versionIds.length,209);
+  const assets=units.flatMap(u=>u.media_pins.map(p=>p.asset_id));
+  assert.equal(new Set(assets).size,111);
+  const pins=new Map(lib.entries.map(e=>[e.metadata.asset_id,e.metadata]));
+  const models=(a:typeof units[number]['activities'][number])=>a.presentation.media_refs
+    .map(r=>pins.get(r.asset_id)!).filter(m=>m.kind==='audio'&&m.speed==='normal');
+  const l3=units[2]!.activities;
+  const from=l3.find(a=>a.stable_code.endsWith('WHERE-FROM'))!;
+  const voices=models(from);
+  assert.equal(new Set(voices.map(v=>v.voice_id)).size,2);
+  assert.equal(voices.map(v=>v.transcript).join(' — '),from.presentation.stimulus);
+  const dictation=l3.find(a=>a.type==='dictation')!;
+  const spelling=models(dictation).map(v=>v.transcript).join('');
+  assert.equal(spelling,'ALEX');
+  assert.equal(evaluateActivity(dictation,{kind:'text',text:spelling}).result,'correct');
+  assert.equal(evaluateActivity(dictation,{kind:'text',text:'Alec'}).result,'incorrect');
+  assert.deepEqual(dictation.learning.evidence_map.map(m=>[m.skill,m.facet]),[['writing','spelling']]);
+  assert.equal(learnerActivity(dictation).transcript_access?.state,'locked');
+  for(const intro of units[1]!.activities.slice(0,3)){
+    const model=models(intro)[0]!;
+    assert.equal(model.transcript,intro.presentation.stimulus);
+    assert(model.turns![0]!.character_id);
+  }
+  for(const a of units[3]!.activities.filter(v=>v.type==='role_play')){
+    const voice=models(a)[0]!;
+    assert.equal(voice.voice_id,models(units[1]!.activities[0]!)[0]!.voice_id);
+    assert.equal(a.presentation.stimulus,'Maya: '+voice.transcript);
+  }
   assert.throws(()=>compileAuthoredModule(units.toReversed()));
   const duplicate=structuredClone(units);
   duplicate[1]!.entities[0]!.title+=' Other';

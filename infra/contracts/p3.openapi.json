@@ -319,6 +319,18 @@
               "type": "string",
               "format": "uuid"
             }
+          },
+          {
+            "name": "include",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "dialogue"
+              ]
+            },
+            "description": "Include previous turns from the active dialogue in this owned lesson run."
           }
         ],
         "responses": {
@@ -547,6 +559,52 @@
             }
           },
           "401": {
+            "$ref": "#/components/responses/Problem"
+          }
+        }
+      }
+    },
+    "/me/language-profiles/variety": {
+      "put": {
+        "operationId": "selectEnglishVariety",
+        "description": "Set the English preference for new runs. Existing runs retain their assigned variety.",
+        "security": [
+          {
+            "sessionCookie": [],
+            "csrfToken": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EnglishVariety"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "EnglishVariety",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EnglishVariety"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Problem"
+          },
+          "401": {
+            "$ref": "#/components/responses/Problem"
+          },
+          "403": {
+            "$ref": "#/components/responses/Problem"
+          },
+          "404": {
             "$ref": "#/components/responses/Problem"
           }
         }
@@ -1635,6 +1693,57 @@
               "activities"
             ],
             "additionalProperties": false
+          },
+          "dialogue": {
+            "type": "object",
+            "properties": {
+              "turn": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              "total": {
+                "type": "integer",
+                "minimum": 2,
+                "maximum": 9007199254740991
+              },
+              "previous": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "item_id": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+                    },
+                    "reply": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 4000
+                    },
+                    "source": {
+                      "type": "string",
+                      "enum": [
+                        "learner",
+                        "example"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "item_id",
+                    "reply",
+                    "source"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "turn",
+              "total",
+              "previous"
+            ],
+            "additionalProperties": false
           }
         },
         "required": [
@@ -1834,6 +1943,27 @@
           ],
           "additionalProperties": false
         }
+      },
+      "EnglishVariety": {
+        "type": "object",
+        "properties": {
+          "language_profile_id": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+          },
+          "variety": {
+            "type": "string",
+            "enum": [
+              "en-GB",
+              "en-US"
+            ]
+          }
+        },
+        "required": [
+          "language_profile_id",
+          "variety"
+        ],
+        "additionalProperties": false
       }
     }
   }
