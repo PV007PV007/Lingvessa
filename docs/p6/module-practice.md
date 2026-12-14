@@ -1,4 +1,4 @@
-# English M01 practice • 2026-12-13
+# English M01 practice • 2026-12-14
 
 **IMP-P6-001 IN PROGRESS / NOT READY.** The [two policy decisions](shared-policy-approval-20261128.json) are accepted. Editorial and milestone acceptance remain open. [PR #6](https://github.com/PV007PV007/Lingvessa/pull/6) records the source SHA and hosted checks.
 
@@ -17,6 +17,7 @@ The publication has **118 activities, 209 content versions and 111 distinct asse
 - The home page lists only assigned lessons and their saved progress. The English preference defaults to British English. A change applies to new runs. Previously assigned lessons keep their pinned variety. American English runs identify British recordings. Cross-variety Review requires explicitly common lesson and activity versions, text without media and no speech response.
 - In a multi-turn exchange, the learner sees their earlier successful replies after a reload. Revealed replies appear as examples. The optional `include=dialogue` projection reads earlier accepted or assisted turns in the current owned exchange. It excludes rejected text, future turns and individual Review runs.
 - Sixteen listening prompts restrict access until an attempt, assisted reveal or eligible recorded accessibility request on that item. For listening detail, anonymous speaker labels and withheld avatar bytes protect names. A playback error offers retry without granting access to text. Four contraction objectives give targeted feedback and allow retry.
+- An exercise with several recordings places its prompt first. The learner can play the sequence at normal or slow speed, stop it or open individual recordings. The player waits for each clip to end, follows the published order, and stops on a failed clip. Each speed uses its own original recording where available.
 - Results count each exercise once and distinguish corrected errors, revealed answers and unavailable speech. Progress and the next assigned lesson come from the same profile, module and publication. No speech score is inferred from typing or from unavailable audio.
 
 ## Verification
@@ -25,7 +26,9 @@ Run `pnpm check` and `pnpm validate:baseline`. For the isolated test database an
 
 Local PostgreSQL 18.6 and Chromium passed the text subset and the full five-unit journey at 390×844 and 1280×800. Full local playback used the approved files with a file-backed HTTP store. Separate L01 checks covered an HTTP 503, successful retry and accessible transcript access. The full module hash was `02679e8b54453a11b92f0f5f0c12b8826761b236d10ddc6382c63c860dc7b751`.
 
-The marked, single-parent push described in [L01](l01.md) verifies 420 original WAVs and all 450 M01 assets using PostgreSQL, MinIO, restart and HTTP. It then checks L01 and the five-unit publication with per-viewport results and `module-practice.json`. A PR-only run covers separate test subsets. Check the exact SHA, input job, reports and independent P5 regression before claiming hosted success. The parent [P6 run](https://github.com/PV007PV007/Lingvessa/actions/runs/48957074035) passed, while its [P5 browser regression](https://github.com/PV007PV007/Lingvessa/actions/runs/48957078735/job/150577487745) failed on the playback fallback for English and Czech.
+The marked, single-parent push described in [L01](l01.md) verifies 420 original WAVs and all 450 M01 assets using PostgreSQL, MinIO, restart and HTTP. It then checks L01 and the five-unit publication with per-viewport results and `module-practice.json`. A PR-only run covers separate test subsets. Check the exact SHA, input job, reports and independent P5 regression before claiming hosted success. The earlier 2369fe3 [P6 run](https://github.com/PV007PV007/Lingvessa/actions/runs/48957074035) passed, while its [P5 browser regression](https://github.com/PV007PV007/Lingvessa/actions/runs/48957078735/job/150577487745) failed on the playback fallback for English and Czech.
+
+[Revision 9180611](evidence/verified-ci-9180611.json) passed all eight workflows, including the English and Czech fallback checks and the full five-unit playback journey. The sequential player and prompt placement were added subsequently. Consult the PR for their own verification.
 
 ## Remaining source work
 

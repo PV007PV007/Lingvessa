@@ -6,7 +6,7 @@ P0–P5 are accepted in their recorded scopes. **P6 IN PROGRESS / NOT READY; P7 
 
 Implementation authority: Implementation Plan v1.4 §13 p7 / Appendix B p12; Reference Module Design v1.6 §§5–11 pp8–14. The task is IMP-P6-001: all four English lessons and Recap, approved media, en-GB default/en-US meaningful variants, facet-correct deterministic evaluation, results/remediation/Review, resume and nonblocking speech, then mobile/desktop vertical-slice QA.
 
-## Current practice — 2026-12-13
+## Current practice — 2026-12-14
 
 [Five-unit implementation, local checks and remaining requirements](module-practice.md). Both [shared rules](shared-policy-approval-20261128.json) are approved. The following earlier batches and reports retain their original scope.
 

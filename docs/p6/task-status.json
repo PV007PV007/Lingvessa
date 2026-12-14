@@ -25,7 +25,8 @@
         "All eight workflows on d1e19af attempt 1; zero production dependency advisories",
         "Two owner decisions recorded: after-attempt transcripts and recognized non-target forms",
         "Local 2026-12-12: 54 text activities, 117 versions, five units in one test publication, 2 browser viewports",
-        "Local 2026-12-13. PostgreSQL 18.6 and file-backed HTTP playback in mobile and desktop Chromium, full L01 and all five practice units. No S3 claim."
+        "Local 2026-12-13. PostgreSQL 18.6 and file-backed HTTP playback in mobile and desktop Chromium, full L01 and all five practice units. No S3 claim.",
+        "9180611 passed eight hosted workflows. All four ZIP digests, 72 P6 source hashes, 420 WAVs, 450 delivery pins, nine P5 browser cases and both full-module viewports were checked. This precedes the sequential player."
       ]
     }
   ],
@@ -33,15 +34,15 @@
   "od_006": "OPEN",
   "next_action": "Read PR #6 checks at the live HEAD and inspect failed jobs before any new push. Verify full M01, L01 and five-unit practice separately. Complete the outstanding objective/media work in docs/p6/module-practice.md. Both shared policies are approved. Do not regenerate audio.",
   "last_observed_in_repository": {
-    "source_sha": "d1e19afd0c30e955ab565e89cd195bed6cb75219",
-    "evidence": "docs/p6/evidence/verified-ci-d1e19af.json",
-    "status": "ALL_EIGHT_WORKFLOWS_GREEN_FULL_M01_AND_L01_PASS"
+    "source_sha": "91806119c3dcfd4baf73f8338fdfd688e9907735",
+    "evidence": "docs/p6/evidence/verified-ci-9180611.json",
+    "status": "ALL_EIGHT_WORKFLOWS_GREEN_FULL_M01_L01_FIVE_PRACTICE_UNITS_AND_P5_PASS"
   },
   "local_execution_boundary": "docs/p6/evidence/local-runtime-20261110.json",
   "review_proposals": "docs/p6/shared-contract-proposals.md",
   "input_authorization": "docs/p6/final-input-authorization-20261111.json",
   "input_recovery": "docs/p6/evidence/input-refresh-20261123.json",
-  "runtime_evidence": "docs/p6/evidence/verified-ci-d1e19af.json",
+  "runtime_evidence": "docs/p6/evidence/verified-ci-9180611.json",
   "historical_input_execution": {
     "source_sha": "88b460a0897c888ab15eec04d21ffd7197ed6ee1",
     "run_id": 45865526441,

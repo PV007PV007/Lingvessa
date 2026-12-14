@@ -126,6 +126,7 @@ export function LessonPlayer({runId,embedded=false,sessionCsrf}:{runId:string;em
     {!loginRequired&&<>
       {run&&run.state!=='completed'&&<>{!embedded&&<p>{run.manifest.language==='en'?'English':'Čeština'} · {run.position+1} / {run.manifest.activities.length}</p>}
         {run.state==='remediation'&&<p>Повторення: невирішених вправ — {run.unresolved_count}.</p>}
+        {current&&current.response_kind!=='speech'&&<h2 id="activity-prompt" lang={current.variety}>{current.presentation.prompt}</h2>}
         {!embedded&&<DialogueHistory run={run}/>}
         {access?.state==='locked'&&<div lang="uk">
           {!result&&<p>Текст запису відкриється після відповіді.</p>}
@@ -135,7 +136,7 @@ export function LessonPlayer({runId,embedded=false,sessionCsrf}:{runId:string;em
           {transcriptError===current?.id&&<p role="status">Не вдалося відкрити текст. {result&&<button type="button" disabled={busy} onClick={()=>void refreshTranscript()}>Повторити завантаження тексту</button>}</p>}
         </div>}
         {current&&<MediaPanel key={`media:${run.id}:${run.position}:${access?.state??'legacy'}`} runId={run.id} itemId={current.id}
-          variety={run.manifest.variety} hasMedia={current.presentation.media_refs.length>0} onTranscript={recordTranscript}/>}
+         variety={run.manifest.variety} showIndividual={access?.state==='available'} hasMedia={current.presentation.media_refs.length>0} onTranscript={recordTranscript}/>}
         {run.manifest.activities[run.position]?.response_kind==='speech'&&<SpeechPanel key={`speech:${run.id}:${run.position}`} run={run} csrf={()=>csrf.current} state={player} dispatch={dispatch} autoAdvance={autoAdvance} onNext={value=>{restore(value);setResult(null);setNotice('');}}/>}
         {run.manifest.activities[run.position]&&run.manifest.activities[run.position]?.response_kind!=='speech'&&<ActivityRenderer key={`${run.id}:${run.position}:${result?.attempt_id??'active'}`} activity={run.manifest.activities[run.position]!} disabled={busy||result!==null||notice!==''||(!run.retry_available&&run.manifest.activities[run.position]?.response_kind!=='none')} onAnswer={response=>void answer(response)} onTranscript={recordTranscript}/>}
         {result&&<div className="lesson-feedback" aria-live="polite" role="status"><strong>{result.outcome==='correct'?'Правильно':result.outcome==='incorrect'?'Спробуйте ще раз':result.outcome==='assisted'?'Завершено з допомогою':'Продовжуймо'}</strong><p>{result.feedback}</p>

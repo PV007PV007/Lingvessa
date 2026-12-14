@@ -47,12 +47,64 @@ export async function checkItemMedia(page:Page,runId:string,item:AuthoredUnit['a
   }
   const normal=assets.filter(a=>a.kind==='audio'&&a.speed==='normal'),players=page.locator('.lesson-media .media-audio');
   await expect(players).toHaveCount(normal.length);
+  const group=page.getByRole('group',{name:'Послідовне відтворення'});
+  if(normal.length>1){
+    const play=group.getByRole('button',{name:'Відтворити всі',exact:true});
+    const slow=group.getByRole('button',{name:'Усі повільно',exact:true});
+    const individual=group.getByRole('button',{name:'Слухати окремо',exact:true});
+    await expect(individual).toHaveAttribute('aria-expanded','false');
+    await expect(players.first()).toBeHidden();
+    const clips=page.locator('.lesson-media audio');
+    const expected=normal.map(a=>url(a.asset_id,a.asset_version));
+    expect(await clips.evaluateAll(nodes=>nodes.map(n=>n.getAttribute('src')))).toEqual(expected);
+    if(item.type==='matching'){
+      await play.press('Enter');
+      await group.getByRole('button',{name:'Зупинити'}).click();
+      expect(await clips.evaluateAll(nodes=>nodes.every(n=>(n as HTMLAudioElement).paused))).toBe(true);
+    }
+    if(item.type==='dictation'){
+      const second=expected[1]!;
+      await page.route(request=>request.pathname+request.search===second,route=>route.fulfill({status:503}),{times:1});
+      await play.click();
+      await expect(players.nth(1)).toContainText('Запис тимчасово недоступний. Спробуйте ще раз.');
+      await expect(players.locator('summary')).toHaveCount(0);
+      expect(await clips.nth(2).evaluate(a=>(a as HTMLAudioElement).paused)).toBe(true);
+      await group.getByRole('button',{name:'Сховати окремі записи'}).click();
+    }
+    const sources=page.locator('.lesson-media');
+    await sources.evaluate(el=>{
+      el.addEventListener('playing',e=>{
+        const audio=e.target;
+        if(audio instanceof HTMLAudioElement){
+          const urls=JSON.parse(el.dataset.played??'[]') as string[];
+          if(urls.at(-1)!==audio.getAttribute('src'))urls.push(audio.getAttribute('src')!);
+          el.dataset.played=JSON.stringify(urls);
+        }
+      },true);
+    });
+    for(const control of item.type==='dictation'?[play,slow]:[play]){
+      await sources.evaluate(el=>{el.dataset.played='[]';});
+      await control.press('Enter');
+      await expect(group.getByRole('button',{name:'Зупинити'})).toBeVisible();
+      await expect(control).toBeEnabled({timeout:20000});
+      const ordered=control===play?expected:normal.map(a=>{
+        const s=assets.find(m=>m.speed==='slow'&&m.normal_asset_id===a.asset_id&&m.normal_asset_version===a.asset_version)!;
+        return url(s.asset_id,s.asset_version);
+      });
+      expect(await sources.evaluate(el=>JSON.parse(el.dataset.played!))).toEqual(ordered);
+      await expect(individual).toHaveAttribute('aria-expanded','false');
+    }
+    await individual.click();
+    await expect(players.first()).toBeVisible();
+  }else await expect(group).toHaveCount(0);
   for(const [i,n] of normal.entries()){
     const slows=assets.filter(a=>a.kind==='audio'&&a.speed==='slow'&&a.normal_asset_id===n.asset_id&&a.normal_asset_version===n.asset_version);
     expect(slows).toHaveLength(1);
     const player=players.nth(i),audio=player.locator('audio');
     for(const [asset,button] of [[n,'Відтворити'],[slows[0]!,'Повільно']] as const){
-      const src=url(asset.asset_id,asset.asset_version);await player.getByRole('button',{name:button,exact:true}).click();
+      const src=url(asset.asset_id,asset.asset_version);
+      await audio.evaluate(el=>{delete (el as HTMLAudioElement).dataset.p6Played;});
+      await player.getByRole('button',{name:button,exact:true}).click();
       await expect(audio).toHaveAttribute('src',src);
       // A native playing event on this exact source confirms decoder/playback success even on short words.
       await expect.poll(()=>audio.evaluate(el=>(el as HTMLAudioElement).dataset.p6Played)).toBe(src);

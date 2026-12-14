@@ -166,7 +166,7 @@ try{
       'infra/persistence/lessons.ts','infra/persistence/media.ts','apps/web/src/app/page.tsx','tests/browser/p6-module.spec.ts',
       'infra/persistence/dialogue.ts','infra/persistence/lesson-result.ts','infra/persistence/mastery.ts','apps/api/src/lessons.ts',
       'apps/web/src/lesson/dialogue-history.tsx','apps/web/src/lesson/result.tsx','apps/web/src/lesson/player.tsx',
-      'apps/web/src/lesson/media.tsx','tests/support/p6-browser-media.ts','packages/activity-schemas/src/learner.ts',
+      'apps/web/src/lesson/media.tsx','apps/web/src/lesson/activity.tsx','tests/support/p6-browser-media.ts','packages/activity-schemas/src/learner.ts',
       'packages/activity-schemas/src/lesson-result.ts','packages/api-client/src/lesson.ts','apps/api/src/foundation.ts',
       'infra/persistence/identity.ts','infra/persistence/review.ts','apps/web/src/app/english-preference.tsx','apps/web/src/app/globals.css'];
     const moduleReport={...result,status:'PASS',source_sha,scope:'Authored practice; not all source criteria',milestone_status:'NOT_READY',

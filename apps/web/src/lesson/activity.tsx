@@ -21,7 +21,6 @@ export function ActivityRenderer({activity,disabled,onAnswer,onTranscript}:{acti
   };
   const ready=kind==='none'||kind==='text'&&text.trim().length>0||['single','set','order'].includes(kind)&&selected.length>0||kind==='mapping'&&mappings.length>0&&mappings.every(pair=>Boolean(pairs[pair.left.id]));
   return <section aria-labelledby="activity-prompt" lang={activity.variety}>
-    <h2 id="activity-prompt">{activity.presentation.prompt}</h2>
     {activity.presentation.stimulus&&<p>{activity.presentation.stimulus}</p>}
     {activity.presentation.segments?.map((segment,index)=><p key={index}><strong>{segment.speaker}: </strong>{segment.text}</p>)}
     {activity.presentation.accessibility.transcript&&<details onToggle={event=>{if(event.currentTarget.open)onTranscript();}}><summary lang="uk">Текст запису</summary><p>{activity.presentation.accessibility.transcript}</p></details>}
