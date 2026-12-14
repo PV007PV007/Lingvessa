@@ -96,3 +96,12 @@ h1 { font-size: clamp(2rem, 5vw, 3rem); }
   .course li a{display:grid;grid-template-columns:auto 1fr;gap:.2rem .75rem}
   .course .action{grid-column:2;margin:0}
 }
+
+.warmup{margin:1.25rem auto;max-width:44rem;border:1px solid #b0cec1;border-radius:1rem;padding:clamp(.85rem,3vw,1.6rem)}
+.warmup>h2{margin:0 0 .75rem;color:#154c40}
+.warmup>button{margin:.45rem .45rem .15rem 0;min-height:44px}
+.warmup .warmup-start{background:#154c40;color:white}
+.warmup-progress{display:grid;gap:.45rem;background:#edf6f1;border-radius:.75rem;color:#154c40;padding:1rem}
+.warmup-progress progress{width:100%;accent-color:#187557}
+.warmup .lesson-player{padding:0;margin:1rem 0}
+.warmup [role=alert]{color:#922f16}

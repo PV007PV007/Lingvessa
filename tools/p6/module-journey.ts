@@ -5,6 +5,8 @@ import type {ContentRepository} from '../../infra/persistence/content.js';
 import type {MediaRepository} from '../../infra/persistence/media.js';
 import type {SpeechRepository} from '../../infra/persistence/speech.js';
 import type {AuthoredUnit} from '../../packages/content-tools/src/authored-unit.js';
+import {ReviewRepository} from '../../infra/persistence/review.js';
+import {warmupPlanSchema} from '../../packages/activity-schemas/src/warmup.js';
 import {LessonRepository} from '../../infra/persistence/lessons.js';
 import {importAuthoredModule} from '../../infra/persistence/authored-unit.js';
 import {command} from '../../tests/support/p4-fixtures.js';
@@ -36,9 +38,53 @@ export async function moduleJourney(pool:pg.Pool,content:ContentRepository,autho
   const pinCount=new Set(units.flatMap(u=>u.media_pins.map(p=>p.asset_id))).size;
   assert.equal(Number((await pool.query('SELECT count(*) FROM publication_assets WHERE publication_id=$1',[publication_id])).rows[0].count),pinCount);
   let activities=0,contractions=0,guarded=0,unavailable=0;
+  const review=new ReviewRepository(pool,'test');
+  const warmups:number[]=[];
   for(const unit of units){
     const start={publication_id,lesson_id:unit.lesson_id,language_profile_id:profile};
     let run=await lessons.start(user,start);
+    const meta=unit.entities.find(e=>e.id===unit.lesson_id)!.metadata;
+    if(meta.warmup){
+      const {count,item_ids}=warmupPlanSchema.parse(meta.warmup);
+      await assert.rejects(review.warmup(author,run.id,true),{code:'NOT_FOUND'});
+      assert.deepEqual(await review.warmup(user,run.id),{state:'ready',count});
+      assert.deepEqual(await new ReviewRepository(pool).warmup(user,run.id),{state:'off'});
+      const [first,again]=await Promise.all([review.warmup(user,run.id,true),review.warmup(user,run.id,true)]);
+      assert.deepEqual(first,again);
+      assert.equal(first.state,'active');
+      const session=await review.get(user,first.session_id);
+      assert.equal(session.items.length,count);
+      const ids=new Set<string>(),kinds=new Set<string>();
+      for(let position=0;position<count;position++){
+        const view=await review.warmup(user,run.id);
+        assert.equal(view.state,'active');
+        assert.equal(view.position,position);
+        const item=session.items[position];
+        assert(item.source_evidence_id&&item_ids.includes(item.item_id));
+        assert.equal(view.run_id,item.lesson_run_id);
+        const exercise=await lessons.get(user,view.run_id);
+        const a=units.flatMap(u=>u.activities).find(x=>x.id===item.item_id)!;
+        assert.equal(exercise.current_activity_id,a.id);
+        assert.equal(exercise.publication_id,publication_id);
+        assert.equal(a.presentation.media_refs.length,0);
+        ids.add(a.id);kinds.add(a.response.kind);
+        if(position===0){
+          const bad=a.response.kind==='text'?{kind:'text' as const,text:'Try once more'}:
+            {kind:'single' as const,option_id:a.presentation.options!.find(o=>!a.response.answer_policy.accepted_option_ids!.includes(o.id))!.id};
+          assert.equal((await lessons.submit(user,exercise.id,command(exercise,a,bad))).outcome,'incorrect');
+          assert.deepEqual(await review.warmup(user,run.id,true),view);
+        }
+        const right=command(await lessons.get(user,exercise.id),a);
+        const receipt=await lessons.submit(user,exercise.id,right);
+        assert.equal(receipt.outcome,'correct');
+        assert.deepEqual(await lessons.submit(user,exercise.id,right),{...receipt,replayed:true});
+      }
+      assert.equal(ids.size,count);
+      assert.equal(kinds.size,meta.unit_kind==='recap'?2:1);
+      assert.deepEqual(await review.warmup(user,run.id,true),{state:'completed',count,skipped:0});
+      assert.deepEqual(await lessons.get(user,run.id),run);
+      warmups.push(count);
+    }else assert.deepEqual(await review.warmup(user,run.id),{state:'off'});
     const repair=unit.activities.find(a=>a.stable_code.endsWith('-DIALOGUE-REPAIR'));
     for(const a of unit.activities){
       assert.equal(run.current_activity_id,a.id);
@@ -142,5 +188,6 @@ export async function moduleJourney(pool:pg.Pool,content:ContentRepository,autho
   assert.equal(guarded,media?16:0);assert.equal(unavailable,media?6:0);
   assert.equal((await pool.query("SELECT count(*) FROM evidence_events WHERE language_profile_id=$1 AND skill IN ('speaking','pronunciation')",[profile])).rows[0].count,'0');
   assert(Number((await pool.query('SELECT count(*) FROM review_schedules WHERE language_profile_id=$1',[profile])).rows[0].count)>0);
-  return {publication_id,hash:plan.hash,versions:versionIds.length,units:units.length,activities,contractions,guarded,unavailable,media_pins:pinCount};
+  assert.deepEqual(warmups,[4,6]);
+  return {publication_id,warmups,hash:plan.hash,versions:versionIds.length,units:units.length,activities,contractions,guarded,unavailable,media_pins:pinCount};
 }

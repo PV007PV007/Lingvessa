@@ -9,7 +9,7 @@
       "status": "OPEN_IMPLEMENTATION",
       "source": "Plan §13; Reference §§6–10 pp9–13",
       "finding": "Five practice units contain 118 activities. Some compound source steps and media are incomplete.",
-      "next_action": "Complete the fourth profile, role visuals, adaptive retrieval, production rubrics and recap scenario.",
+      "next_action": "Complete the fourth profile, role visuals, production rubrics and recap scenario. Check the optional retrieval rounds against the fixed lesson prompts.",
       "evidence": "docs/p6/module-practice.md"
     },
     {
@@ -66,8 +66,8 @@
       "severity": "BLOCKER",
       "status": "OPEN_EXECUTION_GATE",
       "source": "Plan §13 p7; Reference §§9–11 pp11–14",
-      "finding": "Local full module and L01 passed on two viewports with file-backed HTTP. On parent 2369fe3, hosted P6 audio passed but the separate P5 regression failed for fallback playback in English and Czech.",
-      "next_action": "Check the current P5 regression and the hosted P6 full M01, L01 and five-unit jobs separately. Complete the unmet source criteria.",
+      "finding": "The sequential player and the P5 English and Czech regression passed on da87a80. Optional Review rounds now precede L04 and R01 in the development journey.",
+      "next_action": "Inspect P5 and P6 checks for this revision. Verify the separate four-item and six-item sessions and the original 118 activities. Complete outstanding source criteria.",
       "evidence": "docs/p6/module-practice.md"
     },
     {

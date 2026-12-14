@@ -2,6 +2,7 @@
 import {test,expect} from '@playwright/test';
 import {setTimeout as delay} from 'node:timers/promises';
 import {practiceUnits} from '../support/p6-module.js';
+import {warmupViewSchema,warmupPlanSchema} from '../../packages/activity-schemas/src/warmup.js';
 import {checkItemMedia} from '../support/p6-browser-media.js';
 
 test('Sign in, navigate all assigned lessons, practise target forms and return to saved progress',async({page},info)=>{
@@ -29,13 +30,59 @@ test('Sign in, navigate all assigned lessons, practise target forms and return t
     await expect(page.getByText('Завершено: '+index+' з 5')).toBeVisible();
     const link=page.locator('.course li a').nth(index);
     await expect(link).toContainText(unit.entities.find(e=>e.id===unit.lesson_id)!.title);
-    // 118 items plus four retries exceed the real 120-actions/minute allowance.
+    // 118 items, two warm-ups and retries exceed the real 120-actions/minute allowance.
     // Keep the same learner, limits and assertions even on a fast runner.
     if(full&&index===units.length-1){
       const remaining=60_100-(Date.now()-firstAnswerAt);
       if(remaining>0)await delay(remaining);
     }
     await link.click();
+    const metadata=unit.entities.find(e=>e.id===unit.lesson_id)!.metadata;
+    const panel=page.getByRole('region',{name:'Персональне повторення'});
+    if(metadata.warmup){
+      const plan=warmupPlanSchema.parse(metadata.warmup);
+      const base='/api/v1/lesson-runs/',parent=new URL(page.url()).pathname.split('/').at(-1)!;
+      const path=base+parent+'/warmup';
+      const read=async()=>warmupViewSchema.parse(await page.evaluate(async url=>(await fetch(url)).json(),path));
+      await expect(panel).toBeVisible();
+      expect(await read()).toEqual({state:'ready',count:plan.count});
+      expect(await page.evaluate(async url=>(await fetch(url,{method:'POST',headers:{'content-type':'application/json'},body:'{}'})).status,path)).toBe(403);
+      await panel.getByRole('button',{name:'Повторити '+plan.count}).press('Enter');
+      const seen=new Set<string>();
+      for(let pos=0;pos<plan.count;pos++){
+        await expect(panel.getByText('Вправа '+(pos+1)+' з '+plan.count,{exact:true})).toBeVisible();
+        const card=await read();
+        if(card.state!=='active')throw new Error('Expected a pinned warm-up item');
+        if(pos===1){
+          await page.reload();
+          await expect(panel.getByText('Вправа 2 з '+plan.count,{exact:true})).toBeVisible();
+          expect(await read()).toEqual(card);
+        }
+        const selected=await page.evaluate(async url=>(await (await fetch(url)).json()).current_activity_id,base+card.run_id);
+        expect(plan.item_ids).toContain(selected);expect(seen.has(selected)).toBe(false);seen.add(selected);
+        const earlier=units.slice(0,index).flatMap(u=>u.activities).find(a=>a.id===selected)!;
+        await expect(panel.locator('#activity-prompt')).toHaveText(earlier.presentation.prompt);
+        const answer=earlier.response.answer_policy;
+        if(answer.mode==='text'){
+          if(!pos&&index===3){
+            await input.fill('incorrect');await check.click();
+            await panel.getByRole('button',{name:'Повторити',exact:true}).click();
+            expect(await read()).toEqual(card);
+          }
+          await input.fill(answer.accepted_text![0]!);
+        }else{
+          const label=earlier.presentation.options!.find(o=>o.id===answer.accepted_option_ids![0])!.label;
+          await panel.getByRole('radio',{name:label,exact:true}).check();
+        }
+        expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+        await check.click();
+        await panel.getByRole('button',{name:'Далі',exact:true}).click();
+      }
+      await expect(panel.getByText('Виконано '+plan.count+' з '+plan.count+'.',{exact:false})).toBeVisible();
+      expect(await read()).toEqual({state:'completed',count:plan.count,skipped:0});
+      await panel.getByRole('button',{name:'Перейти до уроку'}).click();
+    }
+    await expect(panel).toHaveCount(0);
     const history=page.getByRole('region',{name:'Попередні репліки'});
     let replies:string[]=[];
     for(const [ordinal,a] of unit.activities.entries()){
@@ -113,6 +160,8 @@ test('Sign in, navigate all assigned lessons, practise target forms and return t
       await expect(result.locator('.next-unit')).toContainText(nextUnit.entities.find(e=>e.id===nextUnit.lesson_id)!.title);
       if(nextUnit===units.at(-1)){
         await result.getByRole('link',{name:/Перейти до підсумкового повторення/}).click();
+        await expect(page.getByRole('button',{name:'Повторити 6 вправ'})).toBeVisible();
+        await page.getByRole('button',{name:'Почати урок без повторення'}).click();
         await expect(page.getByRole('heading',{name:nextUnit.activities[0]!.presentation.prompt,exact:true})).toBeVisible();
       }
     }else await expect(result.locator('.next-unit')).toHaveCount(0);

@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import {warmupViewSchema} from '../../activity-schemas/src/warmup.js';
 import { learnerRunSchema, attemptResultSchema, problemSchema } from '../../activity-schemas/src/learner.js';
 import type { LearnerRun } from '../../activity-schemas/src/learner.js';
 import { attemptCommandSchema } from '../../activity-schemas/src/attempt.js';
@@ -48,6 +49,15 @@ export class LessonApiClient {
   async getRun(runId: string, includeDialogue=false): Promise<LearnerRun> {
     const query=includeDialogue?'?include=dialogue':'';
     return learnerRunSchema.parse(await this.request(`${P3_API_PATHS.lessonRuns}/${runId}${query}`, 'GET'));
+  }
+
+  async warmup(runId:string,start=false){
+    const path=`${P3_API_PATHS.lessonRuns}/${runId}/warmup`;
+    return warmupViewSchema.parse(await this.request(path,start?'POST':'GET',start?{}:undefined));
+  }
+
+  async endWarmup(sessionId:string){
+    await this.request(`/api/v1/review-sessions/${sessionId}/cancel`,'POST',{});
   }
 
   async listRuns(languageProfileId: string): Promise<LearnerRun[]> {

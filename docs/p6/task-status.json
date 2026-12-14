@@ -10,10 +10,10 @@
       "task_id": "IMP-P6-001",
       "status": "IN_PROGRESS",
       "goal": "Executable English M01 four lessons and recap",
-      "current_batch": "Five practice units with 118 activities, 209 versions and 111 distinct media bindings. Local PostgreSQL and Chromium exercised the full module with original media in a local file store. PR #6 records the separate hosted checks.",
+      "current_batch": "118 core activities across five units. Optional Review before L04 and R01 selects four and six previously attempted exercises. The lesson order and scoring rules stay pinned.",
       "pending": [
         "Complete missing profile, role and recap stimuli",
-        "Adaptive retrieval, multi-turn production rubrics, spelling and variety review",
+        "Review optional retrieval alongside the fixed prompts, multi-turn production rubrics, spelling and English varieties",
         "Verify current-source full audio publication and objective coverage",
         "P6 acceptance with all source clauses evidenced"
       ],
@@ -26,13 +26,14 @@
         "Two owner decisions recorded: after-attempt transcripts and recognized non-target forms",
         "Local 2026-12-12: 54 text activities, 117 versions, five units in one test publication, 2 browser viewports",
         "Local 2026-12-13. PostgreSQL 18.6 and file-backed HTTP playback in mobile and desktop Chromium, full L01 and all five practice units. No S3 claim.",
-        "9180611 passed eight hosted workflows. All four ZIP digests, 72 P6 source hashes, 420 WAVs, 450 delivery pins, nine P5 browser cases and both full-module viewports were checked. This precedes the sequential player."
+        "9180611 passed eight hosted workflows. All four ZIP digests, 72 P6 source hashes, 420 WAVs, 450 delivery pins, nine P5 browser cases and both full-module viewports were checked. This precedes the sequential player.",
+        "da87a80 passed all eight workflows including full-module sequential playback and the P5 media regression. This predates the optional warm-ups."
       ]
     }
   ],
   "od_004": "OPEN",
   "od_006": "OPEN",
-  "next_action": "Read PR #6 checks at the live HEAD and inspect failed jobs before any new push. Verify full M01, L01 and five-unit practice separately. Complete the outstanding objective/media work in docs/p6/module-practice.md. Both shared policies are approved. Do not regenerate audio.",
+  "next_action": "Inspect PR #6 checks at the current SHA and confirm the separate P5 media and P6 five-unit runs, including both warm-ups. Continue the content and objective work in docs/p6/module-practice.md. Preserve approved media.",
   "last_observed_in_repository": {
     "source_sha": "91806119c3dcfd4baf73f8338fdfd688e9907735",
     "evidence": "docs/p6/evidence/verified-ci-9180611.json",

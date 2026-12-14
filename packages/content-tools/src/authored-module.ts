@@ -2,6 +2,7 @@ import {createHash} from 'node:crypto';
 import {isDeepStrictEqual} from 'node:util';
 import {validateContent,type ContentPayload} from '../../activity-schemas/src/content.js';
 import {ContractError} from '../../domain/src/identity.js';
+import {isWarmupTarget,warmupPlanSchema} from '../../activity-schemas/src/warmup.js';
 import {compileAuthoredUnit} from './authored-unit.js';
 
 // UUIDv8 derived from the ordered content, never from a mutable "latest" pointer.
@@ -19,9 +20,16 @@ export function compileAuthoredModule(raw:readonly unknown[]){
     return {...e,version_id:null,version_code:null};
   });
   const seen=new Set<string>(),codes=new Set<string>(),pins=new Map<string,unknown>();
+  const eligible=new Set<string>();
   for(const [position,c] of units.entries()){
     if(!isDeepStrictEqual(shared(c),shared(first))||c.unit.language_id!==first.unit.language_id||
       c.lesson.metadata.position!==position)fail('Module hierarchy, language or lesson order differs');
+    const warmup=c.lesson.metadata.warmup;
+    if(warmup!==undefined){
+      const plan=warmupPlanSchema.parse(warmup);
+      if(plan.item_ids.some(id=>!eligible.has(id)))fail('Warm-up requires an earlier, independently answerable text exercise');
+    }
+    for(const a of c.unit.activities)if(isWarmupTarget(a))eligible.add(a.id);
     for(const pin of c.unit.media_pins){
       if(pins.has(pin.asset_id)&&!isDeepStrictEqual(pins.get(pin.asset_id),pin))fail('Different versions of the same media asset');
       pins.set(pin.asset_id,pin);

@@ -10,10 +10,14 @@ import { MediaPanel } from './media';
 import { SpeechPanel } from './speech';
 import { ActivityRenderer } from './activity';
 import { DialogueHistory } from './dialogue-history';
+import {Warmup} from './warmup';
+import type {WarmupView} from '../../../../packages/activity-schemas/src/warmup';
 import { LessonResult } from './result';
 import { IndexedAttemptStorage } from './queue';
 
-export function LessonPlayer({runId,embedded=false,sessionCsrf}:{runId:string;embedded?:boolean;sessionCsrf?:()=>string}) {
+export function LessonPlayer({runId,embedded=false,sessionCsrf,onSettled}:{runId:string;embedded?:boolean;sessionCsrf?:()=>string;onSettled?:()=>void}) {
+  const [warmup,setWarmup]=useState<WarmupView>({state:'off'});
+  const [warmupError,setWarmupError]=useState(false);
   const Wrapper=embedded?'section':'main';
   const [player,dispatch]=useReducer(lessonPlayerReducer,{kind:'loading'});
   const restore=(value:LearnerRun)=>{const state:LessonPlayerState=value.state==='completed'?{kind:'completed',revision:value.revision,unresolved_count:value.unresolved_count}:
@@ -60,11 +64,29 @@ export function LessonPlayer({runId,embedded=false,sessionCsrf}:{runId:string;em
         try{await client.current.submitAttempt(runId,record.command);await queue.current.acknowledge(record.command.attempt_id);}
         catch(error){if(error instanceof ApiProblem&&error.problem.status===409)setConflictingAttempt(record.command.attempt_id);throw error;}
       }
-      restore(await client.current.getRun(runId,!embedded));setResult(null);setLoginRequired(false);setNotice('');
+      const fresh=await client.current.getRun(runId,!embedded);
+      if(!embedded&&fresh.state==='active'&&fresh.position===0&&!fresh.client_sequence){
+        try{setWarmup(await client.current.warmup(runId));setWarmupError(false);}
+        catch{setWarmup({state:'off'});setWarmupError(true);}
+      }else{setWarmup({state:'off'});setWarmupError(false);}
+      restore(fresh);setResult(null);setLoginRequired(false);setNotice('');
     } catch(error){captureProblem(error);setNotice(error instanceof ApiProblem && error.problem.code==='VERSION_CONFLICT'?'Позиція уроку змінилася. Відновіть її з сервера; непідтверджена відповідь збережена.':'Не вдалося відновити урок. Повторіть спробу, коли з’єднання відновиться.');}
     finally{setBusy(false);loading.current=false;}
   }
   useEffect(()=>{void load();const reconnect=()=>{if(!inflight.current)void load();};window.addEventListener('online',reconnect);return()=>window.removeEventListener('online',reconnect);},[runId]);
+  useEffect(()=>{
+    if(run?.state==='completed'&&onSettled)onSettled();
+  },[run?.state,run?.id]);
+  async function changeWarmup(action:'start'|'next'|'cancel'){
+    if(!client.current||loading.current)return;
+    loading.current=true;setBusy(true);setWarmupError(false);
+    try{
+      if(action==='cancel'&&warmup.state==='active')await client.current.endWarmup(warmup.session_id);
+      const fresh=await client.current.warmup(runId,action==='start');
+      setWarmup(fresh);
+    }catch{setWarmupError(true);}
+    finally{loading.current=false;setBusy(false);}
+  }
   async function next(){setHint('');if(!client.current)return;setBusy(true);try{restore(await client.current.getRun(runId,!embedded));setResult(null);setNotice('');}catch{setNotice('Не вдалося відновити позицію. Спробуйте ще раз.');}finally{setBusy(false);}}
   useEffect(()=>{
     const activity=run?.manifest.activities[run.position];
@@ -124,7 +146,14 @@ export function LessonPlayer({runId,embedded=false,sessionCsrf}:{runId:string;em
         event.currentTarget?.reset();if(!response.ok){setNotice('Не вдалося увійти. Перевірте дані.');setBusy(false);return;}await load();}catch{setNotice('Сервіс входу недоступний.');setBusy(false);}}}>
       <label>Email<input name="email" type="email" autoComplete="username" required/></label><label>Пароль<input name="password" type="password" autoComplete="current-password" required/></label><button disabled={busy}>Увійти та відновити</button></form>}
     {!loginRequired&&<>
-      {run&&run.state!=='completed'&&<>{!embedded&&<p>{run.manifest.language==='en'?'English':'Čeština'} · {run.position+1} / {run.manifest.activities.length}</p>}
+      {run&&!embedded&&run.state==='active'&&!run.client_sequence&&(warmup.state!=='off'||warmupError)&&
+        <Warmup view={warmup} busy={busy} error={warmupError}
+          change={action=>void changeWarmup(action)}
+          dismiss={()=>{setWarmup({state:'off'});setWarmupError(false);}}>
+          {warmup.state==='active'&&<LessonPlayer key={warmup.run_id} embedded runId={warmup.run_id}
+            sessionCsrf={()=>csrf.current} onSettled={()=>void changeWarmup('next')}/>}
+        </Warmup>}
+      {run&&run.state!=='completed'&&(warmup.state==='off'||run.client_sequence>0)&&<>{!embedded&&<p>{run.manifest.language==='en'?'English':'Čeština'} · {run.position+1} / {run.manifest.activities.length}</p>}
         {run.state==='remediation'&&<p>Повторення: невирішених вправ — {run.unresolved_count}.</p>}
         {current&&current.response_kind!=='speech'&&<h2 id="activity-prompt" lang={current.variety}>{current.presentation.prompt}</h2>}
         {!embedded&&<DialogueHistory run={run}/>}
@@ -147,9 +176,9 @@ export function LessonPlayer({runId,embedded=false,sessionCsrf}:{runId:string;em
         <label><input type="checkbox" checked={autoAdvance} onChange={event=>setAutoAdvance(event.target.checked)}/>Автоматично переходити після відповіді</label>
         {run.state==='remediation'&&<button disabled={busy} onClick={()=>void exit()}>Завершити з невирішеними вправами</button>}
       </>}
-      {run?.state==='completed'&&<LessonResult key={run.id} run={run} embedded={embedded}/>}
+      {!onSettled&&run?.state==='completed'&&<LessonResult key={run.id} run={run} embedded={embedded}/>}
       {!embedded&&run&&<p><a href="/">До моїх уроків</a></p>}
-      <p><a href={`/review?profile=${run?.language_profile_id??''}`}>До повторення та колекцій</a></p><button disabled={busy} onClick={()=>void load()}>Відновити урок</button>
+      {!onSettled&&<><p><a href={`/review?profile=${run?.language_profile_id??''}`}>До повторення та колекцій</a></p><button disabled={busy} onClick={()=>void load()}>Відновити урок</button></>}
     </>}
   </Wrapper>;
 }

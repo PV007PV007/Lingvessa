@@ -11,6 +11,9 @@ import pg from 'pg';
 import {localDatabaseUrl} from '../../infra/local/database-guard.js';
 import {createFoundationPool} from '../../infra/persistence/database.js';
 import {IdentityRepository} from '../../infra/persistence/identity.js';
+import {command} from '../support/p4-fixtures.js';
+import {ReviewRepository} from '../../infra/persistence/review.js';
+import {ResetRepository} from '../../infra/persistence/resets.js';
 import {LessonRepository} from '../../infra/persistence/lessons.js';
 import {ContentRepository} from '../../infra/persistence/content.js';
 import {seedBootstrap} from '../../prisma/seed.js';
@@ -41,6 +44,40 @@ try{
   const rows=await lessons.assigned(learner);
   assert.deepEqual(rows.map(row=>row.title),units.map(u=>u.entities.find(e=>e.id===u.lesson_id)!.title));
   assert(rows.every(row=>row.state==='completed'&&!row.unresolved&&!('manifest' in row)));
+  assert.deepEqual(result.warmups,[4,6]);
+  // A learner who has not tried the earlier exercises gets no fabricated history.
+  const fresh=await identity.provision('warmup-'+suffix+'@example.invalid',password);
+  const profile2=randomUUID(),review=new ReviewRepository(pool,'test');
+  await pool.query('INSERT INTO language_profiles(id,user_id,language_id,variant_id) SELECT $1,$2,$3,id FROM variants WHERE language_id=$3 AND is_default',[profile2,fresh,units[0]!.language_id]);
+  const begin=(lesson_id:string)=>lessons.start(fresh,{language_profile_id:profile2,publication_id:result.publication_id,lesson_id});
+  const target=await begin(units[3]!.lesson_id);
+  assert.deepEqual(await review.warmup(fresh,target.id,true),{state:'off'});
+  for(const u of units.slice(0,2)){
+    const assigned=await begin(u.lesson_id);
+    for(const a of u.activities)await lessons.submit(fresh,assigned.id,command(await lessons.get(fresh,assigned.id),a));
+  }
+  const origin=await begin(units[2]!.lesson_id);
+  const wrong=units[2]!.activities[0]!;
+  assert.equal((await lessons.submit(fresh,origin.id,command(origin,wrong,{kind:'text',text:'wrong order'}))).outcome,'incorrect');
+  const other=await review.start(fresh,{language_profile_id:profile2,mode:'recommended',cap:2});
+  assert.deepEqual(await review.warmup(fresh,target.id,true),{state:'off'});
+  assert.equal((await review.get(fresh,other.id)).state,'active');
+  await review.cancel(fresh,other.id);
+  const first=await review.warmup(fresh,target.id,true);
+  assert.equal(first.state,'active');
+  assert.equal(first.reason,'unresolved_mistake');
+  assert.equal((await lessons.get(fresh,first.run_id)).current_activity_id,wrong.id);
+  await assert.rejects(review.warmup(learner,target.id),{code:'NOT_FOUND'});
+  await review.cancel(fresh,first.session_id);
+  assert.deepEqual(await review.warmup(fresh,target.id,true),{state:'off'});
+  assert.deepEqual(await lessons.get(fresh,target.id),target);
+  // A newly assigned warm-up has no eligible material after an explicit mastery reset.
+  const reset=new ResetRepository(pool);
+  await reset.reset(fresh,{request_id:randomUUID(),language_profile_id:profile2,scope:'module',
+    target_id:units[0]!.entities.find(e=>e.kind==='module')!.id,confirmed:true,reset_mastery:true});
+  const resetTarget=await begin(units[3]!.lesson_id);
+  assert.notEqual(target.id,resetTarget.id);
+  assert.deepEqual(await review.warmup(fresh,resetTarget.id,true),{state:'off'});
   console.log('P6_TEXT_ONLY',result);
   if(process.env.P6_TEXT_BROWSER==='true'){
     const speech=new SpeechRepository(pool,{put:async()=>{throw new Error('No speech expected');},read:async()=>{throw new Error('No speech expected');},delete:async()=>undefined,prune:async()=>0},

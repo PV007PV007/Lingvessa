@@ -146,3 +146,24 @@ test('recognized full form prompts retry; targets take precedence and unrelated 
     assert.equal(evaluateActivity(role,{kind:'text',text:'I am from Ukraine.'}).result,'correct');
   }
 });
+
+test('optional warm-ups reference distinct, earlier, standalone text activities under both publications',()=>{
+  for(const full of [true,false]){
+    const units=practiceUnits(full);
+    const plan=compileAuthoredModule(units);
+    const meta=plan.units[3]!.lesson.metadata.warmup as {count:number;item_ids:string[]};
+    assert.equal(meta.count,4);assert.equal(meta.item_ids.length,9);
+    for(const target of [meta.item_ids[1]!,units[3]!.activities[0]!.id,units[4]!.activities[0]!.id,
+      units[0]!.lesson_id,units[2]!.activities.find(a=>a.type==='role_play')!.id,
+      ...(full?[units[2]!.activities.find(a=>a.type==='dictation')!.id]:[])]){
+      const copy=structuredClone(units);
+      const lesson=copy[3]!.entities.find(e=>e.kind==='lesson')!;
+      lesson.metadata.warmup={...meta,item_ids:[target,...meta.item_ids.slice(1)]};
+      assert.throws(()=>compileAuthoredModule(copy));
+    }
+    const lesson=units[4]!.entities.find(e=>e.kind==='lesson')!;
+    const recap=lesson.metadata.warmup as {count:number;item_ids:string[]};
+    assert.equal(recap.count,6);assert.equal(recap.item_ids.length,10);
+    for(const value of [0,11,2.5]){lesson.metadata.warmup={...recap,count:value};assert.throws(()=>compileAuthoredModule(units));}
+  }
+});
