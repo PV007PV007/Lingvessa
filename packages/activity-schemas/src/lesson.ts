@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { STABLE_CODE_PATTERN, UUID_PATTERN } from '../../domain/src/identity.js';
 import { isSkillFacet } from './mastery.js';
+import { productionPolicySchema } from './production.js';
 
 const uuid = z.string().regex(UUID_PATTERN);
 const stableCode = z.string().regex(STABLE_CODE_PATTERN);
@@ -38,6 +39,7 @@ export const answerPolicySchema = z.object({
   accepted_sets: z.array(z.array(stableCode)).optional(),
   accepted_pairs: z.array(z.object({ left: stableCode, right: stableCode }).strict()).optional(),
   accepted_text: z.array(z.string().min(1).max(500)).optional(),
+  production: productionPolicySchema.optional(),
   recognized_non_target: z.object({
     version: z.literal('recognized-non-target-1'),
     texts: z.array(z.string().trim().min(1).max(500)).min(1).max(40),
@@ -135,6 +137,19 @@ export const activityContractSchema = z.object({
 }).strict().superRefine((activity, ctx) => {
   const guarded = activity.runtime.transcript_policy;
   const alternative = activity.response.answer_policy.recognized_non_target;
+  const production = activity.response.answer_policy.production;
+  if (production) {
+    const kindMatches = production.kind === 'turn'
+      ? ['role_play','dialogue_chain'].includes(activity.type)
+      : activity.type === 'writing' && production.minimum <= production.cues.length;
+    if (!kindMatches || alternative || activity.schema_version !== '1.8' ||
+      activity.runtime.completion_policy !== 'correct_or_reveal_v1' || activity.response.kind !== 'text' ||
+      activity.response.answer_policy.mode !== 'text' || activity.runtime.evaluator_version !== 'typed-goal-1' ||
+      activity.runtime.max_retries < 1 || !activity.learning.evidence_map.length)
+      ctx.addIssue({code:'custom',message:'Production requires a scored, retryable typed turn or paragraph'});
+  } else if (activity.runtime.evaluator_version === 'typed-goal-1') {
+    ctx.addIssue({code:'custom',message:'Production evaluator requires authored criteria'});
+  }
   if ((guarded || alternative) && activity.schema_version !== '1.8')
     ctx.addIssue({code:'custom', message:'New policies require a 1.8 activity'});
   if (alternative && (activity.runtime.evaluator_version !== 'deterministic-text-1.1.0' || activity.runtime.max_retries < 1))

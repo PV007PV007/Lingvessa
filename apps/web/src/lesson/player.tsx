@@ -25,6 +25,7 @@ export function LessonPlayer({runId,embedded=false,sessionCsrf,onSettled}:{runId
     {kind:'active',activity_id:value.current_activity_id!,position:value.position,revision:value.revision};dispatch({type:'RESUME',state});setRun(value);};
   const [run,setRun]=useState<LearnerRun|null>(null);const [result,setResult]=useState<AttemptResult|null>(null);
   const [notice,setNotice]=useState('Завантаження уроку…');const [busy,setBusy]=useState(true);const [loginRequired,setLoginRequired]=useState(false);
+  const [retryCue,setRetryCue]=useState('');
   const [autoAdvance,setAutoAdvance]=useState(false);const csrf=useRef('');const client=useRef<LessonApiClient|null>(null);const queue=useRef<UnsentAttemptQueue|null>(null);
   const inflight=useRef(false);const loading=useRef(false);
   const transcriptRequests=useRef(new Set<string>());
@@ -69,7 +70,7 @@ export function LessonPlayer({runId,embedded=false,sessionCsrf,onSettled}:{runId
         try{setWarmup(await client.current.warmup(runId));setWarmupError(false);}
         catch{setWarmup({state:'off'});setWarmupError(true);}
       }else{setWarmup({state:'off'});setWarmupError(false);}
-      restore(fresh);setResult(null);setLoginRequired(false);setNotice('');
+      restore(fresh);setResult(null);setRetryCue('');setHint('');setLoginRequired(false);setNotice('');
     } catch(error){captureProblem(error);setNotice(error instanceof ApiProblem && error.problem.code==='VERSION_CONFLICT'?'Позиція уроку змінилася. Відновіть її з сервера; непідтверджена відповідь збережена.':'Не вдалося відновити урок. Повторіть спробу, коли з’єднання відновиться.');}
     finally{setBusy(false);loading.current=false;}
   }
@@ -94,6 +95,10 @@ export function LessonPlayer({runId,embedded=false,sessionCsrf,onSettled}:{runId
     const timer=setTimeout(()=>void next(),1200);return()=>clearTimeout(timer);
   },[autoAdvance,result]);
   const current=run?.manifest.activities[run.position];
+  // Keep an incorrect draft in this form only. A new item, reveal, accepted
+  // answer or sign-out unmounts it. No answer text goes into the result summary.
+  const editText=current?.response_kind==='text'&&result?.outcome==='incorrect';
+  const formKey=editText?'active':result?.attempt_id??'active';
   const access=current?.transcript_access;
   const [transcriptError,setTranscriptError]=useState('');
   async function refreshTranscript(override=false){
@@ -114,7 +119,7 @@ export function LessonPlayer({runId,embedded=false,sessionCsrf,onSettled}:{runId
   async function answer(response:ActivityResponse,reveal=false){
     if(!run||!client.current||!queue.current||inflight.current)return;
     const activity=run.manifest.activities[run.position];if(!activity)return;
-    inflight.current=true;setBusy(true);setNotice('');
+    inflight.current=true;setBusy(true);setNotice('');setRetryCue('');
     if(player.kind==='incorrect')dispatch({type:'RETRY'});
     const command:AttemptCommand={attempt_id:crypto.randomUUID(),content_version_id:run.content_version_id,item_id:activity.id,
       client_sequence:run.client_sequence+1,intent:reveal?'reveal':response.kind==='none'?'continue':'submit',response,
@@ -167,9 +172,9 @@ export function LessonPlayer({runId,embedded=false,sessionCsrf,onSettled}:{runId
         {current&&<MediaPanel key={`media:${run.id}:${run.position}:${access?.state??'legacy'}`} runId={run.id} itemId={current.id}
          variety={run.manifest.variety} showIndividual={access?.state==='available'} hasMedia={current.presentation.media_refs.length>0} onTranscript={recordTranscript}/>}
         {run.manifest.activities[run.position]?.response_kind==='speech'&&<SpeechPanel key={`speech:${run.id}:${run.position}`} run={run} csrf={()=>csrf.current} state={player} dispatch={dispatch} autoAdvance={autoAdvance} onNext={value=>{restore(value);setResult(null);setNotice('');}}/>}
-        {run.manifest.activities[run.position]&&run.manifest.activities[run.position]?.response_kind!=='speech'&&<ActivityRenderer key={`${run.id}:${run.position}:${result?.attempt_id??'active'}`} activity={run.manifest.activities[run.position]!} disabled={busy||result!==null||notice!==''||(!run.retry_available&&run.manifest.activities[run.position]?.response_kind!=='none')} onAnswer={response=>void answer(response)} onTranscript={recordTranscript}/>}
+        {run.manifest.activities[run.position]&&run.manifest.activities[run.position]?.response_kind!=='speech'&&<ActivityRenderer key={`${run.id}:${run.position}:${formKey}`} retryCue={retryCue} activity={run.manifest.activities[run.position]!} disabled={busy||result!==null||notice!==''||(!run.retry_available&&run.manifest.activities[run.position]?.response_kind!=='none')} onAnswer={response=>void answer(response)} onTranscript={recordTranscript}/>}
         {result&&<div className="lesson-feedback" aria-live="polite" role="status"><strong>{result.outcome==='correct'?'Правильно':result.outcome==='incorrect'?'Спробуйте ще раз':result.outcome==='assisted'?'Завершено з допомогою':'Продовжуймо'}</strong><p>{result.feedback}</p>
-          {result.outcome==='incorrect'?<button disabled={busy||!result.run.retry_available} onClick={()=>{dispatch({type:'RETRY'});setResult(null);}}>Повторити</button>:<button disabled={busy} onClick={()=>void next()}>Далі</button>}</div>}
+          {result.outcome==='incorrect'?<button disabled={busy||!result.run.retry_available} onClick={()=>{dispatch({type:'RETRY'});if(editText)setRetryCue(result.feedback);setResult(null);}}>Повторити</button>:<button disabled={busy} onClick={()=>void next()}>Далі</button>}</div>}
         {result?.outcome==='incorrect'&&<button disabled={busy} onClick={async()=>{try{const r=await fetch(`/api/v1/lesson-runs/${runId}/hint`,{method:'POST',headers:{'x-csrf-token':csrf.current},credentials:'include'});if(!r.ok)throw new Error();setHint((await r.json() as {hint:string}).hint);}catch{setNotice('Не вдалося отримати підказку.');}}}>Підказка</button>}
         {(!result||result.outcome==='incorrect')&&!['none','speech'].includes(run.manifest.activities[run.position]?.response_kind??'none')&&<button disabled={busy||notice!==''} onClick={()=>void answer({kind:'none'},true)}>Показати відповідь</button>}
         {run.manifest.activities[run.position]?.response_kind!=='speech'&&!run.retry_available&&(!result||result.outcome==='incorrect')&&<p>Спроби вичерпано. Перегляньте відповідь, щоб продовжити.</p>}

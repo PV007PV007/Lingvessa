@@ -1,6 +1,7 @@
 import {useEffect,useState} from 'react';
 import {lessonSummarySchema,type LessonSummary} from '../../../../packages/activity-schemas/src/lesson-result';
 import type {LearnerRun} from '../../../../packages/activity-schemas/src/learner';
+import {ProductionResult} from './production-result';
 
 const labels:Record<string,string>={
   vocabulary:'Словниковий запас',grammar:'Граматика',listening:'Аудіювання',
@@ -40,6 +41,7 @@ export function LessonResult({run,embedded}:{run:LearnerRun;embedded:boolean}){
         <div><dt>Виправлено після помилки</dt><dd>{scored.filter(i=>i.had_error&&!i.revealed&&i.outcome==='correct').length}</dd></div>
         <div><dt>З показом відповіді</dt><dd>{scored.filter(i=>i.revealed).length}</dd></div>
       </dl>}
+      {summary?.production&&!embedded&&<ProductionResult run={run} turns={summary.production}/>}
       {mistakes.length>0&&<details className="result-review">
         <summary>Помилки й підказані відповіді ({mistakes.length})</summary>
         <ul>{mistakes.map(i=>{

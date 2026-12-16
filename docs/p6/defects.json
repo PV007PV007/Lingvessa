@@ -9,7 +9,7 @@
       "status": "OPEN_IMPLEMENTATION",
       "source": "Plan §13; Reference §§6–10 pp9–13",
       "finding": "Five practice units contain 118 activities. Some compound source steps and media are incomplete.",
-      "next_action": "Complete the fourth profile, role visuals, production rubrics and recap scenario. Check the optional retrieval rounds against the fixed lesson prompts.",
+      "next_action": "Complete the fourth profile, role visuals and recap scenario. Review the new typed criteria and full response variants against the source objectives.",
       "evidence": "docs/p6/module-practice.md"
     },
     {
@@ -66,8 +66,8 @@
       "severity": "BLOCKER",
       "status": "OPEN_EXECUTION_GATE",
       "source": "Plan §13 p7; Reference §§9–11 pp11–14",
-      "finding": "The sequential player and the P5 English and Czech regression passed on da87a80. Optional Review rounds now precede L04 and R01 in the development journey.",
-      "next_action": "Inspect P5 and P6 checks for this revision. Verify the separate four-item and six-item sessions and the original 118 activities. Complete outstanding source criteria.",
+      "finding": "124e32c passed both warm-ups, the full five-unit journey and P5 regression. The new versions add criterion-specific feedback, draft correction and a written practice summary.",
+      "next_action": "Check P5 and P6 for this revision. Verify all 15 typed tasks with 118 core activities and the separate retrieval rounds of four and six.",
       "evidence": "docs/p6/module-practice.md"
     },
     {

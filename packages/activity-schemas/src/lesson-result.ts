@@ -1,5 +1,6 @@
 import {z} from 'zod';
 import {UUID_PATTERN} from '../../domain/src/identity.js';
+import {productionSummarySchema} from './production.js';
 
 const id=z.string().regex(UUID_PATTERN);
 const count=z.number().int().nonnegative();
@@ -20,5 +21,6 @@ export const lessonSummarySchema=z.looseObject({
     skill:z.string(),estimate:z.number(),uncertainty:z.number(),evidence_count:count,
   })),
   practice:lessonResultSchema.optional(),
+  production:productionSummarySchema.optional(),
 });
 export type LessonSummary=z.infer<typeof lessonSummarySchema>;

@@ -2426,7 +2426,10 @@
       "actual_code_schema": [
         "content/english/m01/l04.json",
         "packages/content-tools/src/authored-module.ts",
-        "infra/persistence/authored-unit.ts"
+        "infra/persistence/authored-unit.ts",
+        "packages/activity-schemas/src/warmup.ts",
+        "infra/persistence/review.ts",
+        "apps/web/src/lesson/warmup.tsx"
       ],
       "implementation_status": "PRACTICE_BOUND_NOT_ACCEPTED",
       "milestone_evidence": null,
@@ -2525,7 +2528,11 @@
       "actual_code_schema": [
         "content/english/m01/l04.json",
         "packages/content-tools/src/authored-module.ts",
-        "infra/persistence/authored-unit.ts"
+        "infra/persistence/authored-unit.ts",
+        "packages/activity-schemas/src/production.ts",
+        "packages/lesson-engine/src/evaluator.ts",
+        "infra/persistence/lesson-result.ts",
+        "apps/web/src/lesson/production-result.tsx"
       ],
       "implementation_status": "PRACTICE_BOUND_NOT_ACCEPTED",
       "milestone_evidence": null,
@@ -2535,7 +2542,8 @@
       "actual_test_files": [
         "tests/unit/p6-authored-unit.test.ts",
         "tests/integration/p6-module.test.ts",
-        "tests/browser/p6-module.spec.ts"
+        "tests/browser/p6-module.spec.ts",
+        "tools/p6/module-journey.ts"
       ],
       "actual_gate_ids": [],
       "verified_implementation_sha": null,
@@ -2572,7 +2580,11 @@
       "actual_code_schema": [
         "content/english/m01/l04.json",
         "packages/content-tools/src/authored-module.ts",
-        "infra/persistence/authored-unit.ts"
+        "infra/persistence/authored-unit.ts",
+        "packages/activity-schemas/src/production.ts",
+        "packages/lesson-engine/src/evaluator.ts",
+        "infra/persistence/lesson-result.ts",
+        "apps/web/src/lesson/production-result.tsx"
       ],
       "implementation_status": "PRACTICE_BOUND_NOT_ACCEPTED",
       "milestone_evidence": null,
@@ -2582,7 +2594,8 @@
       "actual_test_files": [
         "tests/unit/p6-authored-unit.test.ts",
         "tests/integration/p6-module.test.ts",
-        "tests/browser/p6-module.spec.ts"
+        "tests/browser/p6-module.spec.ts",
+        "tools/p6/module-journey.ts"
       ],
       "actual_gate_ids": [],
       "verified_implementation_sha": null,
@@ -2715,7 +2728,11 @@
       "actual_code_schema": [
         "content/english/m01/l04.json",
         "packages/content-tools/src/authored-module.ts",
-        "infra/persistence/authored-unit.ts"
+        "infra/persistence/authored-unit.ts",
+        "packages/activity-schemas/src/production.ts",
+        "packages/lesson-engine/src/evaluator.ts",
+        "infra/persistence/lesson-result.ts",
+        "apps/web/src/lesson/production-result.tsx"
       ],
       "implementation_status": "PRACTICE_BOUND_NOT_ACCEPTED",
       "milestone_evidence": null,
@@ -2725,7 +2742,8 @@
       "actual_test_files": [
         "tests/unit/p6-authored-unit.test.ts",
         "tests/integration/p6-module.test.ts",
-        "tests/browser/p6-module.spec.ts"
+        "tests/browser/p6-module.spec.ts",
+        "tools/p6/module-journey.ts"
       ],
       "actual_gate_ids": [],
       "verified_implementation_sha": null,
@@ -2860,7 +2878,11 @@
       "actual_code_schema": [
         "content/english/m01/l04.json",
         "packages/content-tools/src/authored-module.ts",
-        "infra/persistence/authored-unit.ts"
+        "infra/persistence/authored-unit.ts",
+        "packages/activity-schemas/src/production.ts",
+        "packages/lesson-engine/src/evaluator.ts",
+        "infra/persistence/lesson-result.ts",
+        "apps/web/src/lesson/production-result.tsx"
       ],
       "implementation_status": "PRACTICE_BOUND_NOT_ACCEPTED",
       "milestone_evidence": null,
@@ -2870,7 +2892,8 @@
       "actual_test_files": [
         "tests/unit/p6-authored-unit.test.ts",
         "tests/integration/p6-module.test.ts",
-        "tests/browser/p6-module.spec.ts"
+        "tests/browser/p6-module.spec.ts",
+        "tools/p6/module-journey.ts"
       ],
       "actual_gate_ids": [],
       "verified_implementation_sha": null,
@@ -2998,7 +3021,10 @@
       "actual_code_schema": [
         "content/english/m01/r01.json",
         "packages/content-tools/src/authored-module.ts",
-        "infra/persistence/authored-unit.ts"
+        "infra/persistence/authored-unit.ts",
+        "packages/activity-schemas/src/warmup.ts",
+        "infra/persistence/review.ts",
+        "apps/web/src/lesson/warmup.tsx"
       ],
       "implementation_status": "PRACTICE_BOUND_NOT_ACCEPTED",
       "milestone_evidence": null,
@@ -3290,7 +3316,11 @@
       "actual_code_schema": [
         "content/english/m01/r01.json",
         "packages/content-tools/src/authored-module.ts",
-        "infra/persistence/authored-unit.ts"
+        "infra/persistence/authored-unit.ts",
+        "packages/activity-schemas/src/production.ts",
+        "packages/lesson-engine/src/evaluator.ts",
+        "infra/persistence/lesson-result.ts",
+        "apps/web/src/lesson/production-result.tsx"
       ],
       "implementation_status": "PRACTICE_BOUND_NOT_ACCEPTED",
       "milestone_evidence": null,
@@ -3300,7 +3330,8 @@
       "actual_test_files": [
         "tests/unit/p6-authored-unit.test.ts",
         "tests/integration/p6-module.test.ts",
-        "tests/browser/p6-module.spec.ts"
+        "tests/browser/p6-module.spec.ts",
+        "tools/p6/module-journey.ts"
       ],
       "actual_gate_ids": [],
       "verified_implementation_sha": null,
@@ -3388,7 +3419,11 @@
       "actual_code_schema": [
         "content/english/m01/r01.json",
         "packages/content-tools/src/authored-module.ts",
-        "infra/persistence/authored-unit.ts"
+        "infra/persistence/authored-unit.ts",
+        "packages/activity-schemas/src/production.ts",
+        "packages/lesson-engine/src/evaluator.ts",
+        "infra/persistence/lesson-result.ts",
+        "apps/web/src/lesson/production-result.tsx"
       ],
       "implementation_status": "PRACTICE_BOUND_NOT_ACCEPTED",
       "milestone_evidence": null,
@@ -3398,7 +3433,8 @@
       "actual_test_files": [
         "tests/unit/p6-authored-unit.test.ts",
         "tests/integration/p6-module.test.ts",
-        "tests/browser/p6-module.spec.ts"
+        "tests/browser/p6-module.spec.ts",
+        "tools/p6/module-journey.ts"
       ],
       "actual_gate_ids": [],
       "verified_implementation_sha": null,

@@ -1402,6 +1402,55 @@
               "module"
             ],
             "additionalProperties": false
+          },
+          "production": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "item_id": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+                },
+                "goal": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "enum": [
+                        "greet",
+                        "greet_and_name",
+                        "give_name",
+                        "give_origin",
+                        "ask_origin",
+                        "ask_to_repeat",
+                        "return_close"
+                      ]
+                    },
+                    {
+                      "type": "string",
+                      "const": "introduce_self"
+                    }
+                  ]
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "independent",
+                    "corrected",
+                    "hinted",
+                    "revealed",
+                    "unresolved"
+                  ]
+                }
+              },
+              "required": [
+                "item_id",
+                "goal",
+                "status"
+              ],
+              "additionalProperties": false
+            }
           }
         },
         "required": [

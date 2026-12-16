@@ -107,6 +107,24 @@ test('Sign in, navigate all assigned lessons, practise target forms and return t
       expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
       for(let i=1;i<(a.presentation.steps?.length??0);i++)await page.getByRole('button',{name:'Наступний приклад'}).click();
       const policy=a.response.answer_policy;
+      const rubric=policy.production;
+      if(rubric?.kind==='paragraph'||a.stable_code.endsWith('-FINAL-FROM')){
+        const paragraph=rubric?.kind==='paragraph';
+        const draft=paragraph?"I'm Maya. I'm from Ukraine. I'm student.":'I Poland.';
+        const cue=paragraph?rubric.cues[2]!:a.feedback.incorrect;
+        await expect(input).toHaveValue('');
+        await input.fill(draft);
+        await check.click();
+        await expect(page.locator('.lesson-feedback')).toContainText(cue);
+        if(!paragraph){
+          await page.getByRole('button',{name:'Підказка',exact:true}).click();
+          await expect(page.getByText(a.feedback.remediation,{exact:true})).toBeVisible();
+        }
+        await page.getByRole('button',{name:'Повторити',exact:true}).press('Enter');
+        await expect(input).toBeFocused();
+        await expect(input).toHaveValue(draft);
+        await expect(input).toHaveAccessibleDescription(cue);
+      }
       if(policy.recognized_non_target){
         await input.fill(policy.recognized_non_target.texts[0]!);await check.click();
         await expect(page.locator('.lesson-feedback')).toContainText(policy.recognized_non_target.feedback);
@@ -120,7 +138,7 @@ test('Sign in, navigate all assigned lessons, practise target forms and return t
       }else{
         if(policy.mode==='single')await page.getByRole('radio',{name:a.presentation.options!.find(o=>o.id===policy.accepted_option_ids![0])!.label,exact:true}).check();
         if(policy.mode==='text'){
-          const reply=policy.accepted_text![0]!.replaceAll("'","’");
+          const reply=(rubric?.kind==='paragraph'?policy.accepted_text!.at(-1)!:policy.accepted_text![0]!).replaceAll("'","’");
           await input.fill(reply);
           if(['role_play','dialogue_chain'].includes(a.type))replies.push(reply);
         }
@@ -148,7 +166,24 @@ test('Sign in, navigate all assigned lessons, practise target forms and return t
     const speech=unit.activities.filter(a=>a.response.kind==='speech').length;
     if(speech)await expect(result.locator('.speech-result')).toContainText('Без оцінки — '+speech);
     else await expect(result.locator('.speech-result')).toHaveCount(0);
-    const corrections=unit.activities.filter(a=>a.response.answer_policy.recognized_non_target).length;
+    const targets=unit.activities.filter(a=>a.response.answer_policy.production);
+    const writing=result.getByRole('region',{name:'Письмова практика'});
+    if(targets.length){
+      await expect(writing.locator('details')).toHaveCount(targets.length);
+      const revised=index===3?'corrected':'hinted';
+      await expect(writing.locator('[data-state="'+revised+'"]')).toHaveCount(1);
+      await expect(writing.locator('[data-state="independent"]')).toHaveCount(targets.length-1);
+      await expect(writing).not.toContainText('I Poland.');
+      await expect(writing).not.toContainText("I'm student.");
+      const first=writing.locator('details').first();
+      await first.locator('summary').press('Enter');
+      await expect(first.getByText(targets[0]!.presentation.prompt,{exact:true})).toBeVisible();
+      expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+      await page.reload();
+      await expect(writing.locator('[data-state="'+revised+'"]')).toHaveCount(1);
+    }else await expect(writing).toHaveCount(0);
+    const corrections=unit.activities.filter(a=>a.response.answer_policy.recognized_non_target||
+      a.response.answer_policy.production?.kind==='paragraph'||a.stable_code.endsWith('-FINAL-FROM')).length;
     await expect(result.locator('.result-counts dd').nth(1)).toHaveText(String(corrections));
     if(corrections){
       await result.locator('.result-review summary').click();

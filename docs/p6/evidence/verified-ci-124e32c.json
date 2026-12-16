@@ -1,0 +1,217 @@
+{
+  "schema_version": 1,
+  "phase": "P6",
+  "verified_on": "2026-12-16",
+  "status": "VERIFIED_GITHUB_EXECUTION",
+  "tested_sha": "124e32cb4efac2148b388c9be5169fd60c1135c3",
+  "tree_sha": "ecd5a8a6a933284b78d9d4cf974fe7d81f3af902",
+  "scope": "Optional warm-ups on the five-unit development module before the typed goals. The first input check stopped before export. The second attempt retained all checks and passed.",
+  "milestone_status": "NOT_READY",
+  "production_publication_created": false,
+  "workflows": [
+    {
+      "run_id": 49354585114,
+      "name": "P1 foundation",
+      "event": "pull_request",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 151884868812,
+          "name": "p1-exit",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "run_id": 49354570415,
+      "name": "P1 foundation",
+      "event": "push",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 151884788583,
+          "name": "p1-exit",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "run_id": 49354585101,
+      "name": "P2 data foundation",
+      "event": "pull_request",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 151884840639,
+          "name": "p2-exit",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "run_id": 49354585132,
+      "name": "P3 lesson engine",
+      "event": "pull_request",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 151884841038,
+          "name": "p3-exit",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "run_id": 49354585142,
+      "name": "P4 mastery and Review",
+      "event": "pull_request",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 151884840302,
+          "name": "p4-exit",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "run_id": 49354585217,
+      "name": "P5 media and speech",
+      "event": "pull_request",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 151884846002,
+          "name": "p5-private-bridge",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 151884846046,
+          "name": "p5-exit",
+          "conclusion": "success"
+        },
+        {
+          "id": 151884846928,
+          "name": "p5-input-slot",
+          "conclusion": "skipped"
+        }
+      ]
+    },
+    {
+      "run_id": 49354585117,
+      "name": "P6 English reference preparation",
+      "event": "pull_request",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 151884840969,
+          "name": "p6-preflight",
+          "conclusion": "success"
+        },
+        {
+          "id": 151884844077,
+          "name": "p6-input",
+          "conclusion": "skipped"
+        }
+      ]
+    },
+    {
+      "run_id": 49354570448,
+      "name": "P6 English reference preparation",
+      "event": "push",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 151885506201,
+          "name": "p6-input",
+          "conclusion": "success"
+        },
+        {
+          "id": 151885737577,
+          "name": "p6-preflight",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "verified_archives": [
+    {
+      "name": "p5-124e32cb4efac2148b388c9be5169fd60c1135c3-pull_request",
+      "artifact_id": 16792492310,
+      "run_id": 49354585217,
+      "size": 8108551,
+      "digest": "sha256:53e509003e9633e9796ef09af36afb8b3ee0067006865f0aedfb83a30cdf970a"
+    },
+    {
+      "name": "p6-124e32cb4efac2148b388c9be5169fd60c1135c3-pull_request",
+      "artifact_id": 16790873855,
+      "run_id": 49354585117,
+      "size": 53018,
+      "digest": "sha256:2639017d064bf48d64a6d3dae4181276fa18eebb9109400606f396ff00eb08e1"
+    },
+    {
+      "name": "p6-124e32cb4efac2148b388c9be5169fd60c1135c3-push",
+      "artifact_id": 16792642515,
+      "run_id": 49354570448,
+      "size": 185079,
+      "digest": "sha256:3e7cfb1ac2b5baea86adcbce4d906c14d2b926c523a0e4e424241db8c79d8bd0"
+    },
+    {
+      "artifact_id": 16791723314,
+      "run_id": 49354570448,
+      "name": "p6-approved-audio-49354570448-2",
+      "size": 35960124,
+      "digest": "sha256:7692436e3034ff85b890d9c153bd66c4a154e16d6c3c82b7f820ef2f6d4e38bb"
+    }
+  ],
+  "verification": {
+    "archive_digests_recalculated": true,
+    "approved_final_wavs": {
+      "en": 210,
+      "cs": 210,
+      "total_bytes": 35876788,
+      "code_bindings": 27,
+      "matched_prior_bytes": true,
+      "original_archive_in_relay": false
+    },
+    "p5": {
+      "runtime_gates_passed": 31,
+      "browser_media_passed": 9,
+      "english_and_czech_fallback": true,
+      "production_dependency_advisories": 0
+    },
+    "p6": {
+      "distinct_verified_source_hashes": 102,
+      "delivered_media_pins_and_metadata_checksums": 450,
+      "postgresql": "18.6",
+      "s3_restart": true,
+      "http_full": 450,
+      "http_ranges": 8,
+      "http_negative_responses": 20,
+      "http_503_responses": 2,
+      "http_recoveries": 2,
+      "partial_l01_activities": 9,
+      "full_l01_activities": 29,
+      "full_l01_gates": 7,
+      "full_module": {
+        "hash": "017fa83a92e8a035a743ac4db05baa95dd4e1a388d17d2698ee38e95d33913dc",
+        "activities": 118,
+        "versions": 209,
+        "distinct_media": 111,
+        "protected_prompts": 16,
+        "contraction_targets": 4,
+        "neutral_speech": 6,
+        "units": 5,
+        "browser_projects": [
+          "mobile",
+          "desktop"
+        ],
+        "warmups": [
+          4,
+          6
+        ]
+      },
+      "source_hash_scope": "Union of all P6 code_bindings including the receipt"
+    }
+  }
+}

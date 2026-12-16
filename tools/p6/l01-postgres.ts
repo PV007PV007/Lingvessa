@@ -162,6 +162,8 @@ try{
     console.log('P6_MODULE_DB PASS '+JSON.stringify(result));
     await moduleBrowser(pool!,storage!.store(),speech,result.publication_id,practice,true);
     const paths=[...files,'packages/activity-schemas/src/warmup.ts','apps/web/src/lesson/warmup.tsx',
+      'packages/activity-schemas/src/production.ts','apps/web/src/lesson/production-result.tsx',
+      'packages/activity-schemas/src/lesson.ts','packages/lesson-engine/src/evaluator.ts','infra/contracts/p4.openapi.json',
       'apps/api/src/review.ts','packages/mastery-review/src/session.ts','packages/mastery-review/src/surface.ts',
       'tools/p6/module-journey.ts','tools/p6/module-browser.ts','tests/support/p6-module.ts',
       'packages/content-tools/src/authored-module.ts','infra/persistence/authored-unit.ts','infra/persistence/transcripts.ts',

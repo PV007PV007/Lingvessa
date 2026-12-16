@@ -8,12 +8,16 @@ import type {AuthoredUnit} from '../../packages/content-tools/src/authored-unit.
 import {ReviewRepository} from '../../infra/persistence/review.js';
 import {warmupPlanSchema} from '../../packages/activity-schemas/src/warmup.js';
 import {LessonRepository} from '../../infra/persistence/lessons.js';
+import {MasteryRepository} from '../../infra/persistence/mastery.js';
+import {lessonSummarySchema} from '../../packages/activity-schemas/src/lesson-result.js';
 import {importAuthoredModule} from '../../infra/persistence/authored-unit.js';
 import {command} from '../../tests/support/p4-fixtures.js';
 
 export async function moduleJourney(pool:pg.Pool,content:ContentRepository,author:string,reviewer:string,
   user:string,profile:string,units:AuthoredUnit[],media?:MediaRepository,speech?:SpeechRepository){
   const lessons=new LessonRepository(pool);
+  const mastery=new MasteryRepository(pool);
+  const production:number[]=[];
   const plan=await importAuthoredModule(pool,author,units);
   assert.equal(plan.status,'loaded');
   assert.deepEqual(await importAuthoredModule(pool,author,units),{...plan,status:'unchanged'});
@@ -43,6 +47,7 @@ export async function moduleJourney(pool:pg.Pool,content:ContentRepository,autho
   for(const unit of units){
     const start={publication_id,lesson_id:unit.lesson_id,language_profile_id:profile};
     let run=await lessons.start(user,start);
+    assert(!('production' in await mastery.runSummary(user,run.id)));
     const meta=unit.entities.find(e=>e.id===unit.lesson_id)!.metadata;
     if(meta.warmup){
       const {count,item_ids}=warmupPlanSchema.parse(meta.warmup);
@@ -89,6 +94,21 @@ export async function moduleJourney(pool:pg.Pool,content:ContentRepository,autho
     for(const a of unit.activities){
       assert.equal(run.current_activity_id,a.id);
       const pos=run.position,view=run.manifest.activities[pos]!;
+      const rubric=a.response.answer_policy.production;
+      if(rubric){
+        assert(!JSON.stringify(view).includes('accepted_text'));
+        if(rubric.kind==='paragraph'||a.stable_code.endsWith('-FINAL-FROM')){
+          const draft=rubric.kind==='paragraph'?"I'm Maya. I'm from Ukraine. I'm student.":'I Poland.';
+          const attempt=command(run,a,{kind:'text',text:draft});
+          const rejected=await lessons.submit(user,run.id,attempt);
+          assert.equal(rejected.outcome,'incorrect');
+          assert.equal(rejected.feedback,rubric.kind==='paragraph'?rubric.cues[2]:a.feedback.incorrect);
+          assert.equal(rejected.run.current_activity_id,a.id);
+          assert.deepEqual(await lessons.submit(user,run.id,attempt),{...rejected,replayed:true});
+          if(rubric.kind==='turn')assert.deepEqual(await lessons.hint(user,run.id),{hint:a.feedback.remediation});
+          run=await lessons.get(user,run.id,true);
+        }
+      }
       if(a.id===repair?.id){
         const incorrect=command(run,a,{kind:'text',text:'Unaccepted private draft'});
         assert.equal((await lessons.submit(user,run.id,incorrect)).outcome,'incorrect');
@@ -183,11 +203,26 @@ export async function moduleJourney(pool:pg.Pool,content:ContentRepository,autho
       assert.equal(run.dialogue,undefined);
     }
     assert.equal(run.state,'completed');assert.equal(run.unresolved_count,0);
+    const targets=unit.activities.filter(a=>a.response.answer_policy.production);
+    const summary=lessonSummarySchema.parse(await mastery.runSummary(user,run.id));
+    assert.equal(summary.practice?.items.length,unit.activities.length);
+    if(targets.length){
+      await assert.rejects(mastery.runSummary(author,run.id),{code:'NOT_FOUND'});
+      const expected=targets.map(a=>({
+        item_id:a.id,goal:a.response.answer_policy.production!.goal,
+        status:a.id===repair?.id?'revealed':a.stable_code.endsWith('-PROFILE')?'corrected':
+          a.stable_code.endsWith('-FINAL-FROM')?'hinted':'independent',
+      }));
+      assert.deepEqual(summary.production,expected);
+      assert.deepEqual((await mastery.runSummary(user,run.id)).production,expected);
+      production.push(expected.length);
+    }else assert.equal(summary.production,undefined);
   }
   assert.equal(contractions,media?4:3);
   assert.equal(guarded,media?16:0);assert.equal(unavailable,media?6:0);
   assert.equal((await pool.query("SELECT count(*) FROM evidence_events WHERE language_profile_id=$1 AND skill IN ('speaking','pronunciation')",[profile])).rows[0].count,'0');
   assert(Number((await pool.query('SELECT count(*) FROM review_schedules WHERE language_profile_id=$1',[profile])).rows[0].count)>0);
   assert.deepEqual(warmups,[4,6]);
-  return {publication_id,warmups,hash:plan.hash,versions:versionIds.length,units:units.length,activities,contractions,guarded,unavailable,media_pins:pinCount};
+  assert.deepEqual(production,media?[7,8]:[4,8]);
+  return {publication_id,warmups,production,hash:plan.hash,versions:versionIds.length,units:units.length,activities,contractions,guarded,unavailable,media_pins:pinCount};
 }

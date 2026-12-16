@@ -152,7 +152,7 @@ test('optional warm-ups reference distinct, earlier, standalone text activities 
     const units=practiceUnits(full);
     const plan=compileAuthoredModule(units);
     const meta=plan.units[3]!.lesson.metadata.warmup as {count:number;item_ids:string[]};
-    assert.equal(meta.count,4);assert.equal(meta.item_ids.length,9);
+    assert.equal(meta.count,4);assert.equal(meta.item_ids.length,8);
     for(const target of [meta.item_ids[1]!,units[3]!.activities[0]!.id,units[4]!.activities[0]!.id,
       units[0]!.lesson_id,units[2]!.activities.find(a=>a.type==='role_play')!.id,
       ...(full?[units[2]!.activities.find(a=>a.type==='dictation')!.id]:[])]){
@@ -165,5 +165,105 @@ test('optional warm-ups reference distinct, earlier, standalone text activities 
     const recap=lesson.metadata.warmup as {count:number;item_ids:string[]};
     assert.equal(recap.count,6);assert.equal(recap.item_ids.length,10);
     for(const value of [0,11,2.5]){lesson.metadata.warmup={...recap,count:value};assert.throws(()=>compileAuthoredModule(units));}
+  }
+});
+
+test('four exchanges have turn-specific, server-only goals and legal examples for both typed routes',()=>{
+  const units=practiceUnits(true);
+  const sequences=[
+    ['greet_and_name','give_origin','ask_origin','give_name','give_origin','return_close'],
+    ['greet','ask_to_repeat','give_name','give_origin','greet','give_name','give_origin','return_close'],
+  ];
+  for(const [index,unit] of units.slice(3).entries()){
+    const turns=unit.activities.filter(a=>a.type==='dialogue_chain'||a.type==='role_play');
+    assert.deepEqual(turns.map(a=>a.response.answer_policy.production?.goal),sequences[index]);
+    for(const a of turns){
+      const policy=a.response.answer_policy;
+      assert.equal(policy.production?.kind,'turn');
+      assert(!JSON.stringify(learnerActivity(a)).includes('answer_policy'));
+      assert(!a.learning.evidence_map.some(m=>m.skill==='speaking'||m.skill==='pronunciation'));
+      for(const value of [a.feedback.reveal,...policy.accepted_text!]){
+        const receipt=evaluateActivity(a,{kind:'text',text:value.replaceAll("'","’")});
+        assert.equal(receipt.result,'correct');
+        assert.equal(receipt.evaluator_version,'typed-goal-1');
+        assert.equal(receipt.answer_policy_version,'1.1.0');
+      }
+      const bad=evaluateActivity(a,{kind:'text',text:'This is a different answer.'});
+      assert.equal(bad.result,'incorrect');assert.equal(bad.feedback,a.feedback.incorrect);
+      assert(!activityContractSchema.safeParse({...a,type:'full_typing'}).success);
+      assert(!activityContractSchema.safeParse({...a,schema_version:'1.7'}).success);
+      assert(!activityContractSchema.safeParse({...a,runtime:{...a.runtime,evaluator_version:'deterministic-1.0.0'}}).success);
+      const missing=structuredClone(a);delete missing.response.answer_policy.production;
+      assert(!activityContractSchema.safeParse(missing).success);
+    }
+  }
+  const reply=(suffix:string,text:string)=>evaluateActivity(units.flatMap(u=>u.activities)
+    .find(a=>a.stable_code.endsWith(suffix))!,{kind:'text',text}).result;
+  assert.equal(reply('L04-ROLE-NAME',"Hello, I’m Daniel!"),'correct');
+  assert.equal(reply('L04-ROLE-NAME',"I'm Maya."),'incorrect');
+  assert.equal(reply('R01-DIALOGUE-REPAIR','Could you repeat your name, please?'),'correct');
+  assert.equal(reply('R01-DIALOGUE-REPAIR','What is your name?'),'incorrect');
+  assert.equal(reply('R01-FINAL-FROM',"I'm from Ukraine."),'incorrect');
+  assert.equal(reply('R01-FINAL-CLOSE','Nice to meet you.'),'incorrect');
+});
+
+test('paragraph feedback locates the first failed sentence without scoring fragments or extra text',()=>{
+  const unit=practiceUnits(true)[3]!;
+  const a=unit.activities.find(a=>a.stable_code.endsWith('-PROFILE'))!;
+  const answer=(text:string)=>evaluateActivity(a,{kind:'text',text});
+  const policy=a.response.answer_policy;
+  const guide=policy.production!;
+  assert(guide.kind==='paragraph');
+  assert.equal(new Set(policy.accepted_text).size,32);
+  for(const text of policy.accepted_text!)assert.equal(answer(text.replaceAll('. ','.\n')).result,'correct');
+  assert.equal(answer("My name’s Maya. I am from Ukraine. I'm a student. Nice to meet you!").result,'correct');
+  for(const [position,text] of [
+    "I'm Eva. I'm from Ukraine. I'm a student.",
+    "I'm Maya. I'm a student. I'm from Ukraine.",
+    "I'm Maya. I'm from Ukraine.",
+    "I'm Maya. I'm from Ukraine. I'm a student. I am eight.",
+  ].entries()){
+    const v=answer(text);
+    assert.equal(v.result,'incorrect');assert.equal(v.feedback,guide.cues[position]);
+    assert.equal(v.error_category,'form');
+  }
+  assert.equal(answer("I'm Maya. I'm from Ukraine. I'm a student. Nice to meet you. Extra.").result,'incorrect');
+  assert.equal(answer("I'm Maya. I'm from Ukraine. I'm student.").feedback,guide.cues[2]);
+  assert(!JSON.stringify(learnerActivity(a)).includes(guide.cues[0]!));
+  assert(!JSON.stringify(learnerActivity(a)).includes('accepted_text'));
+  const invalid=structuredClone(unit);
+  invalid.activities.find(t=>t.id===a.id)!.feedback.reveal="I'm someone else.";
+  assert.throws(()=>compileAuthoredUnit(invalid));
+  policy.accepted_text=policy.accepted_text!.filter(text=>!text.endsWith('Nice to meet you.'));
+  assert.throws(()=>compileAuthoredUnit(unit));
+});
+
+test('every possible warm-up set varies the task and avoids the answers in the fixed opening',()=>{
+  const units=practiceUnits(true);
+  type Task=typeof units[number]['activities'][number];
+  const normal=(s:string)=>s.normalize('NFC').toLowerCase().replace(/[’ʼ]/gu,"'").replace(/[.,!?]/gu,'').trim();
+  const answers=(a:Task)=>{
+    const p=a.response.answer_policy;
+    if(p.mode==='text')return p.accepted_text!.map(normal);
+    assert.equal(p.mode,'single');
+    return p.accepted_option_ids!.map(id=>normal(a.presentation.options!.find(o=>o.id===id)!.label));
+  };
+  function subsets(pool:Task[],n:number):Task[][]{
+    if(!n)return [[]];
+    return pool.flatMap((a,i)=>subsets(pool.slice(i+1),n-1).map(tail=>[a,...tail]));
+  }
+  for(const [index,unit] of units.slice(3).entries()){
+    const plan=unit.entities.find(e=>e.kind==='lesson')!.metadata.warmup as {count:number;item_ids:string[]};
+    const opening=new Set(unit.activities.slice(0,plan.count).flatMap(answers));
+    const earlier=units.slice(0,index+3).flatMap(u=>u.activities);
+    const pool=plan.item_ids.map(id=>earlier.find(a=>a.id===id)!);
+    const sets=subsets(pool,plan.count);
+    assert.equal(sets.length,index===0?70:210);
+    for(const group of sets){
+      const questions=group.map(a=>normal(a.presentation.prompt+' '+(a.presentation.stimulus??'')));
+      assert.equal(new Set(questions).size,plan.count);
+      assert(!group.flatMap(answers).some(value=>opening.has(value)));
+      assert.equal(new Set(group.map(a=>a.response.kind)).size,index===0?1:2);
+    }
   }
 });
