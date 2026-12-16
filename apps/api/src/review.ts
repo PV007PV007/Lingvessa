@@ -18,6 +18,15 @@ export class ReviewController {
   async summary(@Req()r:Request){const p=await this.principal(r);return this.p4.mastery.summary(p.userId,uuid.parse(r.query.language_profile_id),r.query.details==='true');}
   @Get('lesson-runs/:id/summary') @Header('Cache-Control','private, no-store')
   async runSummary(@Req()r:Request,@Param('id')id:string){const p=await this.principal(r);return this.p4.mastery.runSummary(p.userId,uuid.parse(id));}
+  @Get('lesson-runs/:id/warmup') @Header('Cache-Control','private, no-store')
+  async warmup(@Req()r:Request,@Param('id')id:string){
+    const p=await this.principal(r);return this.p4.review.warmup(p.userId,uuid.parse(id));
+  }
+  @Post('lesson-runs/:id/warmup') @HttpCode(200) @Header('Cache-Control','private, no-store')
+  async startWarmup(@Req()r:Request,@Param('id')id:string,@Body()body:unknown){
+    const p=await this.principal(r,true);z.object({}).strict().parse(body??{});
+    return this.p4.review.warmup(p.userId,uuid.parse(id),true);
+  }
   @Get('mistakes') @Header('Cache-Control','private, no-store')
   async mistakes(@Req()r:Request){const p=await this.principal(r);return this.p4.mastery.mistakes(p.userId,uuid.parse(r.query.language_profile_id));}
   @Post('review-sessions') @Header('Cache-Control','private, no-store')

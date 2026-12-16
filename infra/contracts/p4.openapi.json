@@ -10,6 +10,108 @@
     }
   ],
   "paths": {
+    "/lesson-runs/{id}/warmup": {
+      "get": {
+        "operationId": "lessonWarmup",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Owned language-scoped result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WarmupView"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid contract"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "CSRF or permission denied"
+          },
+          "404": {
+            "description": "Owned resource not found"
+          },
+          "409": {
+            "description": "Version/position conflict"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      },
+      "post": {
+        "operationId": "startWarmup",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Owned language-scoped result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WarmupView"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid contract"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "CSRF or permission denied"
+          },
+          "404": {
+            "description": "Owned resource not found"
+          },
+          "409": {
+            "description": "Version/position conflict"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-CSRF-Token",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
     "/mastery/summary": {
       "get": {
         "operationId": "masterySummary",
@@ -61,7 +163,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Owned language-scoped result"
+            "description": "Owned language-scoped result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LessonSummary"
+                }
+              }
+            }
           },
           "400": {
             "description": "Invalid contract"
@@ -858,6 +967,113 @@
       }
     },
     "schemas": {
+      "WarmupView": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "state": {
+                "type": "string",
+                "const": "off"
+              }
+            },
+            "required": [
+              "state"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "state": {
+                "type": "string",
+                "const": "ready"
+              },
+              "count": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 20
+              }
+            },
+            "required": [
+              "state",
+              "count"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "state": {
+                "type": "string",
+                "const": "active"
+              },
+              "count": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 20
+              },
+              "position": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "session_id": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+              },
+              "run_id": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+              },
+              "reason": {
+                "type": "string",
+                "enum": [
+                  "due",
+                  "unresolved_mistake",
+                  "weak_or_uncertain",
+                  "selected",
+                  "limited_recycle"
+                ]
+              }
+            },
+            "required": [
+              "state",
+              "count",
+              "position",
+              "session_id",
+              "run_id",
+              "reason"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "state": {
+                "type": "string",
+                "const": "completed"
+              },
+              "count": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 20
+              },
+              "skipped": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "state",
+              "count",
+              "skipped"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
       "ReviewStart": {
         "type": "object",
         "properties": {
@@ -1038,6 +1254,210 @@
           "confirmed"
         ],
         "additionalProperties": false
+      },
+      "LessonSummary": {
+        "type": "object",
+        "properties": {
+          "run_id": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+          },
+          "skills": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "skill": {
+                  "type": "string"
+                },
+                "estimate": {
+                  "type": "number"
+                },
+                "uncertainty": {
+                  "type": "number"
+                },
+                "evidence_count": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": [
+                "skill",
+                "estimate",
+                "uncertainty",
+                "evidence_count"
+              ],
+              "additionalProperties": {}
+            }
+          },
+          "practice": {
+            "type": "object",
+            "properties": {
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "item_id": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+                    },
+                    "had_error": {
+                      "type": "boolean"
+                    },
+                    "revealed": {
+                      "type": "boolean"
+                    },
+                    "unresolved": {
+                      "type": "boolean"
+                    },
+                    "outcome": {
+                      "type": "string",
+                      "enum": [
+                        "accepted",
+                        "correct",
+                        "assisted",
+                        "incorrect",
+                        "speech_correct",
+                        "speech_incorrect",
+                        "speech_unavailable"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "item_id",
+                    "had_error",
+                    "revealed",
+                    "unresolved",
+                    "outcome"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "module": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "total": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "completed": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "next": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+                              },
+                              "title": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "unit_kind": {
+                                "type": "string",
+                                "enum": [
+                                  "lesson",
+                                  "recap"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "title",
+                              "unit_kind"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "total",
+                      "completed",
+                      "next"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "items",
+              "module"
+            ],
+            "additionalProperties": false
+          },
+          "production": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "item_id": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+                },
+                "goal": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "enum": [
+                        "greet",
+                        "greet_and_name",
+                        "give_name",
+                        "give_origin",
+                        "ask_origin",
+                        "ask_to_repeat",
+                        "return_close"
+                      ]
+                    },
+                    {
+                      "type": "string",
+                      "const": "introduce_self"
+                    }
+                  ]
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "independent",
+                    "corrected",
+                    "hinted",
+                    "revealed",
+                    "unresolved"
+                  ]
+                }
+              },
+              "required": [
+                "item_id",
+                "goal",
+                "status"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "run_id",
+          "skills"
+        ],
+        "additionalProperties": {}
       }
     }
   }

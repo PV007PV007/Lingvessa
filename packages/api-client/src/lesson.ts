@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import {warmupViewSchema} from '../../activity-schemas/src/warmup.js';
 import { learnerRunSchema, attemptResultSchema, problemSchema } from '../../activity-schemas/src/learner.js';
 import type { LearnerRun } from '../../activity-schemas/src/learner.js';
 import { attemptCommandSchema } from '../../activity-schemas/src/attempt.js';
@@ -17,6 +18,7 @@ export type AttemptResult = {
   attempt_id: string;
   outcome: AuthoritativeOutcome;
   feedback: string;
+  feedback_code?: 'target_form_needed' | undefined;
   evaluator_version: string;
   answer_policy_version: string;
   run: { id: string; state: 'active' | 'remediation' | 'completed'; position: number; revision: number; current_activity_id: string | null; unresolved_count: number; retry_available: boolean };
@@ -44,7 +46,19 @@ export class LessonApiClient {
     return learnerRunSchema.parse(await this.request(P3_API_PATHS.lessonRuns, 'POST', input));
   }
 
-  async getRun(runId: string): Promise<LearnerRun> { return learnerRunSchema.parse(await this.request(`${P3_API_PATHS.lessonRuns}/${runId}`, 'GET')); }
+  async getRun(runId: string, includeDialogue=false): Promise<LearnerRun> {
+    const query=includeDialogue?'?include=dialogue':'';
+    return learnerRunSchema.parse(await this.request(`${P3_API_PATHS.lessonRuns}/${runId}${query}`, 'GET'));
+  }
+
+  async warmup(runId:string,start=false){
+    const path=`${P3_API_PATHS.lessonRuns}/${runId}/warmup`;
+    return warmupViewSchema.parse(await this.request(path,start?'POST':'GET',start?{}:undefined));
+  }
+
+  async endWarmup(sessionId:string){
+    await this.request(`/api/v1/review-sessions/${sessionId}/cancel`,'POST',{});
+  }
 
   async listRuns(languageProfileId: string): Promise<LearnerRun[]> {
     return z.array(learnerRunSchema).parse(await this.request(`${P3_API_PATHS.lessonRuns}?language_profile_id=${encodeURIComponent(languageProfileId)}`, 'GET'));

@@ -6,6 +6,7 @@ import { sha256 } from '../../packages/application/src/lesson.js';
 import { ContractError } from '../../packages/domain/src/identity.js';
 import { transaction } from './database.js';
 import { lockLearningProfile } from './learning-lock.js';
+import { lessonResult } from './lesson-result.js';
 
 export async function readActiveEvidence(db:pg.PoolClient,profileId:string){
   const rows=(await db.query(`SELECT e.*,to_char(e.occurred_at AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') AS timestamp_exact,a.assistance,a.intent,a.error_category,a.id AS source_attempt_id FROM evidence_events e
@@ -59,10 +60,13 @@ export class MasteryRepository {
         ...(details?{facets:result.knowledge}:{}),projection_checksum:result.projection_checksum};});
   }
   async runSummary(userId:string,runId:string){return transaction(this.pool,async db=>{
-    const run=(await db.query('SELECT language_profile_id FROM lesson_runs WHERE id=$1 AND user_id=$2',[runId,userId])).rows[0];
+    const run=(await db.query('SELECT language_profile_id,state,run_kind,superseded_at FROM lesson_runs WHERE id=$1 AND user_id=$2',[runId,userId])).rows[0];
     if(!run)throw new ContractError('NOT_FOUND','Lesson run not found');const result=await refreshMastery(db,userId,run.language_profile_id);
     const skills=(await db.query('SELECT DISTINCT e.skill FROM evidence_events e JOIN activity_attempts a ON a.id=e.attempt_db_id WHERE a.lesson_run_id=$1',[runId])).rows.map(r=>r.skill);
-    return {run_id:runId,skills:result.skills.filter(s=>skills.includes(s.skill)),model_version:result.model_version};
+    const details=run.state==='completed'&&run.run_kind==='lesson'&&!run.superseded_at
+      ?await lessonResult(db,userId,runId):undefined;
+    return {run_id:runId,skills:result.skills.filter(s=>skills.includes(s.skill)),model_version:result.model_version,
+      ...details};
   });}
   async mistakes(userId:string,profileId:string){return transaction(this.pool,async db=>{
     await refreshMastery(db,userId,profileId);const active=await readActiveEvidence(db,profileId);

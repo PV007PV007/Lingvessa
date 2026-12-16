@@ -5,6 +5,9 @@ import type pg from 'pg';
 import { ContractError, assertUuid } from '../../packages/domain/src/identity.js';
 import { assetVersionSchema, voiceSchema, characterSchema, mediaRequirementSchema,mediaLibraryBatchSchema } from '../../packages/activity-schemas/src/media.js';
 import type { AssetStore, MediaReference } from '../../packages/application/src/media.js';
+import { lockLearningProfile } from './learning-lock.js';
+import { transcriptAccess } from './transcripts.js';
+import type { RunRow } from './lessons.js';
 import { transaction } from './database.js';
 import {deliveredMediaSchema} from '../../packages/activity-schemas/src/media-delivery.js';
 import type {DeliveredMedia} from '../../packages/activity-schemas/src/media-delivery.js';
@@ -122,6 +125,27 @@ export class MediaRepository {
         ...(a.character_id?{character_id:a.character_id,character_version_code:a.character_version_code}:{}),
         ...(a.voice_id?{voice_id:a.voice_id,voice_version_code:a.voice_version_code}:{}),...(a.turns?{turns:a.turns}:{}),...(a.normal_asset_id?{normal_asset_id:a.normal_asset_id,normal_asset_version:a.normal_asset_version}:{})}));
     }
+    if (activity.runtime.transcript_policy && (await transcriptAccess(this.pool,userId,runId,manifest)).get(itemId)?.state !== 'available') {
+      // The original avatar SVG title and the speaker code can both spell out
+      // the name being tested. Defer the original bytes rather than edit a pin.
+      const detail=activity.type==='listening_detail';
+      const speakers=new Map<string,string>();
+      for (const asset of media) {
+        delete asset.transcript;
+        if (asset.kind === 'audio') asset.alt_text = 'Аудіозапис';
+        for (const turn of asset.turns ?? []) {
+          delete turn.text;
+          if(detail){
+            const key=turn.character_id??turn.voice_id;
+            if(!speakers.has(key))speakers.set(key,`SPEAKER_${speakers.size+1}`);
+            turn.speaker=speakers.get(key)!;
+            delete turn.character_id;
+            delete turn.character_version_code;
+          }
+        }
+      }
+      if(detail)return media.filter(m=>m.kind!=='avatar');
+    }
     return media;
   }
   async bytesForRun(userId:string,runId:string,itemId:string,assetId:string,version:number):Promise<{metadata:DeliveredMedia;bytes:Uint8Array}> {
@@ -129,20 +153,35 @@ export class MediaRepository {
     if(!metadata)throw new ContractError('NOT_FOUND','Asset not in this run/activity');
     return {metadata,bytes:await this.store.readVerified(`assets/${assetId}/${version}/${metadata.checksum}`,metadata.checksum,metadata.byte_length)};
   }
-  async recordTranscriptSupport(userId:string,runId:string,itemId:string):Promise<void> {
+  async recordTranscriptSupport(userId:string,runId:string,itemId:string,kind:'transcript'|'accessibility_override'='transcript'):Promise<void> {
     const media=await this.forRun(userId,runId,itemId);
-    // Inline alternatives belong to the immutable run manifest, not to client-supplied text.
-    // forRun above verifies ownership, activity membership and any published media pins.
-    const row=(await this.pool.query('SELECT manifest FROM lesson_runs WHERE id=$1 AND user_id=$2',[runId,userId])).rows[0];
-    const inline=(row?.manifest as LessonManifest|undefined)?.activities.find(a=>a.id===itemId)?.presentation.accessibility.transcript;
-    if(!inline?.trim()&&!media.some(a=>a.kind==='audio'&&a.transcript))throw new ContractError('NOT_FOUND','No transcript for this activity');
     await transaction(this.pool,async db=>{
-      await db.query('SELECT pg_advisory_xact_lock(hashtextextended($1,0))',[`transcript:${userId}:${runId}:${itemId}`]);
+      const owner=(await db.query('SELECT language_profile_id FROM lesson_runs WHERE id=$1 AND user_id=$2',[runId,userId])).rows[0];
+      if(!owner)throw new ContractError('NOT_FOUND','Lesson run not found');
+      // Use the same lock order as attempts, resets and review.
+      await lockLearningProfile(db,userId,owner.language_profile_id);
+      const run=(await db.query('SELECT * FROM lesson_runs WHERE id=$1 AND user_id=$2 FOR UPDATE',[runId,userId])).rows[0] as RunRow;
+      const activity=run.manifest.activities.find(a=>a.id===itemId);
+      if(!activity||(!activity.presentation.accessibility.transcript?.trim()&&!media.some(a=>a.kind==='audio')))
+        throw new ContractError('NOT_FOUND','No transcript for this activity');
+      const access=(await transcriptAccess(db,userId,runId,run.manifest)).get(itemId);
+      const override=kind==='accessibility_override';
+      if(override) {
+        if(!access?.accessibility_override_allowed)throw new ContractError('FORBIDDEN','Early access is not enabled');
+        if(run.superseded_at||run.state==='completed'||run.manifest.activities[run.position]?.id!==itemId)
+          throw new ContractError('CONFLICT','Activity is not current');
+        if(run.run_kind==='review'&&!(await db.query(`SELECT 1 FROM review_sessions s JOIN review_session_items i ON i.session_id=s.id
+          WHERE i.lesson_run_id=$1 AND s.state='active' AND s.expires_at>clock_timestamp() AND i.state='pending' AND i.ordinal=s.position`,[runId])).rowCount)
+          throw new ContractError('CONFLICT','Review position changed');
+        if(access.state==='available'&&access.reason!=='accessibility_override')
+          throw new ContractError('CONFLICT','Answer already recorded');
+      } else if(access?.state==='locked')throw new ContractError('FORBIDDEN','Answer before opening transcript');
+      const action=override?'media.transcript_accessibility_override':'media.transcript_opened';
       await db.query(`INSERT INTO audit_events(actor_id,action,target_id,payload)
-        SELECT $1::uuid,'media.transcript_opened',$2::uuid,jsonb_build_object('item_id',$3::uuid)
-        WHERE NOT EXISTS(SELECT 1 FROM audit_events WHERE actor_id=$1 AND action='media.transcript_opened' AND target_id=$2 AND payload->>'item_id'=$3::text)`,[userId,runId,itemId]);
+        SELECT $1::uuid,$4::text,$2::uuid,$5::jsonb WHERE NOT EXISTS(
+          SELECT 1 FROM audit_events WHERE actor_id=$1 AND action=$4 AND target_id=$2 AND payload->>'item_id'=$3::text)`,
+        [userId,runId,itemId,action,{item_id:itemId,...(access?{policy_version:access.policy_version}:{})}]);
     });
-    // This records use only. The accepted conservative transcript weighting remains server-authoritative.
   }
 }
 

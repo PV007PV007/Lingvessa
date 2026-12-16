@@ -1,0 +1,77 @@
+{
+  "phase": "P6",
+  "status": "IN_PROGRESS",
+  "milestone_status": "NOT_READY",
+  "accepted_p5": "docs/p6/evidence/p5-acceptance.json",
+  "p6_authorized": true,
+  "p7_authorized": false,
+  "tasks": [
+    {
+      "task_id": "IMP-P6-001",
+      "status": "IN_PROGRESS",
+      "goal": "Executable English M01 four lessons and recap",
+      "current_batch": "Four typed exchanges with 14 turns and a three- or four-sentence introduction. The summary distinguishes retries, hints and revealed examples. Revised warm-ups avoid all accepted answers in the fixed retrieval openings.",
+      "pending": [
+        "Complete missing profile, role and recap stimuli",
+        "Complete the editorial, accessibility, spelling, dialogue and English variety reviews",
+        "Verify current-source full audio publication and objective coverage",
+        "P6 acceptance with all source clauses evidenced"
+      ],
+      "completed_scoped_gates": [
+        "420 unchanged WAV checksums and immutable records, final-only same-run transfer",
+        "450-asset PostgreSQL/S3 import, replay, immutable versions, restart and HTTP-byte delivery",
+        "Full L01: 29 activities, 44 versions, 35 pins, seven real runtime gates",
+        "Full L01 mobile/desktop audio journey; two neutral speech continuations per learner; no scoring claim",
+        "All eight workflows on d1e19af attempt 1; zero production dependency advisories",
+        "Two owner decisions recorded: after-attempt transcripts and recognized non-target forms",
+        "Local 2026-12-12: 54 text activities, 117 versions, five units in one test publication, 2 browser viewports",
+        "Local 2026-12-13. PostgreSQL 18.6 and file-backed HTTP playback in mobile and desktop Chromium, full L01 and all five practice units. No S3 claim.",
+        "9180611 passed eight hosted workflows. All four ZIP digests, 72 P6 source hashes, 420 WAVs, 450 delivery pins, nine P5 browser cases and both full-module viewports were checked. This precedes the sequential player.",
+        "da87a80 passed all eight workflows including full-module sequential playback and the P5 media regression. This predates the optional warm-ups.",
+        "124e32c passed all eight workflows with 118 exercises, separate warm-ups of four and six, 420 unchanged WAVs, all 450 media pins and the P5 regression. These results predate the typed goals."
+      ]
+    }
+  ],
+  "od_004": "OPEN",
+  "od_006": "OPEN",
+  "next_action": "Check the current P6 and P5 results. Require seven typed tasks in lesson four and eight in the recap for the full run. Continue with missing media and the arrival scenario.",
+  "last_observed_in_repository": {
+    "source_sha": "124e32cb4efac2148b388c9be5169fd60c1135c3",
+    "evidence": "docs/p6/evidence/verified-ci-124e32c.json",
+    "status": "ALL_EIGHT_WORKFLOWS_GREEN_FULL_M01_L01_FIVE_PRACTICE_UNITS_AND_P5_PASS"
+  },
+  "local_execution_boundary": "docs/p6/evidence/local-runtime-20261110.json",
+  "review_proposals": "docs/p6/shared-contract-proposals.md",
+  "input_authorization": "docs/p6/final-input-authorization-20261111.json",
+  "input_recovery": "docs/p6/evidence/input-refresh-20261123.json",
+  "runtime_evidence": "docs/p6/evidence/verified-ci-124e32c.json",
+  "historical_input_execution": {
+    "source_sha": "88b460a0897c888ab15eec04d21ffd7197ed6ee1",
+    "run_id": 45865526441,
+    "attempts_failed_before_export": [
+      1,
+      2
+    ],
+    "failed_jobs": [
+      140067233536,
+      140068367156
+    ],
+    "audio_artifact_created": false,
+    "real_m01_or_l01_executed": false,
+    "diagnosis": "The generic exception handler hid the cause. Add fixed failure classifications without printing remote messages, credentials, private IDs or signed URLs; inspect the successor before any retry.",
+    "original_identity_readonly_verified": "Existing unpublished draft; pinned asset identity and size match"
+  },
+  "policy_approval": "docs/p6/shared-policy-approval-20261128.json",
+  "practice": "docs/p6/module-practice.md",
+  "previous_verified_input_execution": {
+    "source_sha": "d1e19afd0c30e955ab565e89cd195bed6cb75219",
+    "run_id": 45866432980,
+    "attempt": 1,
+    "input_job_id": 140070324683,
+    "full_test_job_id": 140070469780,
+    "input_artifact_id": 15141141389,
+    "files": 420,
+    "status": "PASS_REAL_M01_AND_FULL_L01",
+    "evidence": "docs/p6/evidence/verified-ci-d1e19af.json"
+  }
+}

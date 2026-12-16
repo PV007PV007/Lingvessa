@@ -1,0 +1,212 @@
+{
+  "schema_version": 1,
+  "phase": "P6",
+  "verified_on": "2026-12-13",
+  "status": "VERIFIED_GITHUB_EXECUTION",
+  "tested_sha": "91806119c3dcfd4baf73f8338fdfd688e9907735",
+  "tree_sha": "6860e5f9291e6740a59bdb2f74939167e716d2f9",
+  "scope": "Development publication of the five practice units before the sequential player change. Each successor needs its own checks.",
+  "milestone_status": "NOT_READY",
+  "production_publication_created": false,
+  "workflows": [
+    {
+      "name": "P1 foundation",
+      "event": "pull_request",
+      "run_id": 49129641133,
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 151129469476,
+          "name": "p1-exit",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "name": "P1 foundation",
+      "event": "push",
+      "run_id": 49129635290,
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 151129451941,
+          "name": "p1-exit",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "name": "P2 data foundation",
+      "event": "pull_request",
+      "run_id": 49129641102,
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 151129469285,
+          "name": "p2-exit",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "name": "P3 lesson engine",
+      "event": "pull_request",
+      "run_id": 49129641087,
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 151129469012,
+          "name": "p3-exit",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "name": "P4 mastery and Review",
+      "event": "pull_request",
+      "run_id": 49129641060,
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 151129468855,
+          "name": "p4-exit",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "name": "P5 media and speech",
+      "event": "pull_request",
+      "run_id": 49129641125,
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 151129469626,
+          "name": "p5-exit",
+          "conclusion": "success"
+        },
+        {
+          "id": 151129471132,
+          "name": "p5-private-bridge",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 151129471355,
+          "name": "p5-input-slot",
+          "conclusion": "skipped"
+        }
+      ]
+    },
+    {
+      "name": "P6 English reference preparation",
+      "event": "pull_request",
+      "run_id": 49129641137,
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 151129469427,
+          "name": "p6-preflight",
+          "conclusion": "success"
+        },
+        {
+          "id": 151129470888,
+          "name": "p6-input",
+          "conclusion": "skipped"
+        }
+      ]
+    },
+    {
+      "name": "P6 English reference preparation",
+      "event": "push",
+      "run_id": 49129635276,
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 151129452408,
+          "name": "p6-input",
+          "conclusion": "success"
+        },
+        {
+          "id": 151129531168,
+          "name": "p6-preflight",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "verified_archives": [
+    {
+      "artifact_id": 16682438248,
+      "run_id": 49129635276,
+      "name": "p6-approved-audio-49129635276-1",
+      "size": 35960124,
+      "digest": "sha256:9a67f0325c60b8b02663e540e99d4468da3a29308178719aa5064a6b3e7a35e2"
+    },
+    {
+      "artifact_id": 16682629771,
+      "run_id": 49129641125,
+      "name": "p5-91806119c3dcfd4baf73f8338fdfd688e9907735-pull_request",
+      "size": 8071720,
+      "digest": "sha256:d6241cf15fdc799f0631e0c0b45ae7c91af02a083160bb12b04d32ad4a0146a3"
+    },
+    {
+      "artifact_id": 16682139405,
+      "run_id": 49129641137,
+      "name": "p6-91806119c3dcfd4baf73f8338fdfd688e9907735-pull_request",
+      "size": 52691,
+      "digest": "sha256:18fb6438fd3218b39745e46814947b6232100038d1795391cb966ad0f29203cc"
+    },
+    {
+      "artifact_id": 16682613253,
+      "run_id": 49129635276,
+      "name": "p6-91806119c3dcfd4baf73f8338fdfd688e9907735-push",
+      "size": 184231,
+      "digest": "sha256:3ce115dcca65f10282b42907c45078f1e1460b5b64d21d760255ca2a5989792c"
+    }
+  ],
+  "verification": {
+    "archive_digests_recalculated": true,
+    "approved_final_wavs": {
+      "en": 210,
+      "cs": 210,
+      "total_bytes": 35876788,
+      "code_bindings": 27,
+      "matched_prior_bytes": true,
+      "original_archive_in_relay": false
+    },
+    "p5": {
+      "runtime_gates_passed": 31,
+      "browser_media_passed": 9,
+      "english_and_czech_fallback": true,
+      "production_dependency_advisories": 0
+    },
+    "p6": {
+      "distinct_verified_source_hashes": 72,
+      "delivered_media_pins_and_metadata_checksums": 450,
+      "postgresql": "18.6",
+      "s3_restart": true,
+      "http_full": 450,
+      "http_ranges": 8,
+      "http_negative_responses": 20,
+      "http_503_responses": 2,
+      "http_recoveries": 2,
+      "partial_l01_activities": 9,
+      "full_l01_activities": 29,
+      "full_l01_gates": 7,
+      "full_module": {
+        "hash": "02679e8b54453a11b92f0f5f0c12b8826761b236d10ddc6382c63c860dc7b751",
+        "activities": 118,
+        "versions": 209,
+        "distinct_media": 111,
+        "protected_prompts": 16,
+        "contraction_targets": 4,
+        "neutral_speech": 6,
+        "units": 5,
+        "browser_projects": [
+          "mobile",
+          "desktop"
+        ]
+      }
+    }
+  }
+}

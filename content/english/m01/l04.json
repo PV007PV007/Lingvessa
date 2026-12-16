@@ -1,0 +1,2758 @@
+{
+  "schema_version": "authored-unit-1",
+  "source_document": "Lingvessa_Reference_Module_Design.pdf v1.6 section 9",
+  "source_sha256": "b4a3d91738daa0d96c5e9e6435486fc6bc328f9f8072efb7fa1830620481f0d7",
+  "language": "en",
+  "language_id": "0198f000-0000-7000-8000-000000000001",
+  "lesson_id": "76a801be-1665-4b49-8585-6c4153a10388",
+  "scope": "Authored development practice. Not a complete or accepted lesson. See docs/p6/module-practice.md.",
+  "entities": [
+    {
+      "id": "43d922e0-e657-4f28-a597-23ebd6ed8214",
+      "stable_code": "E-COURSE",
+      "kind": "course",
+      "title": "English",
+      "version_id": "84c907ef-84b9-8ae9-abec-9ec4437cf05b",
+      "version_code": "p6-l04-practice-4",
+      "variety_scope": "common",
+      "metadata": {}
+    },
+    {
+      "id": "81255bb6-b92f-46b9-9ae9-17954e5e1c22",
+      "stable_code": "E-A1",
+      "kind": "level",
+      "title": "A1",
+      "version_id": "2b36a1bc-a4d0-8d11-a1c2-631c6a5b63aa",
+      "version_code": "p6-l04-practice-4",
+      "variety_scope": "common",
+      "metadata": {
+        "cefr": "A1",
+        "position": 0
+      },
+      "parent_id": "43d922e0-e657-4f28-a597-23ebd6ed8214"
+    },
+    {
+      "id": "9426bc83-58c1-4abc-8f7b-3251e2feed29",
+      "stable_code": "E-A1-M01",
+      "kind": "module",
+      "title": "Hello & first contact",
+      "version_id": "d67df33d-4fee-8e6d-a6e5-44cbe81dd6c1",
+      "version_code": "p6-l04-practice-4",
+      "variety_scope": "common",
+      "metadata": {
+        "position": 0
+      },
+      "parent_id": "81255bb6-b92f-46b9-9ae9-17954e5e1c22"
+    },
+    {
+      "id": "76a801be-1665-4b49-8585-6c4153a10388",
+      "kind": "lesson",
+      "stable_code": "E-A1-M01-L04",
+      "title": "Nice to meet you",
+      "variety_scope": "common",
+      "metadata": {
+        "position": 3,
+        "unit_kind": "lesson",
+        "warmup": {
+          "version": "prior-practice-1",
+          "count": 4,
+          "item_ids": [
+            "eb559e04-11f7-5da4-8d5e-501da8db9cf8",
+            "e1209a54-0829-531d-be53-7c2b292beb9e",
+            "2c224544-219b-53ed-b69d-4717fc532492",
+            "6563657c-e7a0-5aba-b944-aaf0048c0cb8",
+            "1a3fe6db-15b6-5f56-8202-2e7ad17b4a38",
+            "0889791e-57be-5eb5-a0c4-f53f78280d5f",
+            "cba9828f-d295-501b-b5c5-12396ffc5249",
+            "15a453a2-dcae-586d-948e-d3340cc611fd"
+          ]
+        }
+      },
+      "version_code": "p6-l04-practice-4",
+      "version_id": "f5f8bdc5-b29e-800d-a84f-cfea585fe8f3",
+      "parent_id": "9426bc83-58c1-4abc-8f7b-3251e2feed29"
+    },
+    {
+      "id": "450bc7a0-5ad5-542e-810d-698f53ce0fc2",
+      "kind": "outcome",
+      "stable_code": "E-A1-M01-L04-OUTCOME",
+      "title": "Nice to meet you",
+      "variety_scope": "common",
+      "metadata": {
+        "cefr": "A1",
+        "can_do": "I can greet a new acquaintance, exchange introductions and close the conversation.",
+        "source_reference": "Reference Module Design v1.6 §9"
+      },
+      "version_code": "p6-l04-practice-4",
+      "version_id": "63356e3f-014e-8cf4-a43b-27c4d9a01019"
+    },
+    {
+      "id": "50a5825b-cdb0-5ec9-820c-974afbfe1877",
+      "kind": "activity",
+      "stable_code": "E-A1-M01-L04-RECALL-HELLO",
+      "title": "Recall Hello",
+      "variety_scope": "common",
+      "metadata": {
+        "activity_type": "full_typing",
+        "response_modality": "typed",
+        "position": 100,
+        "source_step": 1,
+        "source_page": 11
+      },
+      "version_code": "p6-l04-practice-4",
+      "version_id": "e671ffcc-1eb2-8df1-a1b8-587905f185da",
+      "parent_id": "76a801be-1665-4b49-8585-6c4153a10388"
+    },
+    {
+      "id": "929fb993-b98b-553b-ba04-6dfc1d160b88",
+      "kind": "knowledge",
+      "stable_code": "E-A1-M01-L04-K-RECALL-HELLO",
+      "title": "Recall Hello",
+      "variety_scope": "common",
+      "metadata": {
+        "knowledge_type": "chunk",
+        "canonical_form": "Hello.",
+        "sense": "recall hello",
+        "cefr": "A1",
+        "learning_scope": "active"
+      },
+      "version_code": "p6-l04-practice-4",
+      "version_id": "03f5de13-fb2d-8a50-a22a-b3287359856e"
+    },
+    {
+      "id": "4c272e3e-0500-5d28-83bf-ff43d786ef95",
+      "kind": "activity",
+      "stable_code": "E-A1-M01-L04-RECALL-NAME",
+      "title": "Recall Name",
+      "variety_scope": "common",
+      "metadata": {
+        "activity_type": "full_typing",
+        "response_modality": "typed",
+        "position": 101,
+        "source_step": 1,
+        "source_page": 11
+      },
+      "version_code": "p6-l04-practice-4",
+      "version_id": "5b71182e-d309-89c6-a086-f938c04cb129",
+      "parent_id": "76a801be-1665-4b49-8585-6c4153a10388"
+    },
+    {
+      "id": "e0640094-2e9d-5029-9363-9a0e949b4f22",
+      "kind": "knowledge",
+      "stable_code": "E-A1-M01-L04-K-RECALL-NAME",
+      "title": "Recall Name",
+      "variety_scope": "common",
+      "metadata": {
+        "knowledge_type": "chunk",
+        "canonical_form": "I'm Maya.",
+        "sense": "recall name",
+        "cefr": "A1",
+        "learning_scope": "active"
+      },
+      "version_code": "p6-l04-practice-4",
+      "version_id": "86ce280e-e53a-81bf-aba8-1380671db87e"
+    },
+    {
+      "id": "6c79fc07-0d52-5172-8ae4-157798d927f2",
+      "kind": "activity",
+      "stable_code": "E-A1-M01-L04-RECALL-COUNTRY",
+      "title": "Recall Country",
+      "variety_scope": "common",
+      "metadata": {
+        "activity_type": "full_typing",
+        "response_modality": "typed",
+        "position": 102,
+        "source_step": 1,
+        "source_page": 11
+      },
+      "version_code": "p6-l04-practice-4",
+      "version_id": "7b285d47-247f-8c87-a024-d0d4704b7f6d",
+      "parent_id": "76a801be-1665-4b49-8585-6c4153a10388"
+    },
+    {
+      "id": "43300da5-c737-5565-92d3-647377387dca",
+      "kind": "knowledge",
+      "stable_code": "E-A1-M01-L04-K-RECALL-COUNTRY",
+      "title": "Recall Country",
+      "variety_scope": "common",
+      "metadata": {
+        "knowledge_type": "chunk",
+        "canonical_form": "I'm from Ukraine.",
+        "sense": "recall country",
+        "cefr": "A1",
+        "learning_scope": "active"
+      },
+      "version_code": "p6-l04-practice-4",
+      "version_id": "9e290b2e-abfe-842e-a31f-e736fcdade19"
+    },
+    {
+      "id": "8dca5bf3-95f6-5272-9f50-8b337160e974",
+      "kind": "activity",
+      "stable_code": "E-A1-M01-L04-RECALL-BYE",
+      "title": "Recall Bye",
+      "variety_scope": "common",
+      "metadata": {
+        "activity_type": "full_typing",
+        "response_modality": "typed",
+        "position": 103,
+        "source_step": 1,
+        "source_page": 11
+      },
+      "version_code": "p6-l04-practice-4",
+      "version_id": "c7114a3d-ce58-86a4-ad07-e2b5967cc9b6",
+      "parent_id": "76a801be-1665-4b49-8585-6c4153a10388"
+    },
+    {
+      "id": "05ef86eb-25d6-5570-ac37-84e64102ee48",
+      "kind": "knowledge",
+      "stable_code": "E-A1-M01-L04-K-RECALL-BYE",
+      "title": "Recall Bye",
+      "variety_scope": "common",
+      "metadata": {
+        "knowledge_type": "chunk",
+        "canonical_form": "Bye.",
+        "sense": "recall bye",
+        "cefr": "A1",
+        "learning_scope": "active"
+      },
+      "version_code": "p6-l04-practice-4",
+      "version_id": "e5072d0a-89d2-878d-a49f-f31890ac5961"
+    },
+    {
+      "id": "83d75e76-09b5-5f5c-a12e-3daa77b2dddd",
+      "kind": "activity",
+      "stable_code": "E-A1-M01-L04-MEETING",
+      "title": "Meeting",
+      "variety_scope": "common",
+      "metadata": {
+        "activity_type": "listening_gist",
+        "response_modality": "selection",
+        "position": 200,
+        "source_step": 2,
+        "source_page": 11
+      },
+      "version_code": "p6-l04-practice-4",
+      "version_id": "73f16c5c-7b1a-84da-a702-e2890a8b0184",
+      "parent_id": "76a801be-1665-4b49-8585-6c4153a10388"
+    },
+    {
+      "id": "1520850e-98b1-5249-9eb9-1fd81d8378cc",
+      "kind": "knowledge",
+      "stable_code": "E-A1-M01-L04-K-MEETING",
+      "title": "Meeting",
+      "variety_scope": "common",
+      "metadata": {
+        "knowledge_type": "chunk",
+        "canonical_form": "Yes",
+        "sense": "meeting",
+        "cefr": "A1",
+        "learning_scope": "active"
+      },
+      "version_code": "p6-l04-practice-4",
+      "version_id": "b6f7ced9-f393-8c5f-aed1-23d2772593eb"
+    },
+    {
+      "id": "0fb8408b-217c-5bb8-8008-5f4765e83d25",
+      "kind": "activity",
+      "stable_code": "E-A1-M01-L04-NAME",
+      "title": "Name",
+      "variety_scope": "common",
+      "metadata": {
+        "activity_type": "dialogue_chain",
+        "response_modality": "typed",
+        "position": 300,
+        "source_step": 3,
+        "source_page": 11
+      },
+      "version_code": "p6-l04-practice-4",
+      "version_id": "4ab1fcdc-45f1-8927-a810-85d077635c61",
+      "parent_id": "76a801be-1665-4b49-8585-6c4153a10388"
+    },
+    {
+      "id": "79a86470-bb65-5f5e-94fd-879826fa6080",
+      "kind": "knowledge",
+      "stable_code": "E-A1-M01-L04-K-NAME",
+      "title": "Name",
+      "variety_scope": "common",
+      "metadata": {
+        "knowledge_type": "chunk",
+        "canonical_form": "Hello. I'm Maya.",
+        "sense": "name",
+        "cefr": "A1",
+        "learning_scope": "active"
+      },
+      "version_code": "p6-l04-practice-4",
+      "version_id": "e19d73b0-08da-8f23-ab85-53a4034b19d5"
+    },
+    {
+      "id": "fbca1295-4ca0-5778-b3b3-501e48fe9473",
+      "kind": "activity",
+      "stable_code": "E-A1-M01-L04-COUNTRY",
+      "title": "Country",
+      "variety_scope": "common",
+      "metadata": {
+        "activity_type": "dialogue_chain",
+        "response_modality": "typed",
+        "position": 400,
+        "source_step": 4,
+        "source_page": 11
+      },
+      "version_code": "p6-l04-practice-4",
+      "version_id": "ffe5e9ce-ee6d-8bed-a29e-e7e313bffde8",
+      "parent_id": "76a801be-1665-4b49-8585-6c4153a10388"
+    },
+    {
+      "id": "e4fcaf5f-49e1-5e4f-8830-422bcf7d7956",
+      "kind": "knowledge",
+      "stable_code": "E-A1-M01-L04-K-COUNTRY",
+      "title": "Country",
+      "variety_scope": "common",
+      "metadata": {
+        "knowledge_type": "chunk",
+        "canonical_form": "I'm from Ukraine.",
+        "sense": "country",
+        "cefr": "A1",
+        "learning_scope": "active"
+      },
+      "version_code": "p6-l04-practice-4",
+      "version_id": "0347c1ae-4afb-80ca-aaba-4178dc0fc848"
+    },
+    {
+      "id": "723c75cd-0da3-50ea-bf53-ca376c1d7976",
+      "kind": "activity",
+      "stable_code": "E-A1-M01-L04-ASK",
+      "title": "Ask",
+      "variety_scope": "common",
+      "metadata": {
+        "activity_type": "dialogue_chain",
+        "response_modality": "typed",
+        "position": 401,
+        "source_step": 4,
+        "source_page": 11
+      },
+      "version_code": "p6-l04-practice-4",
+      "version_id": "2af32e82-6407-8ebc-adfd-997341847d52",
+      "parent_id": "76a801be-1665-4b49-8585-6c4153a10388"
+    },
+    {
+      "id": "f9a57e7d-cbf6-52eb-8cc0-e06cdff956c3",
+      "kind": "knowledge",
+      "stable_code": "E-A1-M01-L04-K-ASK",
+      "title": "Ask",
+      "variety_scope": "common",
+      "metadata": {
+        "knowledge_type": "chunk",
+        "canonical_form": "Where are you from?",
+        "sense": "ask",
+        "cefr": "A1",
+        "learning_scope": "active"
+      },
+      "version_code": "p6-l04-practice-4",
+      "version_id": "389d83a3-135e-8d49-a294-67fe85b1930b"
+    },
+    {
+      "id": "e55c347a-4de1-5fe0-8bd7-8cbcfe504eb1",
+      "kind": "activity",
+      "stable_code": "E-A1-M01-L04-NICE-MEET",
+      "title": "Nice Meet",
+      "variety_scope": "common",
+      "metadata": {
+        "activity_type": "sentence_intro",
+        "response_modality": "none",
+        "position": 500,
+        "source_step": 5,
+        "source_page": 11
+      },
+      "version_code": "p6-l04-practice-4",
+      "version_id": "e88710fc-ba2d-8015-ac0d-38f73a925695",
+      "parent_id": "76a801be-1665-4b49-8585-6c4153a10388"
+    },
+    {
+      "id": "e318d4e9-6199-59cd-907f-c310a03c264e",
+      "kind": "activity",
+      "stable_code": "E-A1-M01-L04-NICE-MEET-TOO",
+      "title": "Nice Meet Too",
+      "variety_scope": "common",
+      "metadata": {
+        "activity_type": "sentence_intro",
+        "response_modality": "none",
+        "position": 501,
+        "source_step": 5,
+        "source_page": 11
+      },
+      "version_code": "p6-l04-practice-4",
+      "version_id": "636e9938-8f63-8f22-a10b-d2741ccc4575",
+      "parent_id": "76a801be-1665-4b49-8585-6c4153a10388"
+    },
+    {
+      "id": "0176f99c-aaa5-5bba-ad1e-9b84ad2298c7",
+      "kind": "activity",
+      "stable_code": "E-A1-M01-L04-SAY-CLOSE",
+      "title": "Say Close",
+      "variety_scope": "common",
+      "metadata": {
+        "activity_type": "listen_repeat",
+        "response_modality": "speech",
+        "position": 600,
+        "source_step": 6,
+        "source_page": 12
+      },
+      "version_code": "p6-l04-practice-4",
+      "version_id": "541f2a67-a171-8c09-ad43-12e817c843ba",
+      "parent_id": "76a801be-1665-4b49-8585-6c4153a10388"
+    },
+    {
+      "id": "495e348b-7fbb-5c9e-a7dd-4a81b2f4d4b5",
+      "kind": "knowledge",
+      "stable_code": "E-A1-M01-L04-K-SAY-CLOSE",
+      "title": "Say Close",
+      "variety_scope": "common",
+      "metadata": {
+        "knowledge_type": "chunk",
+        "canonical_form": "Nice to meet you.",
+        "sense": "say close",
+        "cefr": "A1",
+        "learning_scope": "active"
+      },
+      "version_code": "p6-l04-practice-4",
+      "version_id": "0ec0f129-9bed-860b-a290-6f12fe0016ec"
+    },
+    {
+      "id": "032bc564-96e8-53cd-9cca-99d33e8d02fb",
+      "kind": "activity",
+      "stable_code": "E-A1-M01-L04-ROLE-NAME",
+      "title": "Role Name",
+      "variety_scope": "common",
+      "metadata": {
+        "activity_type": "role_play",
+        "response_modality": "typed",
+        "position": 700,
+        "source_step": 7,
+        "source_page": 12
+      },
+      "version_code": "p6-l04-practice-4",
+      "version_id": "1346525d-af3c-8ade-a39f-2e5b52fbd0ff",
+      "parent_id": "76a801be-1665-4b49-8585-6c4153a10388"
+    },
+    {
+      "id": "15a2ea34-974c-5199-b7c1-160bda9f0265",
+      "kind": "knowledge",
+      "stable_code": "E-A1-M01-L04-K-ROLE-NAME",
+      "title": "Role Name",
+      "variety_scope": "common",
+      "metadata": {
+        "knowledge_type": "chunk",
+        "canonical_form": "I'm Daniel.",
+        "sense": "role name",
+        "cefr": "A1",
+        "learning_scope": "active"
+      },
+      "version_code": "p6-l04-practice-4",
+      "version_id": "09edfb99-e5ec-8281-ad4a-e87012753111"
+    },
+    {
+      "id": "9ec9fe2d-9a1d-53c1-9f59-87e8afc46773",
+      "kind": "activity",
+      "stable_code": "E-A1-M01-L04-ROLE-FROM",
+      "title": "Role From",
+      "variety_scope": "common",
+      "metadata": {
+        "activity_type": "role_play",
+        "response_modality": "typed",
+        "position": 701,
+        "source_step": 7,
+        "source_page": 12
+      },
+      "version_code": "p6-l04-practice-4",
+      "version_id": "2cf7afea-1407-8de4-a214-3b3b46add14b",
+      "parent_id": "76a801be-1665-4b49-8585-6c4153a10388"
+    },
+    {
+      "id": "a73da99c-4377-5a3b-aee2-c30c7c2bd514",
+      "kind": "knowledge",
+      "stable_code": "E-A1-M01-L04-K-ROLE-FROM",
+      "title": "Role From",
+      "variety_scope": "common",
+      "metadata": {
+        "knowledge_type": "chunk",
+        "canonical_form": "I'm from the UK.",
+        "sense": "role from",
+        "cefr": "A1",
+        "learning_scope": "active"
+      },
+      "version_code": "p6-l04-practice-4",
+      "version_id": "46b9dc3b-13ff-82c9-ae22-780df61424e9"
+    },
+    {
+      "id": "70c195cb-e679-5bc5-9732-6b881f16484b",
+      "kind": "activity",
+      "stable_code": "E-A1-M01-L04-ROLE-CLOSE",
+      "title": "Role Close",
+      "variety_scope": "common",
+      "metadata": {
+        "activity_type": "role_play",
+        "response_modality": "typed",
+        "position": 702,
+        "source_step": 7,
+        "source_page": 12
+      },
+      "version_code": "p6-l04-practice-4",
+      "version_id": "81223496-428e-8147-aa05-36bb3b141219",
+      "parent_id": "76a801be-1665-4b49-8585-6c4153a10388"
+    },
+    {
+      "id": "b8ca3b5a-ce11-5f63-b47f-443e41f723ff",
+      "kind": "knowledge",
+      "stable_code": "E-A1-M01-L04-K-ROLE-CLOSE",
+      "title": "Role Close",
+      "variety_scope": "common",
+      "metadata": {
+        "knowledge_type": "chunk",
+        "canonical_form": "Nice to meet you too.",
+        "sense": "role close",
+        "cefr": "A1",
+        "learning_scope": "active"
+      },
+      "version_code": "p6-l04-practice-4",
+      "version_id": "e15d7be8-4fb6-8417-afca-2853ee67bac5"
+    },
+    {
+      "id": "d10b6b4c-b66e-58c8-934e-f2d48c90639d",
+      "kind": "activity",
+      "stable_code": "E-A1-M01-L04-CARD-NAME",
+      "title": "Card Name",
+      "variety_scope": "common",
+      "metadata": {
+        "activity_type": "writing",
+        "response_modality": "typed",
+        "position": 800,
+        "source_step": 8,
+        "source_page": 12
+      },
+      "version_code": "p6-l04-practice-4",
+      "version_id": "22d2fa13-bb99-8f55-aa70-0930c316d498",
+      "parent_id": "76a801be-1665-4b49-8585-6c4153a10388"
+    },
+    {
+      "id": "71d0d0b8-61a6-5df0-a191-dad421902b32",
+      "kind": "knowledge",
+      "stable_code": "E-A1-M01-L04-K-CARD-NAME",
+      "title": "Card Name",
+      "variety_scope": "common",
+      "metadata": {
+        "knowledge_type": "chunk",
+        "canonical_form": "Daniel",
+        "sense": "card name",
+        "cefr": "A1",
+        "learning_scope": "active"
+      },
+      "version_code": "p6-l04-practice-4",
+      "version_id": "c1e7b51f-1765-8bf6-a69c-161e71acf8da"
+    },
+    {
+      "id": "89365442-9479-526c-9a9a-019d9b1e4f9c",
+      "kind": "activity",
+      "stable_code": "E-A1-M01-L04-CARD-COUNTRY",
+      "title": "Card Country",
+      "variety_scope": "common",
+      "metadata": {
+        "activity_type": "writing",
+        "response_modality": "typed",
+        "position": 801,
+        "source_step": 8,
+        "source_page": 12
+      },
+      "version_code": "p6-l04-practice-4",
+      "version_id": "453eeb11-4a08-8371-a507-481c42cdc3eb",
+      "parent_id": "76a801be-1665-4b49-8585-6c4153a10388"
+    },
+    {
+      "id": "efdadb32-ab10-54e4-81e5-64c05ec4479c",
+      "kind": "knowledge",
+      "stable_code": "E-A1-M01-L04-K-CARD-COUNTRY",
+      "title": "Card Country",
+      "variety_scope": "common",
+      "metadata": {
+        "knowledge_type": "chunk",
+        "canonical_form": "the UK",
+        "sense": "card country",
+        "cefr": "A1",
+        "learning_scope": "active"
+      },
+      "version_code": "p6-l04-practice-4",
+      "version_id": "9fb25ec1-b346-8a48-aeb2-a24735b56c29"
+    },
+    {
+      "id": "21e31d4e-de40-5af8-8573-8023ce662cb6",
+      "kind": "activity",
+      "stable_code": "E-A1-M01-L04-CARD-CITY",
+      "title": "Card City",
+      "variety_scope": "common",
+      "metadata": {
+        "activity_type": "writing",
+        "response_modality": "typed",
+        "position": 802,
+        "source_step": 8,
+        "source_page": 12
+      },
+      "version_code": "p6-l04-practice-4",
+      "version_id": "8bcb8152-4b01-824d-aee1-a63449777e0f",
+      "parent_id": "76a801be-1665-4b49-8585-6c4153a10388"
+    },
+    {
+      "id": "513d39c8-30fd-5166-93d9-6d8d3c205961",
+      "kind": "knowledge",
+      "stable_code": "E-A1-M01-L04-K-CARD-CITY",
+      "title": "Card City",
+      "variety_scope": "common",
+      "metadata": {
+        "knowledge_type": "chunk",
+        "canonical_form": "London",
+        "sense": "card city",
+        "cefr": "A1",
+        "learning_scope": "active"
+      },
+      "version_code": "p6-l04-practice-4",
+      "version_id": "e077085b-b0e0-82e1-a07b-e9eb75776dcf"
+    },
+    {
+      "id": "5a893a3b-53d1-5c5a-b692-1faec8486349",
+      "kind": "activity",
+      "stable_code": "E-A1-M01-L04-READ",
+      "title": "Read",
+      "variety_scope": "common",
+      "metadata": {
+        "activity_type": "reading",
+        "response_modality": "selection",
+        "position": 900,
+        "source_step": 9,
+        "source_page": 12
+      },
+      "version_code": "p6-l04-practice-4",
+      "version_id": "7f2e4846-69d3-877b-a677-0e5e426fc085",
+      "parent_id": "76a801be-1665-4b49-8585-6c4153a10388"
+    },
+    {
+      "id": "b6cdffab-d8c5-58aa-a10c-403ce54cccc8",
+      "kind": "activity",
+      "stable_code": "E-A1-M01-L04-READ-CITY",
+      "title": "Find a city in a profile",
+      "variety_scope": "common",
+      "metadata": {
+        "activity_type": "reading",
+        "response_modality": "selection",
+        "position": 901,
+        "source_step": 9,
+        "source_page": 12
+      },
+      "version_code": "p6-l04-practice-4",
+      "version_id": "7f6aec9c-0890-8775-ae11-de0decb918b9",
+      "parent_id": "76a801be-1665-4b49-8585-6c4153a10388"
+    },
+    {
+      "id": "69636f4d-1bc8-5227-86a2-1308e29a2901",
+      "kind": "knowledge",
+      "stable_code": "E-A1-M01-L04-K-READ",
+      "title": "Read",
+      "variety_scope": "common",
+      "metadata": {
+        "knowledge_type": "chunk",
+        "canonical_form": "No",
+        "sense": "read",
+        "cefr": "A1",
+        "learning_scope": "active"
+      },
+      "version_code": "p6-l04-practice-4",
+      "version_id": "ff2db4f7-f8eb-8b66-aa52-632576f1b44a"
+    },
+    {
+      "id": "3c14d321-b3da-59f4-89d5-727f9b3f6fd7",
+      "kind": "knowledge",
+      "stable_code": "E-A1-M01-L04-K-READ-CITY",
+      "title": "Find a city in a profile",
+      "variety_scope": "common",
+      "metadata": {
+        "knowledge_type": "chunk",
+        "canonical_form": "London",
+        "sense": "read city",
+        "cefr": "A1",
+        "learning_scope": "active"
+      },
+      "version_code": "p6-l04-practice-4",
+      "version_id": "5966412f-569a-8329-ab66-d07d89fb50e9"
+    },
+    {
+      "id": "67b99783-04ce-5fdd-be9d-59c6f31da192",
+      "kind": "activity",
+      "stable_code": "E-A1-M01-L04-PROFILE",
+      "title": "Profile",
+      "variety_scope": "common",
+      "metadata": {
+        "activity_type": "writing",
+        "response_modality": "typed",
+        "position": 1000,
+        "source_step": 10,
+        "source_page": 12
+      },
+      "version_code": "p6-l04-practice-4",
+      "version_id": "5d58e2c6-4d53-82c9-a320-2ebad8915376",
+      "parent_id": "76a801be-1665-4b49-8585-6c4153a10388"
+    },
+    {
+      "id": "44470d93-7fcc-5703-aba8-d66a036a2852",
+      "kind": "knowledge",
+      "stable_code": "E-A1-M01-L04-K-PROFILE",
+      "title": "Profile",
+      "variety_scope": "common",
+      "metadata": {
+        "knowledge_type": "chunk",
+        "canonical_form": "I'm Maya. I'm from Ukraine. I'm a student.",
+        "sense": "profile",
+        "cefr": "A1",
+        "learning_scope": "active"
+      },
+      "version_code": "p6-l04-practice-4",
+      "version_id": "f0e66259-bc16-87af-a481-85ef13dd09eb"
+    },
+    {
+      "id": "940cc7f2-1acb-58ae-836c-2ffb99fb51a1",
+      "kind": "activity",
+      "stable_code": "E-A1-M01-L04-STRATEGY",
+      "title": "Strategy",
+      "variety_scope": "common",
+      "metadata": {
+        "activity_type": "sentence_intro",
+        "response_modality": "none",
+        "position": 1100,
+        "source_step": 11,
+        "source_page": 12
+      },
+      "version_code": "p6-l04-practice-4",
+      "version_id": "4055a9c0-6d45-8882-a502-fa3c7ca4bcf7",
+      "parent_id": "76a801be-1665-4b49-8585-6c4153a10388"
+    }
+  ],
+  "activities": [
+    {
+      "schema_version": "1.8",
+      "id": "50a5825b-cdb0-5ec9-820c-974afbfe1877",
+      "stable_code": "E-A1-M01-L04-RECALL-HELLO",
+      "type": "full_typing",
+      "language": "en",
+      "variety": "en-GB",
+      "cefr": "A1",
+      "content_version_id": "f5f8bdc5-b29e-800d-a84f-cfea585fe8f3",
+      "presentation": {
+        "instruction_key": "P6_FULL_TYPING",
+        "prompt": "Recall the expression: a neutral greeting.",
+        "media_refs": [],
+        "accessibility": {
+          "keyboard_action": "Use Tab to move, Space to choose and Enter on the submit button.",
+          "feedback_live_region": true
+        }
+      },
+      "response": {
+        "kind": "text",
+        "answer_policy": {
+          "id": "E-A1-M01-L04-RECALL-HELLO-ANSWER",
+          "version": "1.0.0",
+          "mode": "text",
+          "normalization": {
+            "unicode": "NFC",
+            "locale": "en-GB",
+            "case_sensitive": false,
+            "collapse_whitespace": true,
+            "punctuation_sensitive": false,
+            "apostrophe_equivalent": true,
+            "diacritics_sensitive": true
+          },
+          "accepted_text": [
+            "Hello."
+          ]
+        }
+      },
+      "feedback": {
+        "correct": "Correct.",
+        "incorrect": "Think of the short expression from an earlier lesson.",
+        "remediation": "Think of the short expression from an earlier lesson.",
+        "reveal": "Hello."
+      },
+      "learning": {
+        "knowledge_refs": [
+          {
+            "knowledge_item_id": "929fb993-b98b-553b-ba04-6dfc1d160b88",
+            "stable_code": "E-A1-M01-L04-K-RECALL-HELLO",
+            "role": "practice"
+          }
+        ],
+        "outcome_refs": [
+          {
+            "outcome_id": "450bc7a0-5ad5-542e-810d-698f53ce0fc2",
+            "stable_code": "E-A1-M01-L04-OUTCOME"
+          }
+        ],
+        "evidence_map": [
+          {
+            "skill": "vocabulary",
+            "facet": "context_use",
+            "weight": 1
+          }
+        ],
+        "difficulty": 0.15
+      },
+      "runtime": {
+        "completion_policy": "correct_or_reveal_v1",
+        "evaluator_version": "deterministic-1.0.0",
+        "presentation_seed": "50a5825b-cdb0-5ec9-820c-974afbfe1877",
+        "presentation_order": [],
+        "max_retries": 3,
+        "auto_advance_allowed": false
+      }
+    },
+    {
+      "schema_version": "1.8",
+      "id": "4c272e3e-0500-5d28-83bf-ff43d786ef95",
+      "stable_code": "E-A1-M01-L04-RECALL-NAME",
+      "type": "full_typing",
+      "language": "en",
+      "variety": "en-GB",
+      "cefr": "A1",
+      "content_version_id": "f5f8bdc5-b29e-800d-a84f-cfea585fe8f3",
+      "presentation": {
+        "instruction_key": "P6_FULL_TYPING",
+        "prompt": "Recall the expression: your name is Maya.",
+        "media_refs": [],
+        "accessibility": {
+          "keyboard_action": "Use Tab to move, Space to choose and Enter on the submit button.",
+          "feedback_live_region": true
+        }
+      },
+      "response": {
+        "kind": "text",
+        "answer_policy": {
+          "id": "E-A1-M01-L04-RECALL-NAME-ANSWER",
+          "version": "1.0.0",
+          "mode": "text",
+          "normalization": {
+            "unicode": "NFC",
+            "locale": "en-GB",
+            "case_sensitive": false,
+            "collapse_whitespace": true,
+            "punctuation_sensitive": false,
+            "apostrophe_equivalent": true,
+            "diacritics_sensitive": true
+          },
+          "accepted_text": [
+            "I'm Maya.",
+            "My name's Maya.",
+            "My name is Maya.",
+            "I am Maya."
+          ]
+        }
+      },
+      "feedback": {
+        "correct": "Correct.",
+        "incorrect": "Think of the short expression from an earlier lesson.",
+        "remediation": "Think of the short expression from an earlier lesson.",
+        "reveal": "I'm Maya."
+      },
+      "learning": {
+        "knowledge_refs": [
+          {
+            "knowledge_item_id": "e0640094-2e9d-5029-9363-9a0e949b4f22",
+            "stable_code": "E-A1-M01-L04-K-RECALL-NAME",
+            "role": "practice"
+          }
+        ],
+        "outcome_refs": [
+          {
+            "outcome_id": "450bc7a0-5ad5-542e-810d-698f53ce0fc2",
+            "stable_code": "E-A1-M01-L04-OUTCOME"
+          }
+        ],
+        "evidence_map": [
+          {
+            "skill": "grammar",
+            "facet": "grammar_form",
+            "weight": 1
+          }
+        ],
+        "difficulty": 0.15
+      },
+      "runtime": {
+        "completion_policy": "correct_or_reveal_v1",
+        "evaluator_version": "deterministic-1.0.0",
+        "presentation_seed": "4c272e3e-0500-5d28-83bf-ff43d786ef95",
+        "presentation_order": [],
+        "max_retries": 3,
+        "auto_advance_allowed": false
+      }
+    },
+    {
+      "schema_version": "1.8",
+      "id": "6c79fc07-0d52-5172-8ae4-157798d927f2",
+      "stable_code": "E-A1-M01-L04-RECALL-COUNTRY",
+      "type": "full_typing",
+      "language": "en",
+      "variety": "en-GB",
+      "cefr": "A1",
+      "content_version_id": "f5f8bdc5-b29e-800d-a84f-cfea585fe8f3",
+      "presentation": {
+        "instruction_key": "P6_FULL_TYPING",
+        "prompt": "Recall the expression: you are from Ukraine.",
+        "media_refs": [],
+        "accessibility": {
+          "keyboard_action": "Use Tab to move, Space to choose and Enter on the submit button.",
+          "feedback_live_region": true
+        }
+      },
+      "response": {
+        "kind": "text",
+        "answer_policy": {
+          "id": "E-A1-M01-L04-RECALL-COUNTRY-ANSWER",
+          "version": "1.0.0",
+          "mode": "text",
+          "normalization": {
+            "unicode": "NFC",
+            "locale": "en-GB",
+            "case_sensitive": false,
+            "collapse_whitespace": true,
+            "punctuation_sensitive": false,
+            "apostrophe_equivalent": true,
+            "diacritics_sensitive": true
+          },
+          "accepted_text": [
+            "I'm from Ukraine.",
+            "I am from Ukraine."
+          ]
+        }
+      },
+      "feedback": {
+        "correct": "Correct.",
+        "incorrect": "Think of the short expression from an earlier lesson.",
+        "remediation": "Think of the short expression from an earlier lesson.",
+        "reveal": "I'm from Ukraine."
+      },
+      "learning": {
+        "knowledge_refs": [
+          {
+            "knowledge_item_id": "43300da5-c737-5565-92d3-647377387dca",
+            "stable_code": "E-A1-M01-L04-K-RECALL-COUNTRY",
+            "role": "practice"
+          }
+        ],
+        "outcome_refs": [
+          {
+            "outcome_id": "450bc7a0-5ad5-542e-810d-698f53ce0fc2",
+            "stable_code": "E-A1-M01-L04-OUTCOME"
+          }
+        ],
+        "evidence_map": [
+          {
+            "skill": "grammar",
+            "facet": "grammar_form",
+            "weight": 1
+          }
+        ],
+        "difficulty": 0.15
+      },
+      "runtime": {
+        "completion_policy": "correct_or_reveal_v1",
+        "evaluator_version": "deterministic-1.0.0",
+        "presentation_seed": "6c79fc07-0d52-5172-8ae4-157798d927f2",
+        "presentation_order": [],
+        "max_retries": 3,
+        "auto_advance_allowed": false
+      }
+    },
+    {
+      "schema_version": "1.8",
+      "id": "8dca5bf3-95f6-5272-9f50-8b337160e974",
+      "stable_code": "E-A1-M01-L04-RECALL-BYE",
+      "type": "full_typing",
+      "language": "en",
+      "variety": "en-GB",
+      "cefr": "A1",
+      "content_version_id": "f5f8bdc5-b29e-800d-a84f-cfea585fe8f3",
+      "presentation": {
+        "instruction_key": "P6_FULL_TYPING",
+        "prompt": "Recall the expression: an informal goodbye.",
+        "media_refs": [],
+        "accessibility": {
+          "keyboard_action": "Use Tab to move, Space to choose and Enter on the submit button.",
+          "feedback_live_region": true
+        }
+      },
+      "response": {
+        "kind": "text",
+        "answer_policy": {
+          "id": "E-A1-M01-L04-RECALL-BYE-ANSWER",
+          "version": "1.0.0",
+          "mode": "text",
+          "normalization": {
+            "unicode": "NFC",
+            "locale": "en-GB",
+            "case_sensitive": false,
+            "collapse_whitespace": true,
+            "punctuation_sensitive": false,
+            "apostrophe_equivalent": true,
+            "diacritics_sensitive": true
+          },
+          "accepted_text": [
+            "Bye."
+          ]
+        }
+      },
+      "feedback": {
+        "correct": "Correct.",
+        "incorrect": "Think of the short expression from an earlier lesson.",
+        "remediation": "Think of the short expression from an earlier lesson.",
+        "reveal": "Bye."
+      },
+      "learning": {
+        "knowledge_refs": [
+          {
+            "knowledge_item_id": "05ef86eb-25d6-5570-ac37-84e64102ee48",
+            "stable_code": "E-A1-M01-L04-K-RECALL-BYE",
+            "role": "practice"
+          }
+        ],
+        "outcome_refs": [
+          {
+            "outcome_id": "450bc7a0-5ad5-542e-810d-698f53ce0fc2",
+            "stable_code": "E-A1-M01-L04-OUTCOME"
+          }
+        ],
+        "evidence_map": [
+          {
+            "skill": "vocabulary",
+            "facet": "context_use",
+            "weight": 1
+          }
+        ],
+        "difficulty": 0.15
+      },
+      "runtime": {
+        "completion_policy": "correct_or_reveal_v1",
+        "evaluator_version": "deterministic-1.0.0",
+        "presentation_seed": "8dca5bf3-95f6-5272-9f50-8b337160e974",
+        "presentation_order": [],
+        "max_retries": 3,
+        "auto_advance_allowed": false
+      }
+    },
+    {
+      "schema_version": "1.8",
+      "id": "83d75e76-09b5-5f5c-a12e-3daa77b2dddd",
+      "stable_code": "E-A1-M01-L04-MEETING",
+      "type": "listening_gist",
+      "language": "en",
+      "variety": "en-GB",
+      "cefr": "A1",
+      "content_version_id": "f5f8bdc5-b29e-800d-a84f-cfea585fe8f3",
+      "presentation": {
+        "instruction_key": "P6_LISTENING_GIST",
+        "prompt": "Listen to the conversation. Is this their first meeting?",
+        "media_refs": [
+          {
+            "asset_id": "04d258c0-1623-58cb-9d9b-dfeccc602e49",
+            "asset_version": 2,
+            "asset_stable_code": "AUD_ENG_M01_DIALOGUES_L04_FIRST_CONTACT",
+            "role": "audio_0"
+          },
+          {
+            "asset_id": "0d68b714-696c-561b-a644-e7fe006d1c2f",
+            "asset_version": 2,
+            "asset_stable_code": "AUD_ENG_M01_DIALOGUES_L04_FIRST_CONTACT_SLOW",
+            "role": "audio_1"
+          },
+          {
+            "asset_id": "84621e38-8b2a-5b9a-931a-a8a428108603",
+            "asset_version": 2,
+            "asset_stable_code": "AV_ENG_MAYA_01",
+            "role": "avatar_2"
+          },
+          {
+            "asset_id": "623db132-8f9b-5cfd-af48-63b723c57bee",
+            "asset_version": 2,
+            "asset_stable_code": "AV_ENG_DANIEL_01",
+            "role": "avatar_3"
+          }
+        ],
+        "accessibility": {
+          "keyboard_action": "Use Tab to move, Space to choose and Enter on the submit button.",
+          "feedback_live_region": true
+        },
+        "options": [
+          {
+            "id": "O0",
+            "label": "No"
+          },
+          {
+            "id": "O1",
+            "label": "Yes"
+          }
+        ]
+      },
+      "response": {
+        "kind": "single",
+        "answer_policy": {
+          "id": "E-A1-M01-L04-MEETING-ANSWER",
+          "version": "1.0.0",
+          "mode": "single",
+          "normalization": {
+            "unicode": "NFC",
+            "locale": "en-GB",
+            "case_sensitive": false,
+            "collapse_whitespace": true,
+            "punctuation_sensitive": false,
+            "apostrophe_equivalent": true,
+            "diacritics_sensitive": true
+          },
+          "accepted_option_ids": [
+            "O1"
+          ]
+        }
+      },
+      "feedback": {
+        "correct": "Correct.",
+        "incorrect": "Listen for introductions and the closing phrase.",
+        "remediation": "Listen for introductions and the closing phrase.",
+        "reveal": "Yes"
+      },
+      "learning": {
+        "knowledge_refs": [
+          {
+            "knowledge_item_id": "1520850e-98b1-5249-9eb9-1fd81d8378cc",
+            "stable_code": "E-A1-M01-L04-K-MEETING",
+            "role": "practice"
+          }
+        ],
+        "outcome_refs": [
+          {
+            "outcome_id": "450bc7a0-5ad5-542e-810d-698f53ce0fc2",
+            "stable_code": "E-A1-M01-L04-OUTCOME"
+          }
+        ],
+        "evidence_map": [
+          {
+            "skill": "listening",
+            "facet": "listening_gist",
+            "weight": 1
+          }
+        ],
+        "difficulty": 0.15
+      },
+      "runtime": {
+        "completion_policy": "correct_or_reveal_v1",
+        "evaluator_version": "deterministic-1.0.0",
+        "presentation_seed": "83d75e76-09b5-5f5c-a12e-3daa77b2dddd",
+        "presentation_order": [
+          "O0",
+          "O1"
+        ],
+        "max_retries": 3,
+        "auto_advance_allowed": false,
+        "transcript_policy": {
+          "version": "after-attempt-1",
+          "allow_accessibility_override": true
+        }
+      }
+    },
+    {
+      "schema_version": "1.8",
+      "id": "0fb8408b-217c-5bb8-8008-5f4765e83d25",
+      "stable_code": "E-A1-M01-L04-NAME",
+      "type": "dialogue_chain",
+      "language": "en",
+      "variety": "en-GB",
+      "cefr": "A1",
+      "content_version_id": "f5f8bdc5-b29e-800d-a84f-cfea585fe8f3",
+      "presentation": {
+        "instruction_key": "P6_DIALOGUE_CHAIN",
+        "prompt": "Greet Daniel with Hello and introduce yourself as Maya.",
+        "media_refs": [],
+        "accessibility": {
+          "keyboard_action": "Use Tab to move, Space to choose and Enter on the submit button.",
+          "feedback_live_region": true
+        },
+        "stimulus": "Daniel: Hi, I'm Daniel."
+      },
+      "response": {
+        "kind": "text",
+        "answer_policy": {
+          "id": "E-A1-M01-L04-NAME-ANSWER",
+          "version": "1.1.0",
+          "mode": "text",
+          "normalization": {
+            "unicode": "NFC",
+            "locale": "en-GB",
+            "case_sensitive": false,
+            "collapse_whitespace": true,
+            "punctuation_sensitive": false,
+            "apostrophe_equivalent": true,
+            "diacritics_sensitive": true
+          },
+          "accepted_text": [
+            "Hello. I'm Maya.",
+            "Hello, I'm Maya.",
+            "Hello. I am Maya.",
+            "Hello, I am Maya.",
+            "Hello. My name is Maya.",
+            "Hello, my name is Maya.",
+            "Hello. My name's Maya.",
+            "Hello, My name's Maya.",
+            "Hello, My name is Maya."
+          ],
+          "production": {
+            "version": "typed-goal-1",
+            "kind": "turn",
+            "goal": "greet_and_name"
+          }
+        }
+      },
+      "feedback": {
+        "correct": "You greeted Daniel and gave your name.",
+        "incorrect": "Start with Hello. Then introduce yourself as Maya.",
+        "remediation": "You can use I'm or I am after Hello.",
+        "reveal": "Hello. I'm Maya."
+      },
+      "learning": {
+        "knowledge_refs": [
+          {
+            "knowledge_item_id": "79a86470-bb65-5f5e-94fd-879826fa6080",
+            "stable_code": "E-A1-M01-L04-K-NAME",
+            "role": "practice"
+          }
+        ],
+        "outcome_refs": [
+          {
+            "outcome_id": "450bc7a0-5ad5-542e-810d-698f53ce0fc2",
+            "stable_code": "E-A1-M01-L04-OUTCOME"
+          }
+        ],
+        "evidence_map": [
+          {
+            "skill": "vocabulary",
+            "facet": "context_use",
+            "weight": 1
+          },
+          {
+            "skill": "grammar",
+            "facet": "grammar_form",
+            "weight": 1
+          }
+        ],
+        "difficulty": 0.15
+      },
+      "runtime": {
+        "completion_policy": "correct_or_reveal_v1",
+        "evaluator_version": "typed-goal-1",
+        "presentation_seed": "0fb8408b-217c-5bb8-8008-5f4765e83d25",
+        "presentation_order": [],
+        "max_retries": 3,
+        "auto_advance_allowed": false
+      }
+    },
+    {
+      "schema_version": "1.8",
+      "id": "fbca1295-4ca0-5778-b3b3-501e48fe9473",
+      "stable_code": "E-A1-M01-L04-COUNTRY",
+      "type": "dialogue_chain",
+      "language": "en",
+      "variety": "en-GB",
+      "cefr": "A1",
+      "content_version_id": "f5f8bdc5-b29e-800d-a84f-cfea585fe8f3",
+      "presentation": {
+        "instruction_key": "P6_DIALOGUE_CHAIN",
+        "prompt": "Answer as Maya from Ukraine.",
+        "media_refs": [],
+        "accessibility": {
+          "keyboard_action": "Use Tab to move, Space to choose and Enter on the submit button.",
+          "feedback_live_region": true
+        },
+        "stimulus": "Daniel: Where are you from?"
+      },
+      "response": {
+        "kind": "text",
+        "answer_policy": {
+          "id": "E-A1-M01-L04-COUNTRY-ANSWER",
+          "version": "1.1.0",
+          "mode": "text",
+          "normalization": {
+            "unicode": "NFC",
+            "locale": "en-GB",
+            "case_sensitive": false,
+            "collapse_whitespace": true,
+            "punctuation_sensitive": false,
+            "apostrophe_equivalent": true,
+            "diacritics_sensitive": true
+          },
+          "accepted_text": [
+            "I'm from Ukraine.",
+            "I am from Ukraine."
+          ],
+          "production": {
+            "version": "typed-goal-1",
+            "kind": "turn",
+            "goal": "give_origin"
+          }
+        }
+      },
+      "feedback": {
+        "correct": "You told Daniel where you are from.",
+        "incorrect": "Put from before the country. Ukraine needs no article.",
+        "remediation": "Start with I am or I'm. Add from and the country.",
+        "reveal": "I'm from Ukraine."
+      },
+      "learning": {
+        "knowledge_refs": [
+          {
+            "knowledge_item_id": "e4fcaf5f-49e1-5e4f-8830-422bcf7d7956",
+            "stable_code": "E-A1-M01-L04-K-COUNTRY",
+            "role": "practice"
+          }
+        ],
+        "outcome_refs": [
+          {
+            "outcome_id": "450bc7a0-5ad5-542e-810d-698f53ce0fc2",
+            "stable_code": "E-A1-M01-L04-OUTCOME"
+          }
+        ],
+        "evidence_map": [
+          {
+            "skill": "vocabulary",
+            "facet": "context_use",
+            "weight": 1
+          },
+          {
+            "skill": "grammar",
+            "facet": "grammar_form",
+            "weight": 1
+          }
+        ],
+        "difficulty": 0.15
+      },
+      "runtime": {
+        "completion_policy": "correct_or_reveal_v1",
+        "evaluator_version": "typed-goal-1",
+        "presentation_seed": "fbca1295-4ca0-5778-b3b3-501e48fe9473",
+        "presentation_order": [],
+        "max_retries": 3,
+        "auto_advance_allowed": false
+      }
+    },
+    {
+      "schema_version": "1.8",
+      "id": "723c75cd-0da3-50ea-bf53-ca376c1d7976",
+      "stable_code": "E-A1-M01-L04-ASK",
+      "type": "dialogue_chain",
+      "language": "en",
+      "variety": "en-GB",
+      "cefr": "A1",
+      "content_version_id": "f5f8bdc5-b29e-800d-a84f-cfea585fe8f3",
+      "presentation": {
+        "instruction_key": "P6_DIALOGUE_CHAIN",
+        "prompt": "Ask Daniel about his country.",
+        "media_refs": [],
+        "accessibility": {
+          "keyboard_action": "Use Tab to move, Space to choose and Enter on the submit button.",
+          "feedback_live_region": true
+        }
+      },
+      "response": {
+        "kind": "text",
+        "answer_policy": {
+          "id": "E-A1-M01-L04-ASK-ANSWER",
+          "version": "1.1.0",
+          "mode": "text",
+          "normalization": {
+            "unicode": "NFC",
+            "locale": "en-GB",
+            "case_sensitive": false,
+            "collapse_whitespace": true,
+            "punctuation_sensitive": false,
+            "apostrophe_equivalent": true,
+            "diacritics_sensitive": true
+          },
+          "accepted_text": [
+            "Where are you from?"
+          ],
+          "production": {
+            "version": "typed-goal-1",
+            "kind": "turn",
+            "goal": "ask_origin"
+          }
+        }
+      },
+      "feedback": {
+        "correct": "You asked Daniel about his country.",
+        "incorrect": "Start with Where. Put are before you.",
+        "remediation": "Use the order Where + are + you. End with from.",
+        "reveal": "Where are you from?"
+      },
+      "learning": {
+        "knowledge_refs": [
+          {
+            "knowledge_item_id": "f9a57e7d-cbf6-52eb-8cc0-e06cdff956c3",
+            "stable_code": "E-A1-M01-L04-K-ASK",
+            "role": "practice"
+          }
+        ],
+        "outcome_refs": [
+          {
+            "outcome_id": "450bc7a0-5ad5-542e-810d-698f53ce0fc2",
+            "stable_code": "E-A1-M01-L04-OUTCOME"
+          }
+        ],
+        "evidence_map": [
+          {
+            "skill": "vocabulary",
+            "facet": "context_use",
+            "weight": 1
+          },
+          {
+            "skill": "grammar",
+            "facet": "grammar_form",
+            "weight": 1
+          }
+        ],
+        "difficulty": 0.15
+      },
+      "runtime": {
+        "completion_policy": "correct_or_reveal_v1",
+        "evaluator_version": "typed-goal-1",
+        "presentation_seed": "723c75cd-0da3-50ea-bf53-ca376c1d7976",
+        "presentation_order": [],
+        "max_retries": 3,
+        "auto_advance_allowed": false
+      }
+    },
+    {
+      "schema_version": "1.8",
+      "id": "e55c347a-4de1-5fe0-8bd7-8cbcfe504eb1",
+      "stable_code": "E-A1-M01-L04-NICE-MEET",
+      "type": "sentence_intro",
+      "language": "en",
+      "variety": "en-GB",
+      "cefr": "A1",
+      "content_version_id": "f5f8bdc5-b29e-800d-a84f-cfea585fe8f3",
+      "presentation": {
+        "instruction_key": "P6_SENTENCE_INTRO",
+        "prompt": "Listen, then repeat the phrase.",
+        "media_refs": [
+          {
+            "asset_id": "c865fd43-ff94-5d8e-8ab0-02aa66b987f2",
+            "asset_version": 2,
+            "asset_stable_code": "AUD_ENG_M01_WORDS_NICE_MEET",
+            "role": "audio_0"
+          },
+          {
+            "asset_id": "2e60b4d1-2374-5bc2-be6e-0384d8fa15ff",
+            "asset_version": 2,
+            "asset_stable_code": "AUD_ENG_M01_WORDS_NICE_MEET_SLOW",
+            "role": "audio_1"
+          }
+        ],
+        "accessibility": {
+          "keyboard_action": "Use Tab to move, Space to choose and Enter on the submit button.",
+          "feedback_live_region": true
+        },
+        "stimulus": "Nice to meet you."
+      },
+      "response": {
+        "kind": "none",
+        "answer_policy": {
+          "id": "E-A1-M01-L04-NICE-MEET-ANSWER",
+          "version": "1.0.0",
+          "mode": "exposure",
+          "normalization": {
+            "unicode": "NFC",
+            "locale": "en-GB",
+            "case_sensitive": false,
+            "collapse_whitespace": true,
+            "punctuation_sensitive": false,
+            "apostrophe_equivalent": true,
+            "diacritics_sensitive": true
+          }
+        }
+      },
+      "feedback": {
+        "correct": "Correct.",
+        "incorrect": "Try once more.",
+        "remediation": "Look at the example again.",
+        "reveal": "Nice to meet you."
+      },
+      "learning": {
+        "knowledge_refs": [],
+        "outcome_refs": [
+          {
+            "outcome_id": "450bc7a0-5ad5-542e-810d-698f53ce0fc2",
+            "stable_code": "E-A1-M01-L04-OUTCOME"
+          }
+        ],
+        "evidence_map": [],
+        "difficulty": 0.15
+      },
+      "runtime": {
+        "completion_policy": "exposure_v1",
+        "evaluator_version": "deterministic-1.0.0",
+        "presentation_seed": "e55c347a-4de1-5fe0-8bd7-8cbcfe504eb1",
+        "presentation_order": [],
+        "max_retries": 3,
+        "auto_advance_allowed": false
+      }
+    },
+    {
+      "schema_version": "1.8",
+      "id": "e318d4e9-6199-59cd-907f-c310a03c264e",
+      "stable_code": "E-A1-M01-L04-NICE-MEET-TOO",
+      "type": "sentence_intro",
+      "language": "en",
+      "variety": "en-GB",
+      "cefr": "A1",
+      "content_version_id": "f5f8bdc5-b29e-800d-a84f-cfea585fe8f3",
+      "presentation": {
+        "instruction_key": "P6_SENTENCE_INTRO",
+        "prompt": "Listen, then repeat the phrase.",
+        "media_refs": [
+          {
+            "asset_id": "d094cfb4-45de-597f-b66e-7e53dcd3b322",
+            "asset_version": 2,
+            "asset_stable_code": "AUD_ENG_M01_WORDS_NICE_MEET_TOO",
+            "role": "audio_0"
+          },
+          {
+            "asset_id": "a5fa3fd7-77f4-5f15-8776-23bd5e1b2305",
+            "asset_version": 2,
+            "asset_stable_code": "AUD_ENG_M01_WORDS_NICE_MEET_TOO_SLOW",
+            "role": "audio_1"
+          }
+        ],
+        "accessibility": {
+          "keyboard_action": "Use Tab to move, Space to choose and Enter on the submit button.",
+          "feedback_live_region": true
+        },
+        "stimulus": "Nice to meet you too."
+      },
+      "response": {
+        "kind": "none",
+        "answer_policy": {
+          "id": "E-A1-M01-L04-NICE-MEET-TOO-ANSWER",
+          "version": "1.0.0",
+          "mode": "exposure",
+          "normalization": {
+            "unicode": "NFC",
+            "locale": "en-GB",
+            "case_sensitive": false,
+            "collapse_whitespace": true,
+            "punctuation_sensitive": false,
+            "apostrophe_equivalent": true,
+            "diacritics_sensitive": true
+          }
+        }
+      },
+      "feedback": {
+        "correct": "Correct.",
+        "incorrect": "Try once more.",
+        "remediation": "Look at the example again.",
+        "reveal": "Nice to meet you too."
+      },
+      "learning": {
+        "knowledge_refs": [],
+        "outcome_refs": [
+          {
+            "outcome_id": "450bc7a0-5ad5-542e-810d-698f53ce0fc2",
+            "stable_code": "E-A1-M01-L04-OUTCOME"
+          }
+        ],
+        "evidence_map": [],
+        "difficulty": 0.15
+      },
+      "runtime": {
+        "completion_policy": "exposure_v1",
+        "evaluator_version": "deterministic-1.0.0",
+        "presentation_seed": "e318d4e9-6199-59cd-907f-c310a03c264e",
+        "presentation_order": [],
+        "max_retries": 3,
+        "auto_advance_allowed": false
+      }
+    },
+    {
+      "schema_version": "1.8",
+      "id": "0176f99c-aaa5-5bba-ad1e-9b84ad2298c7",
+      "stable_code": "E-A1-M01-L04-SAY-CLOSE",
+      "type": "listen_repeat",
+      "language": "en",
+      "variety": "en-GB",
+      "cefr": "A1",
+      "content_version_id": "f5f8bdc5-b29e-800d-a84f-cfea585fe8f3",
+      "presentation": {
+        "instruction_key": "P6_LISTEN_REPEAT",
+        "prompt": "Listen and repeat. Stress nice and meet.",
+        "media_refs": [
+          {
+            "asset_id": "c865fd43-ff94-5d8e-8ab0-02aa66b987f2",
+            "asset_version": 2,
+            "asset_stable_code": "AUD_ENG_M01_WORDS_NICE_MEET",
+            "role": "audio_0"
+          },
+          {
+            "asset_id": "2e60b4d1-2374-5bc2-be6e-0384d8fa15ff",
+            "asset_version": 2,
+            "asset_stable_code": "AUD_ENG_M01_WORDS_NICE_MEET_SLOW",
+            "role": "audio_1"
+          }
+        ],
+        "accessibility": {
+          "keyboard_action": "Use Tab to move, Space to choose and Enter on the submit button.",
+          "feedback_live_region": true
+        },
+        "stimulus": "Nice to meet you."
+      },
+      "response": {
+        "kind": "speech",
+        "answer_policy": {
+          "id": "E-A1-M01-L04-SAY-CLOSE-ANSWER",
+          "version": "1.0.0",
+          "mode": "speech",
+          "normalization": {
+            "unicode": "NFC",
+            "locale": "en-GB",
+            "case_sensitive": false,
+            "collapse_whitespace": true,
+            "punctuation_sensitive": false,
+            "apostrophe_equivalent": true,
+            "diacritics_sensitive": true
+          }
+        }
+      },
+      "feedback": {
+        "correct": "Correct.",
+        "incorrect": "Try once more.",
+        "remediation": "Look at the example again.",
+        "reveal": "Nice to meet you."
+      },
+      "learning": {
+        "knowledge_refs": [
+          {
+            "knowledge_item_id": "495e348b-7fbb-5c9e-a7dd-4a81b2f4d4b5",
+            "stable_code": "E-A1-M01-L04-K-SAY-CLOSE",
+            "role": "practice"
+          }
+        ],
+        "outcome_refs": [
+          {
+            "outcome_id": "450bc7a0-5ad5-542e-810d-698f53ce0fc2",
+            "stable_code": "E-A1-M01-L04-OUTCOME"
+          }
+        ],
+        "evidence_map": [
+          {
+            "skill": "pronunciation",
+            "facet": "pronunciation_target",
+            "weight": 1
+          }
+        ],
+        "difficulty": 0.15
+      },
+      "runtime": {
+        "completion_policy": "speech_binary_nonblocking_v1",
+        "evaluator_version": "speech-target-1.0.0",
+        "presentation_seed": "0176f99c-aaa5-5bba-ad1e-9b84ad2298c7",
+        "presentation_order": [],
+        "max_retries": 3,
+        "auto_advance_allowed": false
+      },
+      "speech": {
+        "target_feature": "EN_SENTENCE_STRESS"
+      }
+    },
+    {
+      "schema_version": "1.8",
+      "id": "032bc564-96e8-53cd-9cca-99d33e8d02fb",
+      "stable_code": "E-A1-M01-L04-ROLE-NAME",
+      "type": "role_play",
+      "language": "en",
+      "variety": "en-GB",
+      "cefr": "A1",
+      "content_version_id": "f5f8bdc5-b29e-800d-a84f-cfea585fe8f3",
+      "presentation": {
+        "instruction_key": "P6_ROLE_PLAY",
+        "prompt": "Introduce yourself as Daniel.",
+        "media_refs": [
+          {
+            "asset_id": "e3bb16bb-7a66-5bf3-8ed0-2b47292b1adc",
+            "asset_version": 2,
+            "asset_stable_code": "AUD_ENG_M01_DIALOGUES_L04_FIRST_CONTACT_TURN_01",
+            "role": "audio_0"
+          },
+          {
+            "asset_id": "128e178e-4578-57d8-bdec-597e0cfe2160",
+            "asset_version": 2,
+            "asset_stable_code": "AUD_ENG_M01_DIALOGUES_L04_FIRST_CONTACT_TURN_01_SLOW",
+            "role": "audio_1"
+          },
+          {
+            "asset_id": "84621e38-8b2a-5b9a-931a-a8a428108603",
+            "asset_version": 2,
+            "asset_stable_code": "AV_ENG_MAYA_01",
+            "role": "avatar_2"
+          }
+        ],
+        "accessibility": {
+          "keyboard_action": "Use Tab to move, Space to choose and Enter on the submit button.",
+          "feedback_live_region": true
+        },
+        "stimulus": "Maya: Hello. I'm Maya."
+      },
+      "response": {
+        "kind": "text",
+        "answer_policy": {
+          "id": "E-A1-M01-L04-ROLE-NAME-ANSWER",
+          "version": "1.1.0",
+          "mode": "text",
+          "normalization": {
+            "unicode": "NFC",
+            "locale": "en-GB",
+            "case_sensitive": false,
+            "collapse_whitespace": true,
+            "punctuation_sensitive": false,
+            "apostrophe_equivalent": true,
+            "diacritics_sensitive": true
+          },
+          "accepted_text": [
+            "I'm Daniel.",
+            "I am Daniel.",
+            "My name is Daniel.",
+            "My name's Daniel.",
+            "Hi, I'm Daniel.",
+            "Hi, I am Daniel.",
+            "Hi, My name's Daniel.",
+            "Hi, My name is Daniel.",
+            "Hello, I'm Daniel.",
+            "Hello, I am Daniel.",
+            "Hello, My name's Daniel.",
+            "Hello, My name is Daniel.",
+            "Hi. I'm Daniel.",
+            "Hi. I am Daniel.",
+            "Hi. My name's Daniel.",
+            "Hi. My name is Daniel.",
+            "Hello. I'm Daniel.",
+            "Hello. I am Daniel.",
+            "Hello. My name's Daniel.",
+            "Hello. My name is Daniel."
+          ],
+          "production": {
+            "version": "typed-goal-1",
+            "kind": "turn",
+            "goal": "give_name"
+          }
+        }
+      },
+      "feedback": {
+        "correct": "You introduced yourself to Maya.",
+        "incorrect": "Introduce yourself as Daniel, not as Maya.",
+        "remediation": "Use I'm or My name is with your character's name.",
+        "reveal": "I'm Daniel."
+      },
+      "learning": {
+        "knowledge_refs": [
+          {
+            "knowledge_item_id": "15a2ea34-974c-5199-b7c1-160bda9f0265",
+            "stable_code": "E-A1-M01-L04-K-ROLE-NAME",
+            "role": "practice"
+          }
+        ],
+        "outcome_refs": [
+          {
+            "outcome_id": "450bc7a0-5ad5-542e-810d-698f53ce0fc2",
+            "stable_code": "E-A1-M01-L04-OUTCOME"
+          }
+        ],
+        "evidence_map": [
+          {
+            "skill": "writing",
+            "facet": "production",
+            "weight": 1
+          }
+        ],
+        "difficulty": 0.15
+      },
+      "runtime": {
+        "completion_policy": "correct_or_reveal_v1",
+        "evaluator_version": "typed-goal-1",
+        "presentation_seed": "032bc564-96e8-53cd-9cca-99d33e8d02fb",
+        "presentation_order": [],
+        "max_retries": 3,
+        "auto_advance_allowed": false
+      }
+    },
+    {
+      "schema_version": "1.8",
+      "id": "9ec9fe2d-9a1d-53c1-9f59-87e8afc46773",
+      "stable_code": "E-A1-M01-L04-ROLE-FROM",
+      "type": "role_play",
+      "language": "en",
+      "variety": "en-GB",
+      "cefr": "A1",
+      "content_version_id": "f5f8bdc5-b29e-800d-a84f-cfea585fe8f3",
+      "presentation": {
+        "instruction_key": "P6_ROLE_PLAY",
+        "prompt": "Say you are from the UK.",
+        "media_refs": [
+          {
+            "asset_id": "f2586133-ec08-5264-a535-18cdc219e6b6",
+            "asset_version": 2,
+            "asset_stable_code": "AUD_ENG_M01_DIALOGUES_L04_FIRST_CONTACT_TURN_03",
+            "role": "audio_0"
+          },
+          {
+            "asset_id": "5cbb7f49-7d79-541a-a2a7-cb87dd255e0c",
+            "asset_version": 2,
+            "asset_stable_code": "AUD_ENG_M01_DIALOGUES_L04_FIRST_CONTACT_TURN_03_SLOW",
+            "role": "audio_1"
+          },
+          {
+            "asset_id": "84621e38-8b2a-5b9a-931a-a8a428108603",
+            "asset_version": 2,
+            "asset_stable_code": "AV_ENG_MAYA_01",
+            "role": "avatar_2"
+          }
+        ],
+        "accessibility": {
+          "keyboard_action": "Use Tab to move, Space to choose and Enter on the submit button.",
+          "feedback_live_region": true
+        },
+        "stimulus": "Maya: I'm from Ukraine. Where are you from?"
+      },
+      "response": {
+        "kind": "text",
+        "answer_policy": {
+          "id": "E-A1-M01-L04-ROLE-FROM-ANSWER",
+          "version": "1.1.0",
+          "mode": "text",
+          "normalization": {
+            "unicode": "NFC",
+            "locale": "en-GB",
+            "case_sensitive": false,
+            "collapse_whitespace": true,
+            "punctuation_sensitive": false,
+            "apostrophe_equivalent": true,
+            "diacritics_sensitive": true
+          },
+          "accepted_text": [
+            "I'm from the UK.",
+            "I am from the UK."
+          ],
+          "production": {
+            "version": "typed-goal-1",
+            "kind": "turn",
+            "goal": "give_origin"
+          }
+        }
+      },
+      "feedback": {
+        "correct": "You used from and the UK together.",
+        "incorrect": "Use the before UK, even after from.",
+        "remediation": "Put from after I'm or I am, then use the country with its article.",
+        "reveal": "I'm from the UK."
+      },
+      "learning": {
+        "knowledge_refs": [
+          {
+            "knowledge_item_id": "a73da99c-4377-5a3b-aee2-c30c7c2bd514",
+            "stable_code": "E-A1-M01-L04-K-ROLE-FROM",
+            "role": "practice"
+          }
+        ],
+        "outcome_refs": [
+          {
+            "outcome_id": "450bc7a0-5ad5-542e-810d-698f53ce0fc2",
+            "stable_code": "E-A1-M01-L04-OUTCOME"
+          }
+        ],
+        "evidence_map": [
+          {
+            "skill": "writing",
+            "facet": "production",
+            "weight": 1
+          }
+        ],
+        "difficulty": 0.15
+      },
+      "runtime": {
+        "completion_policy": "correct_or_reveal_v1",
+        "evaluator_version": "typed-goal-1",
+        "presentation_seed": "9ec9fe2d-9a1d-53c1-9f59-87e8afc46773",
+        "presentation_order": [],
+        "max_retries": 3,
+        "auto_advance_allowed": false
+      }
+    },
+    {
+      "schema_version": "1.8",
+      "id": "70c195cb-e679-5bc5-9732-6b881f16484b",
+      "stable_code": "E-A1-M01-L04-ROLE-CLOSE",
+      "type": "role_play",
+      "language": "en",
+      "variety": "en-GB",
+      "cefr": "A1",
+      "content_version_id": "f5f8bdc5-b29e-800d-a84f-cfea585fe8f3",
+      "presentation": {
+        "instruction_key": "P6_ROLE_PLAY",
+        "prompt": "Reply with the same greeting and add too.",
+        "media_refs": [
+          {
+            "asset_id": "c865fd43-ff94-5d8e-8ab0-02aa66b987f2",
+            "asset_version": 2,
+            "asset_stable_code": "AUD_ENG_M01_WORDS_NICE_MEET",
+            "role": "audio_0"
+          },
+          {
+            "asset_id": "2e60b4d1-2374-5bc2-be6e-0384d8fa15ff",
+            "asset_version": 2,
+            "asset_stable_code": "AUD_ENG_M01_WORDS_NICE_MEET_SLOW",
+            "role": "audio_1"
+          },
+          {
+            "asset_id": "84621e38-8b2a-5b9a-931a-a8a428108603",
+            "asset_version": 2,
+            "asset_stable_code": "AV_ENG_MAYA_01",
+            "role": "avatar_2"
+          }
+        ],
+        "accessibility": {
+          "keyboard_action": "Use Tab to move, Space to choose and Enter on the submit button.",
+          "feedback_live_region": true
+        },
+        "stimulus": "Maya: Nice to meet you."
+      },
+      "response": {
+        "kind": "text",
+        "answer_policy": {
+          "id": "E-A1-M01-L04-ROLE-CLOSE-ANSWER",
+          "version": "1.1.0",
+          "mode": "text",
+          "normalization": {
+            "unicode": "NFC",
+            "locale": "en-GB",
+            "case_sensitive": false,
+            "collapse_whitespace": true,
+            "punctuation_sensitive": false,
+            "apostrophe_equivalent": true,
+            "diacritics_sensitive": true
+          },
+          "accepted_text": [
+            "Nice to meet you too.",
+            "Nice to meet you, too."
+          ],
+          "production": {
+            "version": "typed-goal-1",
+            "kind": "turn",
+            "goal": "return_close"
+          }
+        }
+      },
+      "feedback": {
+        "correct": "You returned the greeting with too.",
+        "incorrect": "Repeat Maya's greeting and add too at the end.",
+        "remediation": "Use too to show you feel the same way.",
+        "reveal": "Nice to meet you too."
+      },
+      "learning": {
+        "knowledge_refs": [
+          {
+            "knowledge_item_id": "b8ca3b5a-ce11-5f63-b47f-443e41f723ff",
+            "stable_code": "E-A1-M01-L04-K-ROLE-CLOSE",
+            "role": "practice"
+          }
+        ],
+        "outcome_refs": [
+          {
+            "outcome_id": "450bc7a0-5ad5-542e-810d-698f53ce0fc2",
+            "stable_code": "E-A1-M01-L04-OUTCOME"
+          }
+        ],
+        "evidence_map": [
+          {
+            "skill": "writing",
+            "facet": "production",
+            "weight": 1
+          }
+        ],
+        "difficulty": 0.15
+      },
+      "runtime": {
+        "completion_policy": "correct_or_reveal_v1",
+        "evaluator_version": "typed-goal-1",
+        "presentation_seed": "70c195cb-e679-5bc5-9732-6b881f16484b",
+        "presentation_order": [],
+        "max_retries": 3,
+        "auto_advance_allowed": false
+      }
+    },
+    {
+      "schema_version": "1.8",
+      "id": "d10b6b4c-b66e-58c8-934e-f2d48c90639d",
+      "stable_code": "E-A1-M01-L04-CARD-NAME",
+      "type": "writing",
+      "language": "en",
+      "variety": "en-GB",
+      "cefr": "A1",
+      "content_version_id": "f5f8bdc5-b29e-800d-a84f-cfea585fe8f3",
+      "presentation": {
+        "instruction_key": "P6_WRITING",
+        "prompt": "Complete the sample profile: name.",
+        "media_refs": [],
+        "accessibility": {
+          "keyboard_action": "Use Tab to move, Space to choose and Enter on the submit button.",
+          "feedback_live_region": true
+        },
+        "stimulus": "I'm Daniel. I'm from the UK. I live in London."
+      },
+      "response": {
+        "kind": "text",
+        "answer_policy": {
+          "id": "E-A1-M01-L04-CARD-NAME-ANSWER",
+          "version": "1.0.0",
+          "mode": "text",
+          "normalization": {
+            "unicode": "NFC",
+            "locale": "en-GB",
+            "case_sensitive": false,
+            "collapse_whitespace": true,
+            "punctuation_sensitive": false,
+            "apostrophe_equivalent": true,
+            "diacritics_sensitive": true
+          },
+          "accepted_text": [
+            "Daniel"
+          ]
+        }
+      },
+      "feedback": {
+        "correct": "Correct.",
+        "incorrect": "Use the fictional details on the card.",
+        "remediation": "Use the fictional details on the card.",
+        "reveal": "Daniel"
+      },
+      "learning": {
+        "knowledge_refs": [
+          {
+            "knowledge_item_id": "71d0d0b8-61a6-5df0-a191-dad421902b32",
+            "stable_code": "E-A1-M01-L04-K-CARD-NAME",
+            "role": "practice"
+          }
+        ],
+        "outcome_refs": [
+          {
+            "outcome_id": "450bc7a0-5ad5-542e-810d-698f53ce0fc2",
+            "stable_code": "E-A1-M01-L04-OUTCOME"
+          }
+        ],
+        "evidence_map": [
+          {
+            "skill": "writing",
+            "facet": "context_use",
+            "weight": 1
+          }
+        ],
+        "difficulty": 0.15
+      },
+      "runtime": {
+        "completion_policy": "correct_or_reveal_v1",
+        "evaluator_version": "deterministic-1.0.0",
+        "presentation_seed": "d10b6b4c-b66e-58c8-934e-f2d48c90639d",
+        "presentation_order": [],
+        "max_retries": 3,
+        "auto_advance_allowed": false
+      }
+    },
+    {
+      "schema_version": "1.8",
+      "id": "89365442-9479-526c-9a9a-019d9b1e4f9c",
+      "stable_code": "E-A1-M01-L04-CARD-COUNTRY",
+      "type": "writing",
+      "language": "en",
+      "variety": "en-GB",
+      "cefr": "A1",
+      "content_version_id": "f5f8bdc5-b29e-800d-a84f-cfea585fe8f3",
+      "presentation": {
+        "instruction_key": "P6_WRITING",
+        "prompt": "Complete the sample profile: country.",
+        "media_refs": [],
+        "accessibility": {
+          "keyboard_action": "Use Tab to move, Space to choose and Enter on the submit button.",
+          "feedback_live_region": true
+        },
+        "stimulus": "I'm Daniel. I'm from the UK. I live in London."
+      },
+      "response": {
+        "kind": "text",
+        "answer_policy": {
+          "id": "E-A1-M01-L04-CARD-COUNTRY-ANSWER",
+          "version": "1.0.0",
+          "mode": "text",
+          "normalization": {
+            "unicode": "NFC",
+            "locale": "en-GB",
+            "case_sensitive": false,
+            "collapse_whitespace": true,
+            "punctuation_sensitive": false,
+            "apostrophe_equivalent": true,
+            "diacritics_sensitive": true
+          },
+          "accepted_text": [
+            "the UK",
+            "UK"
+          ]
+        }
+      },
+      "feedback": {
+        "correct": "Correct.",
+        "incorrect": "Use the fictional details on the card.",
+        "remediation": "Use the fictional details on the card.",
+        "reveal": "the UK"
+      },
+      "learning": {
+        "knowledge_refs": [
+          {
+            "knowledge_item_id": "efdadb32-ab10-54e4-81e5-64c05ec4479c",
+            "stable_code": "E-A1-M01-L04-K-CARD-COUNTRY",
+            "role": "practice"
+          }
+        ],
+        "outcome_refs": [
+          {
+            "outcome_id": "450bc7a0-5ad5-542e-810d-698f53ce0fc2",
+            "stable_code": "E-A1-M01-L04-OUTCOME"
+          }
+        ],
+        "evidence_map": [
+          {
+            "skill": "writing",
+            "facet": "context_use",
+            "weight": 1
+          }
+        ],
+        "difficulty": 0.15
+      },
+      "runtime": {
+        "completion_policy": "correct_or_reveal_v1",
+        "evaluator_version": "deterministic-1.0.0",
+        "presentation_seed": "89365442-9479-526c-9a9a-019d9b1e4f9c",
+        "presentation_order": [],
+        "max_retries": 3,
+        "auto_advance_allowed": false
+      }
+    },
+    {
+      "schema_version": "1.8",
+      "id": "21e31d4e-de40-5af8-8573-8023ce662cb6",
+      "stable_code": "E-A1-M01-L04-CARD-CITY",
+      "type": "writing",
+      "language": "en",
+      "variety": "en-GB",
+      "cefr": "A1",
+      "content_version_id": "f5f8bdc5-b29e-800d-a84f-cfea585fe8f3",
+      "presentation": {
+        "instruction_key": "P6_WRITING",
+        "prompt": "Complete the sample profile: city.",
+        "media_refs": [],
+        "accessibility": {
+          "keyboard_action": "Use Tab to move, Space to choose and Enter on the submit button.",
+          "feedback_live_region": true
+        },
+        "stimulus": "I'm Daniel. I'm from the UK. I live in London."
+      },
+      "response": {
+        "kind": "text",
+        "answer_policy": {
+          "id": "E-A1-M01-L04-CARD-CITY-ANSWER",
+          "version": "1.0.0",
+          "mode": "text",
+          "normalization": {
+            "unicode": "NFC",
+            "locale": "en-GB",
+            "case_sensitive": false,
+            "collapse_whitespace": true,
+            "punctuation_sensitive": false,
+            "apostrophe_equivalent": true,
+            "diacritics_sensitive": true
+          },
+          "accepted_text": [
+            "London"
+          ]
+        }
+      },
+      "feedback": {
+        "correct": "Correct.",
+        "incorrect": "Use the fictional details on the card.",
+        "remediation": "Use the fictional details on the card.",
+        "reveal": "London"
+      },
+      "learning": {
+        "knowledge_refs": [
+          {
+            "knowledge_item_id": "513d39c8-30fd-5166-93d9-6d8d3c205961",
+            "stable_code": "E-A1-M01-L04-K-CARD-CITY",
+            "role": "practice"
+          }
+        ],
+        "outcome_refs": [
+          {
+            "outcome_id": "450bc7a0-5ad5-542e-810d-698f53ce0fc2",
+            "stable_code": "E-A1-M01-L04-OUTCOME"
+          }
+        ],
+        "evidence_map": [
+          {
+            "skill": "writing",
+            "facet": "context_use",
+            "weight": 1
+          }
+        ],
+        "difficulty": 0.15
+      },
+      "runtime": {
+        "completion_policy": "correct_or_reveal_v1",
+        "evaluator_version": "deterministic-1.0.0",
+        "presentation_seed": "21e31d4e-de40-5af8-8573-8023ce662cb6",
+        "presentation_order": [],
+        "max_retries": 3,
+        "auto_advance_allowed": false
+      }
+    },
+    {
+      "schema_version": "1.8",
+      "id": "5a893a3b-53d1-5c5a-b692-1faec8486349",
+      "stable_code": "E-A1-M01-L04-READ",
+      "type": "reading",
+      "language": "en",
+      "variety": "en-GB",
+      "cefr": "A1",
+      "content_version_id": "f5f8bdc5-b29e-800d-a84f-cfea585fe8f3",
+      "presentation": {
+        "instruction_key": "P6_READING",
+        "prompt": "Is Daniel from Ukraine?",
+        "media_refs": [],
+        "accessibility": {
+          "keyboard_action": "Use Tab to move, Space to choose and Enter on the submit button.",
+          "feedback_live_region": true
+        },
+        "stimulus": "Daniel · the UK · London · student",
+        "options": [
+          {
+            "id": "O0",
+            "label": "Yes"
+          },
+          {
+            "id": "O1",
+            "label": "No"
+          }
+        ]
+      },
+      "response": {
+        "kind": "single",
+        "answer_policy": {
+          "id": "E-A1-M01-L04-READ-ANSWER",
+          "version": "1.0.0",
+          "mode": "single",
+          "normalization": {
+            "unicode": "NFC",
+            "locale": "en-GB",
+            "case_sensitive": false,
+            "collapse_whitespace": true,
+            "punctuation_sensitive": false,
+            "apostrophe_equivalent": true,
+            "diacritics_sensitive": true
+          },
+          "accepted_option_ids": [
+            "O1"
+          ]
+        }
+      },
+      "feedback": {
+        "correct": "Correct.",
+        "incorrect": "Find the country on the profile.",
+        "remediation": "Find the country on the profile.",
+        "reveal": "No"
+      },
+      "learning": {
+        "knowledge_refs": [
+          {
+            "knowledge_item_id": "69636f4d-1bc8-5227-86a2-1308e29a2901",
+            "stable_code": "E-A1-M01-L04-K-READ",
+            "role": "practice"
+          }
+        ],
+        "outcome_refs": [
+          {
+            "outcome_id": "450bc7a0-5ad5-542e-810d-698f53ce0fc2",
+            "stable_code": "E-A1-M01-L04-OUTCOME"
+          }
+        ],
+        "evidence_map": [
+          {
+            "skill": "vocabulary",
+            "facet": "meaning",
+            "weight": 1
+          },
+          {
+            "skill": "vocabulary",
+            "facet": "context_use",
+            "weight": 1
+          }
+        ],
+        "difficulty": 0.15
+      },
+      "runtime": {
+        "completion_policy": "correct_or_reveal_v1",
+        "evaluator_version": "deterministic-1.0.0",
+        "presentation_seed": "5a893a3b-53d1-5c5a-b692-1faec8486349",
+        "presentation_order": [
+          "O0",
+          "O1"
+        ],
+        "max_retries": 3,
+        "auto_advance_allowed": false
+      }
+    },
+    {
+      "schema_version": "1.8",
+      "id": "b6cdffab-d8c5-58aa-a10c-403ce54cccc8",
+      "stable_code": "E-A1-M01-L04-READ-CITY",
+      "type": "reading",
+      "language": "en",
+      "variety": "en-GB",
+      "cefr": "A1",
+      "content_version_id": "f5f8bdc5-b29e-800d-a84f-cfea585fe8f3",
+      "presentation": {
+        "instruction_key": "P6_READING",
+        "prompt": "Which city does Daniel live in?",
+        "media_refs": [],
+        "accessibility": {
+          "keyboard_action": "Use Tab to move, Space to choose and Enter on the submit button.",
+          "feedback_live_region": true
+        },
+        "stimulus": "Daniel · the UK · London · student",
+        "options": [
+          {
+            "id": "O0",
+            "label": "Prague"
+          },
+          {
+            "id": "O1",
+            "label": "London"
+          },
+          {
+            "id": "O2",
+            "label": "Kyiv"
+          }
+        ]
+      },
+      "response": {
+        "kind": "single",
+        "answer_policy": {
+          "id": "E-A1-M01-L04-READ-CITY-ANSWER",
+          "version": "1.0.0",
+          "mode": "single",
+          "normalization": {
+            "unicode": "NFC",
+            "locale": "en-GB",
+            "case_sensitive": false,
+            "collapse_whitespace": true,
+            "punctuation_sensitive": false,
+            "apostrophe_equivalent": true,
+            "diacritics_sensitive": true
+          },
+          "accepted_option_ids": [
+            "O1"
+          ]
+        }
+      },
+      "feedback": {
+        "correct": "London is the city. The UK is the country.",
+        "incorrect": "Look for the city between the country and the role.",
+        "remediation": "Find the city in the profile.",
+        "reveal": "London"
+      },
+      "learning": {
+        "knowledge_refs": [
+          {
+            "knowledge_item_id": "3c14d321-b3da-59f4-89d5-727f9b3f6fd7",
+            "stable_code": "E-A1-M01-L04-K-READ-CITY",
+            "role": "practice"
+          }
+        ],
+        "outcome_refs": [
+          {
+            "outcome_id": "450bc7a0-5ad5-542e-810d-698f53ce0fc2",
+            "stable_code": "E-A1-M01-L04-OUTCOME"
+          }
+        ],
+        "evidence_map": [
+          {
+            "skill": "vocabulary",
+            "facet": "meaning",
+            "weight": 1
+          }
+        ],
+        "difficulty": 0.15
+      },
+      "runtime": {
+        "completion_policy": "correct_or_reveal_v1",
+        "evaluator_version": "deterministic-1.0.0",
+        "presentation_seed": "b6cdffab-d8c5-58aa-a10c-403ce54cccc8",
+        "presentation_order": [
+          "O0",
+          "O1",
+          "O2"
+        ],
+        "max_retries": 3,
+        "auto_advance_allowed": false
+      }
+    },
+    {
+      "schema_version": "1.8",
+      "id": "67b99783-04ce-5fdd-be9d-59c6f31da192",
+      "stable_code": "E-A1-M01-L04-PROFILE",
+      "type": "writing",
+      "language": "en",
+      "variety": "en-GB",
+      "cefr": "A1",
+      "content_version_id": "f5f8bdc5-b29e-800d-a84f-cfea585fe8f3",
+      "presentation": {
+        "instruction_key": "P6_WRITING",
+        "prompt": "Introduce Maya in the first person. Write three sentences in order: name, country and role. You may add Nice to meet you as a fourth sentence.",
+        "media_refs": [],
+        "accessibility": {
+          "keyboard_action": "Use Tab to move, Space to choose and Enter on the submit button.",
+          "feedback_live_region": true
+        },
+        "stimulus": "Sample details: Maya · Ukraine · student"
+      },
+      "response": {
+        "kind": "text",
+        "answer_policy": {
+          "id": "E-A1-M01-L04-PROFILE-ANSWER",
+          "version": "1.1.0",
+          "mode": "text",
+          "normalization": {
+            "unicode": "NFC",
+            "locale": "en-GB",
+            "case_sensitive": false,
+            "collapse_whitespace": true,
+            "punctuation_sensitive": false,
+            "apostrophe_equivalent": true,
+            "diacritics_sensitive": true
+          },
+          "accepted_text": [
+            "I'm Maya. I'm from Ukraine. I'm a student.",
+            "I'm Maya. I'm from Ukraine. I am a student.",
+            "I'm Maya. I am from Ukraine. I'm a student.",
+            "I'm Maya. I am from Ukraine. I am a student.",
+            "I am Maya. I'm from Ukraine. I'm a student.",
+            "I am Maya. I'm from Ukraine. I am a student.",
+            "I am Maya. I am from Ukraine. I'm a student.",
+            "I am Maya. I am from Ukraine. I am a student.",
+            "My name is Maya. I'm from Ukraine. I'm a student.",
+            "My name is Maya. I'm from Ukraine. I am a student.",
+            "My name is Maya. I am from Ukraine. I'm a student.",
+            "My name is Maya. I am from Ukraine. I am a student.",
+            "My name's Maya. I'm from Ukraine. I'm a student.",
+            "My name's Maya. I'm from Ukraine. I am a student.",
+            "My name's Maya. I am from Ukraine. I'm a student.",
+            "My name's Maya. I am from Ukraine. I am a student.",
+            "I'm Maya. I'm from Ukraine. I'm a student. Nice to meet you.",
+            "I'm Maya. I'm from Ukraine. I am a student. Nice to meet you.",
+            "I'm Maya. I am from Ukraine. I'm a student. Nice to meet you.",
+            "I'm Maya. I am from Ukraine. I am a student. Nice to meet you.",
+            "I am Maya. I'm from Ukraine. I'm a student. Nice to meet you.",
+            "I am Maya. I'm from Ukraine. I am a student. Nice to meet you.",
+            "I am Maya. I am from Ukraine. I'm a student. Nice to meet you.",
+            "I am Maya. I am from Ukraine. I am a student. Nice to meet you.",
+            "My name is Maya. I'm from Ukraine. I'm a student. Nice to meet you.",
+            "My name is Maya. I'm from Ukraine. I am a student. Nice to meet you.",
+            "My name is Maya. I am from Ukraine. I'm a student. Nice to meet you.",
+            "My name is Maya. I am from Ukraine. I am a student. Nice to meet you.",
+            "My name's Maya. I'm from Ukraine. I'm a student. Nice to meet you.",
+            "My name's Maya. I'm from Ukraine. I am a student. Nice to meet you.",
+            "My name's Maya. I am from Ukraine. I'm a student. Nice to meet you.",
+            "My name's Maya. I am from Ukraine. I am a student. Nice to meet you."
+          ],
+          "production": {
+            "version": "typed-goal-1",
+            "kind": "paragraph",
+            "goal": "introduce_self",
+            "minimum": 3,
+            "cues": [
+              "Sentence 1. Give Maya's name. End the sentence with a full stop before giving the country.",
+              "Sentence 2. Say where you are from. Use from before Ukraine.",
+              "Sentence 3. Say what you do. Remember a before student.",
+              "Sentence 4 is optional. Close with Nice to meet you or stop after your role."
+            ]
+          }
+        }
+      },
+      "feedback": {
+        "correct": "Your introduction gives your name, country and role.",
+        "incorrect": "Write three short sentences in order. You may add a fourth sentence to say Nice to meet you.",
+        "remediation": "Give one detail per sentence. Separate the sentences with a full stop and a space.",
+        "reveal": "I'm Maya. I'm from Ukraine. I'm a student."
+      },
+      "learning": {
+        "knowledge_refs": [
+          {
+            "knowledge_item_id": "44470d93-7fcc-5703-aba8-d66a036a2852",
+            "stable_code": "E-A1-M01-L04-K-PROFILE",
+            "role": "practice"
+          }
+        ],
+        "outcome_refs": [
+          {
+            "outcome_id": "450bc7a0-5ad5-542e-810d-698f53ce0fc2",
+            "stable_code": "E-A1-M01-L04-OUTCOME"
+          }
+        ],
+        "evidence_map": [
+          {
+            "skill": "writing",
+            "facet": "production",
+            "weight": 1
+          }
+        ],
+        "difficulty": 0.15
+      },
+      "runtime": {
+        "completion_policy": "correct_or_reveal_v1",
+        "evaluator_version": "typed-goal-1",
+        "presentation_seed": "67b99783-04ce-5fdd-be9d-59c6f31da192",
+        "presentation_order": [],
+        "max_retries": 3,
+        "auto_advance_allowed": false
+      }
+    },
+    {
+      "schema_version": "1.8",
+      "id": "940cc7f2-1acb-58ae-836c-2ffb99fb51a1",
+      "stable_code": "E-A1-M01-L04-STRATEGY",
+      "type": "sentence_intro",
+      "language": "en",
+      "variety": "en-GB",
+      "cefr": "A1",
+      "content_version_id": "f5f8bdc5-b29e-800d-a84f-cfea585fe8f3",
+      "presentation": {
+        "instruction_key": "P6_SENTENCE_INTRO",
+        "prompt": "When you miss a word",
+        "media_refs": [],
+        "accessibility": {
+          "keyboard_action": "Use Tab to move, Space to choose and Enter on the submit button.",
+          "feedback_live_region": true
+        },
+        "stimulus": "Keep your introduction short. If you miss a name, ask “Can you repeat, please?”"
+      },
+      "response": {
+        "kind": "none",
+        "answer_policy": {
+          "id": "E-A1-M01-L04-STRATEGY-ANSWER",
+          "version": "1.0.0",
+          "mode": "exposure",
+          "normalization": {
+            "unicode": "NFC",
+            "locale": "en-GB",
+            "case_sensitive": false,
+            "collapse_whitespace": true,
+            "punctuation_sensitive": false,
+            "apostrophe_equivalent": true,
+            "diacritics_sensitive": true
+          }
+        }
+      },
+      "feedback": {
+        "correct": "Correct.",
+        "incorrect": "Try once more.",
+        "remediation": "Look at the example again.",
+        "reveal": "Keep your introduction short. If you miss a name, ask “Can you repeat, please?”"
+      },
+      "learning": {
+        "knowledge_refs": [],
+        "outcome_refs": [
+          {
+            "outcome_id": "450bc7a0-5ad5-542e-810d-698f53ce0fc2",
+            "stable_code": "E-A1-M01-L04-OUTCOME"
+          }
+        ],
+        "evidence_map": [],
+        "difficulty": 0.15
+      },
+      "runtime": {
+        "completion_policy": "exposure_v1",
+        "evaluator_version": "deterministic-1.0.0",
+        "presentation_seed": "940cc7f2-1acb-58ae-836c-2ffb99fb51a1",
+        "presentation_order": [],
+        "max_retries": 3,
+        "auto_advance_allowed": false
+      }
+    }
+  ],
+  "media_pins": [
+    {
+      "asset_id": "04d258c0-1623-58cb-9d9b-dfeccc602e49",
+      "stable_code": "AUD_ENG_M01_DIALOGUES_L04_FIRST_CONTACT",
+      "asset_version": 2,
+      "checksum": "969182c7623de9b7951f253b1aaa690064fc8904423a4b8141497abd57e52724",
+      "byte_length": 562754,
+      "kind": "audio",
+      "scope": {
+        "language": "en",
+        "variety": "en-GB"
+      },
+      "decorative": false
+    },
+    {
+      "asset_id": "0d68b714-696c-561b-a644-e7fe006d1c2f",
+      "stable_code": "AUD_ENG_M01_DIALOGUES_L04_FIRST_CONTACT_SLOW",
+      "asset_version": 2,
+      "checksum": "e74b93de47fbdce126e340de91844021f371bd3a78a40ad73ffdcc64eec86aa0",
+      "byte_length": 698626,
+      "kind": "audio",
+      "scope": {
+        "language": "en",
+        "variety": "en-GB"
+      },
+      "decorative": false
+    },
+    {
+      "asset_id": "84621e38-8b2a-5b9a-931a-a8a428108603",
+      "stable_code": "AV_ENG_MAYA_01",
+      "asset_version": 2,
+      "checksum": "61aea745e7c9849bb084929945844c64aa84d690c1a6f9ba3e7b8800cd501a2b",
+      "byte_length": 1226,
+      "kind": "avatar",
+      "scope": {
+        "language": "en",
+        "variety": "common"
+      },
+      "decorative": false
+    },
+    {
+      "asset_id": "623db132-8f9b-5cfd-af48-63b723c57bee",
+      "stable_code": "AV_ENG_DANIEL_01",
+      "asset_version": 2,
+      "checksum": "8a33e6c8834c4c6da60b9e321066ce665e22ee3160a2a2166f10a7708844a894",
+      "byte_length": 1163,
+      "kind": "avatar",
+      "scope": {
+        "language": "en",
+        "variety": "common"
+      },
+      "decorative": false
+    },
+    {
+      "asset_id": "c865fd43-ff94-5d8e-8ab0-02aa66b987f2",
+      "stable_code": "AUD_ENG_M01_WORDS_NICE_MEET",
+      "asset_version": 2,
+      "checksum": "e77e0bddb956f6ba3b9f1a9908fb165d460f3a8d9cd22cdb3473236bde2a4eb9",
+      "byte_length": 45184,
+      "kind": "audio",
+      "scope": {
+        "language": "en",
+        "variety": "en-GB"
+      },
+      "decorative": false
+    },
+    {
+      "asset_id": "2e60b4d1-2374-5bc2-be6e-0384d8fa15ff",
+      "stable_code": "AUD_ENG_M01_WORDS_NICE_MEET_SLOW",
+      "asset_version": 2,
+      "checksum": "b4d13a7e2453ec557894b04f73dc93c22ef45c781cb7e87326804cd26c521647",
+      "byte_length": 55790,
+      "kind": "audio",
+      "scope": {
+        "language": "en",
+        "variety": "en-GB"
+      },
+      "decorative": false
+    },
+    {
+      "asset_id": "d094cfb4-45de-597f-b66e-7e53dcd3b322",
+      "stable_code": "AUD_ENG_M01_WORDS_NICE_MEET_TOO",
+      "asset_version": 2,
+      "checksum": "6fceba3bf2fb8fa18e929aab5386d6902b39ac0104b19ef26fa2f8e71aa1b1d4",
+      "byte_length": 59116,
+      "kind": "audio",
+      "scope": {
+        "language": "en",
+        "variety": "en-GB"
+      },
+      "decorative": false
+    },
+    {
+      "asset_id": "a5fa3fd7-77f4-5f15-8776-23bd5e1b2305",
+      "stable_code": "AUD_ENG_M01_WORDS_NICE_MEET_TOO_SLOW",
+      "asset_version": 2,
+      "checksum": "8d71c60cc4969512fefc9c4df425318961b869e06a4c0c6c78133f1b1449188f",
+      "byte_length": 73392,
+      "kind": "audio",
+      "scope": {
+        "language": "en",
+        "variety": "en-GB"
+      },
+      "decorative": false
+    },
+    {
+      "asset_id": "e3bb16bb-7a66-5bf3-8ed0-2b47292b1adc",
+      "stable_code": "AUD_ENG_M01_DIALOGUES_L04_FIRST_CONTACT_TURN_01",
+      "asset_version": 2,
+      "checksum": "e77d78dde7a9b9984899ff6892f833c2549978dc01fe507fdf588904a0a17c5c",
+      "byte_length": 60788,
+      "kind": "audio",
+      "scope": {
+        "language": "en",
+        "variety": "en-GB"
+      },
+      "decorative": false
+    },
+    {
+      "asset_id": "128e178e-4578-57d8-bdec-597e0cfe2160",
+      "stable_code": "AUD_ENG_M01_DIALOGUES_L04_FIRST_CONTACT_TURN_01_SLOW",
+      "asset_version": 2,
+      "checksum": "391e038a429e6517474901b72d97a74162b8778a2ab9f218d11eebea0f70f65a",
+      "byte_length": 75152,
+      "kind": "audio",
+      "scope": {
+        "language": "en",
+        "variety": "en-GB"
+      },
+      "decorative": false
+    },
+    {
+      "asset_id": "f2586133-ec08-5264-a535-18cdc219e6b6",
+      "stable_code": "AUD_ENG_M01_DIALOGUES_L04_FIRST_CONTACT_TURN_03",
+      "asset_version": 2,
+      "checksum": "74ad9d4bff1d33e1b357bb9af7b9da945c541e73382f55f701c6a459fcd165bd",
+      "byte_length": 124876,
+      "kind": "audio",
+      "scope": {
+        "language": "en",
+        "variety": "en-GB"
+      },
+      "decorative": false
+    },
+    {
+      "asset_id": "5cbb7f49-7d79-541a-a2a7-cb87dd255e0c",
+      "stable_code": "AUD_ENG_M01_DIALOGUES_L04_FIRST_CONTACT_TURN_03_SLOW",
+      "asset_version": 2,
+      "checksum": "8a7f9a4b86b69d0480259affd0d76b8ce3b420e0fc5b73bcc12c5a17925b6b5b",
+      "byte_length": 155116,
+      "kind": "audio",
+      "scope": {
+        "language": "en",
+        "variety": "en-GB"
+      },
+      "decorative": false
+    }
+  ]
+}

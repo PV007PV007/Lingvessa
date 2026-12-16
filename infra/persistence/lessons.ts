@@ -2,7 +2,10 @@ import { randomUUID } from 'node:crypto';
 import type pg from 'pg';
 import { attemptCommandSchema, exitLessonRunSchema, P3_VERSIONS, semanticAttemptHash, sha256, startLessonRunSchema } from '../../packages/application/src/lesson.js';
 import type { AttemptCommand, ExitLessonRun, StartLessonRun } from '../../packages/application/src/lesson.js';
-import { learnerManifest } from '../../packages/activity-schemas/src/learner.js';
+import { transcriptAccess } from './transcripts.js';
+import { readDialogue } from './dialogue.js';
+import type { Dialogue } from '../../packages/activity-schemas/src/learner.js';
+import { learnerManifest, assignedLessonsSchema } from '../../packages/activity-schemas/src/learner.js';
 import type { LearnerManifest } from '../../packages/activity-schemas/src/learner.js';
 import { lessonManifestSchema } from '../../packages/activity-schemas/src/lesson.js';
 import type { ActivityContract, LessonManifest } from '../../packages/activity-schemas/src/lesson.js';
@@ -37,15 +40,17 @@ export type RunView = {
   unresolved_count: number;
   retry_available: boolean;
   manifest: LearnerManifest;
+  dialogue?: Dialogue;
 };
 
 export type AttemptView = {
   attempt_id: string;
   outcome: 'correct' | 'incorrect' | 'assisted' | 'accepted';
   feedback: string;
+  feedback_code?: 'target_form_needed';
   evaluator_version: string;
   answer_policy_version: string;
-  run: Omit<RunView, 'manifest' | 'language_profile_id' | 'language_id' | 'publication_id' | 'lesson_id' | 'content_version_id' | 'client_sequence'>;
+  run: Omit<RunView, 'manifest' | 'dialogue' | 'language_profile_id' | 'language_id' | 'publication_id' | 'lesson_id' | 'content_version_id' | 'client_sequence'>;
   replayed: boolean;
 };
 
@@ -112,9 +117,29 @@ export class LessonRepository {
       await this.writeOutbox(db, {
         eventType: 'lesson.run.started', aggregateId: id, correlationId: id, causationId: id,
         profileId: input.language_profile_id, languageId: source.language_id,
-        payload: { run_id: id, publication_id: input.publication_id, content_version_id: source.content_version_id, schema_version: '1.7' },
+        payload: { run_id: id, publication_id: input.publication_id, content_version_id: source.content_version_id, schema_version: manifest.schema_version },
       });
       return this.runView(db, (await db.query('SELECT * FROM lesson_runs WHERE id=$1', [id])).rows[0] as RunRow);
+  }
+
+  async assigned(userId:string) {
+    assertUuid(userId);
+    // One latest non-reset assignment per lesson and publication in teaching order.
+    const result=await this.pool.query(`WITH assigned AS (
+      SELECT DISTINCT ON (language_profile_id,publication_id,lesson_id) *
+      FROM lesson_runs WHERE user_id=$1 AND run_kind='lesson' AND superseded_at IS NULL
+      ORDER BY language_profile_id,publication_id,lesson_id,updated_at DESC,id
+    )
+    SELECT r.id,r.language_profile_id,r.publication_id,r.manifest->>'variety' AS variety,
+      v.payload->>'title' AS title,mv.payload->>'title' AS module_title,r.state,r.position,
+      jsonb_array_length(r.manifest->'activities') AS total,l.unit_kind,
+      (SELECT count(*)::int FROM lesson_run_items i WHERE i.lesson_run_id=r.id AND i.needs_remediation) AS unresolved
+    FROM assigned r JOIN lessons l ON l.id=r.lesson_id
+    JOIN content_versions v ON v.id=r.content_version_id
+    JOIN publication_entries pe ON pe.publication_id=r.publication_id AND pe.entity_id=l.module_id
+    JOIN content_versions mv ON mv.id=pe.content_version_id
+    ORDER BY r.language_profile_id,r.publication_id,l.module_id,l.position,r.id`,[userId]);
+    return assignedLessonsSchema.parse(result.rows);
   }
 
   async list(userId: string, profileId: string): Promise<RunView[]> {
@@ -125,12 +150,17 @@ export class LessonRepository {
     });
   }
 
-  async get(userId: string, runId: string): Promise<RunView> {
+  async get(userId: string, runId: string, includeDialogue=false): Promise<RunView> {
     assertUuid(userId); assertUuid(runId);
     return transaction(this.pool, async (db) => {
       const row = (await db.query('SELECT * FROM lesson_runs WHERE id=$1 AND user_id=$2', [runId, userId])).rows[0] as RunRow | undefined;
       if (!row) throw new ContractError('NOT_FOUND', 'Lesson run not found');
-      return this.runView(db, row);
+      const view=await this.runView(db,row);
+      if(includeDialogue){
+        const dialogue=await readDialogue(db,row);
+        if(dialogue)view.dialogue=dialogue;
+      }
+      return view;
     });
   }
 
@@ -171,15 +201,17 @@ export class LessonRepository {
       const outcome = command.intent === 'reveal' || (item.revealed && evaluation.result === 'correct') ? 'assisted' : evaluation.result;
       const feedback = command.intent === 'reveal' ? activity.feedback.reveal : evaluation.feedback;
       const assistance = { hint_count: 0, reveal: command.intent === 'reveal', prior_reveal: Boolean(item.revealed), prior_attempts: Number(item.attempt_count), response_time_ms: Math.max(0,Date.now()-run.updated_at.getTime()),
-        transcript_support: ['listening_gist','listening_detail','dictation'].includes(activity.type) };
+        transcript_support: ['listening_gist','listening_detail','dictation'].includes(activity.type),
+        ...(activity.runtime.transcript_policy ? {transcript_access_before_attempt:
+          (await transcriptAccess(db,userId,runId,run.manifest)).get(activity.id)} : {}) };
       assistance.hint_count=Number(item.hint_count);
       await db.query(`INSERT INTO activity_attempts(user_id,attempt_id,lesson_run_id,language_profile_id,language_id,publication_id,lesson_id,item_id,
         content_version_id,client_sequence,request_hash,response,response_hash,presentation,assistance,intent,outcome,error_category,feedback,
-        content_schema_version,evaluator_version,answer_policy_id,answer_policy_version,mastery_model_version,scheduler_version)
-        VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22,$23,$24,$25)`,
+        content_schema_version,evaluator_version,answer_policy_id,answer_policy_version,mastery_model_version,scheduler_version,feedback_code)
+        VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22,$23,$24,$25,$26)`,
       [userId,command.attempt_id,runId,run.language_profile_id,run.language_id,run.publication_id,run.lesson_id,command.item_id,run.content_version_id,
         command.client_sequence,requestHash,command.response,sha256(command.response),command.presentation,assistance,command.intent,outcome,evaluation.error_category,
-        feedback,P3_VERSIONS.content_schema,evaluation.evaluator_version,evaluation.answer_policy_id,evaluation.answer_policy_version,policy.model_version,policy.scheduler_version]);
+        feedback,activity.schema_version,evaluation.evaluator_version,evaluation.answer_policy_id,evaluation.answer_policy_version,policy.model_version,policy.scheduler_version,evaluation.feedback_code??null]);
       if (fault === 'after_attempt') throw new Error('P3_FAULT_AFTER_ATTEMPT');
       if (outcome !== 'accepted') {
         const mappings = activity.learning.knowledge_refs.flatMap((knowledge) => activity.learning.evidence_map.map((entry) => ({
@@ -192,7 +224,7 @@ export class LessonRepository {
             VALUES((SELECT id FROM activity_attempts WHERE user_id=$1 AND attempt_id=$2),$18,$19,$16,$1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17)`,
           [userId,command.attempt_id,run.language_profile_id,run.language_id,command.item_id,mapping.knowledge_item_id,mapping.skill,mapping.facet,
             resultClass,outcome === 'assisted',mapping.evidence_weight,outcome === 'assisted' ? 0 : mapping.evidence_weight,run.content_version_id,
-            P3_VERSIONS.content_schema,evaluation.evaluator_version,policy.model_version,policy.scheduler_version,
+            activity.schema_version,evaluation.evaluator_version,policy.model_version,policy.scheduler_version,
             outcome === 'assisted' ? 'assisted' : assistance.hint_count>0 ? 'hinted' : Number(item.attempt_count)>0 ? 'retry' : 'independent',activity.learning.difficulty]);
         }
       }
@@ -207,7 +239,7 @@ export class LessonRepository {
         eventType: 'learning.attempt.accepted', aggregateId: command.attempt_id, correlationId: command.attempt_id, causationId: command.attempt_id,
         profileId: run.language_profile_id, languageId: run.language_id,
         payload: { attempt_id: command.attempt_id, run_id: runId, item_id: command.item_id, outcome,
-          content_version_id: run.content_version_id, content_schema_version: P3_VERSIONS.content_schema,
+          content_version_id: run.content_version_id, content_schema_version: activity.schema_version,
           evaluator_version: evaluation.evaluator_version, mastery_model_version: policy.model_version, scheduler_version: policy.scheduler_version },
       });
       if (next.state === 'completed') await this.writeOutbox(db, { eventType: 'lesson.run.completed', aggregateId: runId, correlationId: command.attempt_id, causationId: command.attempt_id,
@@ -246,6 +278,8 @@ export class LessonRepository {
       const run=(await db.query('SELECT * FROM lesson_runs WHERE id=$1 AND user_id=$2 FOR UPDATE',[runId,userId])).rows[0] as RunRow;
       if(run.state==='completed'||run.superseded_at)throw new ContractError('CONFLICT','Run is not active');
       const activity=run.manifest.activities[run.position]!;
+      if (activity.runtime.transcript_policy && (await transcriptAccess(db,userId,runId,run.manifest)).get(activity.id)?.state !== 'available')
+        throw new ContractError('FORBIDDEN','Answer before requesting remediation');
       await db.query('UPDATE lesson_run_items SET hint_count=1 WHERE lesson_run_id=$1 AND item_id=$2',[runId,activity.id]);
       return {hint:activity.feedback.remediation};
     });
@@ -268,6 +302,14 @@ export class LessonRepository {
     if (command.assistance.hint_count !== 0 || command.assistance.reveal !== (command.intent === 'reveal'))
       throw new ContractError('INVALID_INPUT', 'Assistance is server-authoritative in P3');
     if(activity.response.kind==='speech')throw new ContractError('INVALID_INPUT','Speech attempts use the asynchronous speech API');
+    if (activity.runtime.transcript_policy && command.intent === 'submit') {
+      const response = command.response;
+      if ((response.kind === 'text' && !response.text.trim()) ||
+          (response.kind === 'single' && !activity.presentation.options?.some(o=>o.id===response.option_id)) ||
+          (response.kind === 'set' && (new Set(response.option_ids).size!==response.option_ids.length ||
+            response.option_ids.some(id=>!activity.presentation.options?.some(o=>o.id===id)))))
+        throw new ContractError('INVALID_INPUT','A valid answer is required');
+    }
     const exposure = activity.response.answer_policy.mode === 'exposure';
     if (exposure !== (command.intent === 'continue') || (exposure && command.response.kind !== 'none'))
       throw new ContractError('INVALID_INPUT', exposure ? 'Exposure requires continue' : 'Scored activity requires submit or reveal');
@@ -317,12 +359,13 @@ export class LessonRepository {
     const retryAvailable = Boolean(current) && (row.state === 'remediation' || Number(item?.attempt_count ?? 0) <= row.manifest.activities[row.position]!.runtime.max_retries);
     return { id: row.id, language_profile_id: row.language_profile_id, language_id: row.language_id, publication_id: row.publication_id,
       lesson_id: row.lesson_id, content_version_id: row.content_version_id, state: row.state, position: row.position,
-      client_sequence: Number(row.client_sequence), revision: row.revision, current_activity_id: current, unresolved_count: unresolved, retry_available: retryAvailable, manifest: learnerManifest(row.manifest) };
+      client_sequence: Number(row.client_sequence), revision: row.revision, current_activity_id: current, unresolved_count: unresolved, retry_available: retryAvailable, manifest: learnerManifest(row.manifest,await transcriptAccess(db,row.user_id,row.id,row.manifest)) };
   }
 
   private async attemptView(db: pg.PoolClient, attempt: Record<string, unknown>, run: RunRow, replayed: boolean): Promise<AttemptView> {
     const view = await this.runView(db, run);
     return { attempt_id: String(attempt.attempt_id), outcome: attempt.outcome as AttemptView['outcome'], feedback: String(attempt.feedback),
+      ...(attempt.feedback_code === 'target_form_needed' ? {feedback_code:'target_form_needed' as const} : {}),
       evaluator_version: String(attempt.evaluator_version), answer_policy_version: String(attempt.answer_policy_version), replayed,
       run: { id: view.id, state: view.state, position: view.position, revision: view.revision, current_activity_id: view.current_activity_id, unresolved_count: view.unresolved_count, retry_available: view.retry_available } };
   }

@@ -3,6 +3,7 @@ import type pg from 'pg';
 import { ContractError, assertUuid } from '../../packages/domain/src/identity.js';
 import { hashPassword, passwordPolicy, verifyPassword } from '../security/passwords.js';
 import { transaction } from './database.js';
+import { lockLearningProfile } from './learning-lock.js';
 import {takeP5Quota} from './p5-quota.js';
 
 const digest = (value: string) => createHash('sha256').update(value, 'utf8').digest();
@@ -110,9 +111,13 @@ export class IdentityRepository {
   }
   async selectVariety(principal: Principal, profileId: string, variety: string) {
     assertUuid(profileId);
-    const result = await this.pool.query(`UPDATE language_profiles p SET variant_id=v.id FROM variants v WHERE p.id=$1 AND p.user_id=$2
-      AND v.language_id=p.language_id AND v.code=$3 RETURNING p.id`, [profileId, principal.userId, variety]);
-    if (!result.rowCount) throw new ContractError('NOT_FOUND', 'Profile/variety not found');
+    await transaction(this.pool,async db=>{
+      // Serialize against lesson creation. Existing runs retain their pinned variety.
+      await lockLearningProfile(db,principal.userId,profileId);
+      const result = await db.query(`UPDATE language_profiles p SET variant_id=v.id FROM variants v WHERE p.id=$1 AND p.user_id=$2
+        AND v.language_id=p.language_id AND v.code=$3 RETURNING p.id`, [profileId, principal.userId, variety]);
+      if (!result.rowCount) throw new ContractError('NOT_FOUND', 'Profile/variety not found');
+    });
   }
   async consent(principal: Principal, granted: boolean, policyVersion: string) {
     if (!policyVersion.trim()) throw new ContractError('INVALID_INPUT', 'Policy version required');

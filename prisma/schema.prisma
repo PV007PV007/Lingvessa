@@ -645,6 +645,7 @@ model activity_attempts {
   outcome                 String
   error_category          String
   feedback                String
+  feedback_code           String?
   content_schema_version  String
   evaluator_version       String
   answer_policy_id        String

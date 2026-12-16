@@ -106,8 +106,10 @@ export class ContentRepository implements ContentLookup {
     return transaction(this.pool, async (db) => {
       // P2 fixtures are test/preview only. Production workflow and media gates are owned by P8/P13.
       if (input.channel === 'stable') throw new ContractError('FORBIDDEN', 'Stable release requires the later release gates');
+      const schemas = await db.query('SELECT schema_version FROM content_versions WHERE id=ANY($1::uuid[])',[input.versionIds]);
+      const schemaVersion = schemas.rows.some(v=>v.schema_version==='1.8') ? '1.8' : '1.7';
       await db.query(`INSERT INTO publications(id,course_id,language_id,channel,version_code,schema_version,manifest,previous_publication_id,published_by)
-        VALUES($1,$2,$3,$4,$5,'1.7','{}',$6,$7)`, [input.id, input.courseId, input.languageId, input.channel, input.versionCode, input.previousId ?? null, input.actorId]);
+        VALUES($1,$2,$3,$4,$5,$8,'{}',$6,$7)`, [input.id, input.courseId, input.languageId, input.channel, input.versionCode, input.previousId ?? null, input.actorId, schemaVersion]);
       for (const id of input.versionIds) {
         const v = (await db.query('SELECT * FROM content_versions WHERE id=$1 FOR UPDATE', [id])).rows[0];
         if (!v) throw new ContractError('NOT_FOUND', 'Publication version not found');
@@ -135,7 +137,7 @@ export class ContentRepository implements ContentLookup {
         JOIN asset_versions v ON v.asset_id=b.asset_id AND v.version=b.asset_version WHERE pe.publication_id=$1`,[input.id]);
       const assets=(await db.query(`SELECT asset_id,asset_version,checksum,metadata_checksum FROM publication_assets
         WHERE publication_id=$1 ORDER BY asset_id,asset_version`,[input.id])).rows;
-      const manifest = { publication_id: input.id, course_id: input.courseId, language_id: input.languageId, schema_version: '1.7', entries, translations, knowledge_edges: knowledgeEdges, assets };
+      const manifest = { publication_id: input.id, course_id: input.courseId, language_id: input.languageId, schema_version: schemaVersion, entries, translations, knowledge_edges: knowledgeEdges, assets };
       await db.query(`UPDATE publications SET manifest=$1,status='published',published_at=now() WHERE id=$2`, [manifest, input.id]);
       return (await db.query('SELECT id,checksum,manifest FROM publications WHERE id=$1', [input.id])).rows[0] as { id: string; checksum: string; manifest: unknown };
     });

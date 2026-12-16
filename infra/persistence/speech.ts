@@ -5,7 +5,7 @@ import type {SpeechCallback,SpeechJobView,SpeechOutcome,SpeechReason,SpeechResul
 import type {ActivityContract} from '../../packages/activity-schemas/src/lesson.js';
 import {SPEECH_LIMITS} from '../../packages/application/src/speech.js';
 import type {SpeechEvaluator,TransientSpeechStore} from '../../packages/application/src/speech.js';
-import {sha256,P3_VERSIONS} from '../../packages/application/src/lesson.js';
+import {sha256} from '../../packages/application/src/lesson.js';
 import {ContractError,assertUuid} from '../../packages/domain/src/identity.js';
 import {classifySpeech,terminalSpeech} from '../../packages/lesson-engine/src/speech.js';
 import {policy} from '../../packages/mastery-review/src/policy.js';
@@ -201,13 +201,13 @@ export class SpeechRepository {
   const response={kind:'speech',job_id:j.id},assistance={hint_count:Number(item.hint_count),reveal:false,prior_reveal:false,prior_attempts:Number(item.attempt_count),response_time_ms:0,transcript_support:false};
   await db.query(`INSERT INTO activity_attempts(user_id,attempt_id,lesson_run_id,language_profile_id,language_id,publication_id,lesson_id,item_id,content_version_id,client_sequence,request_hash,response,response_hash,presentation,assistance,intent,outcome,error_category,feedback,content_schema_version,evaluator_version,answer_policy_id,answer_policy_version,mastery_model_version,scheduler_version,speech_job_id)
    VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,'submit',$16,$17,$18,$19,'speech-target-1.0.0',$20,$21,$22,$23,$24)`,
-   [j.user_id,j.attempt_id,run.id,j.language_profile_id,j.language_id,run.publication_id,run.lesson_id,j.item_id,j.content_version_id,Number(run.client_sequence)+1,j.request_hash,response,sha256(response),{seed:a.runtime.presentation_seed,order:a.runtime.presentation_order},assistance,outcome,outcome==='speech_incorrect'?'pronunciation':'none',feedback,P3_VERSIONS.content_schema,j.policy_code,j.policy_version,policy.model_version,policy.scheduler_version,j.id]);
+   [j.user_id,j.attempt_id,run.id,j.language_profile_id,j.language_id,run.publication_id,run.lesson_id,j.item_id,j.content_version_id,Number(run.client_sequence)+1,j.request_hash,response,sha256(response),{seed:a.runtime.presentation_seed,order:a.runtime.presentation_order},assistance,outcome,outcome==='speech_incorrect'?'pronunciation':'none',feedback,a.schema_version,j.policy_code,j.policy_version,policy.model_version,policy.scheduler_version,j.id]);
   if(outcome!=='speech_unavailable'){
    for(const k of a.learning.knowledge_refs)for(const m of a.learning.evidence_map){
     if(m.skill!=='pronunciation'||!['pronunciation_target','intelligibility'].includes(m.facet))throw new ContractError('INVALID_INPUT','Target speech evaluator cannot grant unmeasured skills');
     await db.query(`INSERT INTO evidence_events(attempt_db_id,independence,difficulty,model_version,user_id,attempt_id,language_profile_id,language_id,item_id,knowledge_item_id,skill,facet,result_class,assisted,base_weight,effective_weight,content_version_id,content_schema_version,evaluator_version,mastery_model_version,scheduler_version)
      VALUES((SELECT id FROM activity_attempts WHERE user_id=$1 AND attempt_id=$2),$16,$17,$14,$1,$2,$3,$4,$5,$6,$7,$8,$9,false,$10,$10,$11,$12,$13,$14,$15)`,
-     [j.user_id,j.attempt_id,j.language_profile_id,j.language_id,j.item_id,k.knowledge_item_id,m.skill,m.facet,outcome==='speech_correct'?'positive':'negative',m.weight,j.content_version_id,P3_VERSIONS.content_schema,'speech-target-1.0.0',policy.model_version,policy.scheduler_version,assistance.hint_count?'hinted':assistance.prior_attempts?'retry':'independent',a.learning.difficulty]);
+     [j.user_id,j.attempt_id,j.language_profile_id,j.language_id,j.item_id,k.knowledge_item_id,m.skill,m.facet,outcome==='speech_correct'?'positive':'negative',m.weight,j.content_version_id,a.schema_version,'speech-target-1.0.0',policy.model_version,policy.scheduler_version,assistance.hint_count?'hinted':assistance.prior_attempts?'retry':'independent',a.learning.difficulty]);
    }
    await refreshMastery(db,j.user_id,j.language_profile_id);
   }

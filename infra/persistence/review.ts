@@ -1,5 +1,6 @@
 import {randomUUID} from 'node:crypto';
 import type pg from 'pg';
+import {isWarmupTarget,warmupPlanSchema,warmupViewSchema,type WarmupView} from '../../packages/activity-schemas/src/warmup.js';
 import {reviewStartSchema,reviewSkipSchema} from '../../packages/activity-schemas/src/review.js';
 import {activityContractSchema} from '../../packages/activity-schemas/src/lesson.js';
 import {buildSession,policy,reviewSurface} from '../../packages/mastery-review/src/index.js';
@@ -11,6 +12,10 @@ import {transaction} from './database.js';
 import {lockLearningProfile} from './learning-lock.js';
 import {refreshMastery} from './mastery.js';
 import {LessonRepository} from './lessons.js';
+
+type LearningProfile=Awaited<ReturnType<typeof lockLearningProfile>>;
+type ReviewInput=ReturnType<typeof reviewStartSchema.parse>;
+type PriorPractice={publication:string;position:number;items:Set<string>};
 
 export class ReviewRepository {
   private readonly lessons:LessonRepository;
@@ -27,9 +32,68 @@ export class ReviewRepository {
       await refreshMastery(db,userId,profile.id);
       if(input.collection_id&&!((await db.query("SELECT 1 FROM collections WHERE id=$1 AND user_id=$2 AND language_profile_id=$3 AND status='active'",[input.collection_id,userId,profile.id])).rowCount))throw new ContractError('NOT_FOUND','Collection not found in active language');
       if(input.topic_id&&!((await db.query("SELECT 1 FROM modules WHERE id=$1 AND language_id=$2",[input.topic_id,profile.language_id])).rowCount))throw new ContractError('NOT_FOUND','Topic not found in active language');
+      const {now,selection}=await this.select(db,profile,input);
+      return this.create(db,userId,profile,input,requestHash,selection,now);
+    });
+  }
+
+  /** A lesson can offer one optional Review session. The published
+   * lesson and its position are never rewritten. Preview is read-only. */
+  async warmup(userId:string,runId:string,start=false):Promise<WarmupView>{
+    assertUuid(userId);assertUuid(runId);
+    return transaction(this.pool,async db=>{
+      const owner=(await db.query("SELECT language_profile_id FROM lesson_runs WHERE id=$1 AND user_id=$2 AND run_kind='lesson'",
+        [runId,userId])).rows[0];
+      if(!owner)throw new ContractError('NOT_FOUND','Lesson run not found');
+      const profile=await lockLearningProfile(db,userId,owner.language_profile_id);
+      const run=(await db.query(`SELECT r.publication_id,l.module_id,l.position,v.payload->'body'->'warmup' AS plan
+        FROM lesson_runs r JOIN lessons l ON l.id=r.lesson_id AND l.language_id=r.language_id
+        JOIN content_versions v ON v.id=r.content_version_id AND v.entity_id=r.lesson_id
+        WHERE r.id=$1 AND r.user_id=$2 AND r.language_profile_id=$3 AND r.superseded_at IS NULL
+          AND r.state='active' AND r.client_sequence=0 AND r.position=0`,[runId,userId,profile.id])).rows[0];
+      const off={state:'off'} as const;
+      if(!run?.plan)return off;
+      const plan=warmupPlanSchema.parse(run.plan);
+      const current=async():Promise<WarmupView|undefined>=>{
+        const row=(await db.query(`SELECT s.id,s.state,s.position,s.item_count,s.expires_at<=clock_timestamp() AS expired,
+          i.lesson_run_id,i.reason,(SELECT count(*)::int FROM review_session_items x WHERE x.session_id=s.id AND x.state='skipped') AS skipped
+          FROM review_sessions s LEFT JOIN review_session_items i ON i.session_id=s.id AND i.ordinal=s.position
+          WHERE s.user_id=$1 AND s.language_profile_id=$2 AND s.filters->>'warmup_for'=$3
+          ORDER BY s.created_at DESC,s.id LIMIT 1`,[userId,profile.id,runId])).rows[0];
+        if(!row)return;
+        if(row.state==='completed')return {state:'completed',count:row.item_count,skipped:row.skipped};
+        if(row.state!=='active'||row.expired)return off;
+        return warmupViewSchema.parse({state:'active',session_id:row.id,run_id:row.lesson_run_id,
+          position:row.position,count:row.item_count,reason:row.reason});
+      };
+      const existing=await current();
+      if(existing)return existing;
+      if(start)await this.expire(db,profile.id);
+      // Never cancel, replace or take over ordinary Review.
+      if((await db.query("SELECT 1 FROM review_sessions WHERE language_profile_id=$1 AND state='active' AND expires_at>clock_timestamp()",[profile.id])).rowCount)return off;
+      const input=reviewStartSchema.parse({language_profile_id:profile.id,topic_id:run.module_id,cap:plan.count});
+      if(start)await refreshMastery(db,userId,profile.id);
+      const {now,selection}=await this.select(db,profile,input,{
+        publication:run.publication_id,position:run.position,items:new Set(plan.item_ids),
+      });
+      if(selection.length!==plan.count)return off;
+      if(!start)return {state:'ready',count:plan.count};
+      const filters={...input,warmup_for:runId,warmup_version:plan.version};
+      await this.create(db,userId,profile,filters,sha256(filters),selection,now);
+      return (await current())??off;
+    });
+  }
+
+  private async select(db:pg.PoolClient,profile:LearningProfile,input:ReviewInput,prior?:PriorPractice){
+      const userId=profile.user_id;
       // Active publication pointers only; every candidate is rooted in the selected profile and pinned content.
-      const source=(await db.query(`SELECT DISTINCT p.id AS publication_id,pe.entity_id AS lesson_id,cv.id AS content_version_id,cv.payload,
-        v.code AS variety FROM language_profiles lp JOIN variants v ON v.id=lp.variant_id AND v.language_id=lp.language_id
+      const source=(await db.query(`SELECT DISTINCT p.id AS publication_id,l.position AS lesson_position,pe.entity_id AS lesson_id,cv.id AS content_version_id,cv.payload,
+        v.code AS variety,ARRAY(
+          SELECT ai.id FROM activity_items ai JOIN publication_entries ae
+            ON ae.publication_id=p.id AND ae.entity_id=ai.id AND ae.language_id=lp.language_id
+          JOIN content_versions av ON av.id=ae.content_version_id AND av.entity_id=ai.id AND av.language_id=lp.language_id
+          WHERE ai.lesson_id=pe.entity_id AND ai.language_id=lp.language_id AND av.payload->>'variety_scope'='common'
+        ) AS shared_items FROM language_profiles lp JOIN variants v ON v.id=lp.variant_id AND v.language_id=lp.language_id
         JOIN publication_pointers pp ON pp.language_id=lp.language_id AND pp.channel=$4 JOIN publications p ON p.id=pp.publication_id AND p.language_id=lp.language_id
         JOIN publication_entries pe ON pe.publication_id=p.id AND pe.language_id=lp.language_id
         JOIN lessons l ON l.id=pe.entity_id AND l.language_id=lp.language_id
@@ -37,16 +101,25 @@ export class ReviewRepository {
         WHERE lp.id=$1 AND lp.user_id=$2 AND p.status='published' AND ($3::uuid IS NULL OR l.module_id=$3)`,[profile.id,userId,input.topic_id??null,this.contentChannel])).rows;
       const states=(await db.query('SELECT * FROM knowledge_mastery_states WHERE language_profile_id=$1 AND model_version=$2',[profile.id,policy.model_version])).rows;
       const schedules=(await db.query('SELECT * FROM review_schedules WHERE language_profile_id=$1 AND scheduler_version=$2',[profile.id,policy.scheduler_version])).rows;
-      const evidence=(await db.query(`SELECT e.* FROM evidence_events e WHERE e.language_profile_id=$1 AND NOT EXISTS(
+      const evidence=(await db.query(`SELECT e.id,e.knowledge_item_id,e.item_id,e.facet FROM evidence_events e
+        JOIN activity_attempts a ON a.id=e.attempt_db_id AND a.language_profile_id=e.language_profile_id AND a.user_id=e.user_id
+        WHERE e.language_profile_id=$1 AND ($2::uuid IS NULL OR a.publication_id=$2)
+        AND ($3::uuid[] IS NULL OR e.item_id=ANY($3::uuid[])) AND NOT EXISTS(
         SELECT 1 FROM mastery_reset_targets t JOIN learning_reset_jobs j ON j.id=t.reset_job_id WHERE t.language_profile_id=e.language_profile_id AND t.knowledge_item_id=e.knowledge_item_id AND t.facet=e.facet AND e.occurred_at<=j.created_at)
-        ORDER BY e.occurred_at DESC,e.id DESC`,[profile.id])).rows;
+        ORDER BY e.occurred_at DESC,e.id DESC`,[profile.id,prior?.publication??null,prior?[...prior.items]:null])).rows;
       const mistakes=(await db.query("SELECT * FROM mistake_instances WHERE language_profile_id=$1 AND status IN ('unresolved','scheduled') AND source_evidence_id=ANY($2::uuid[])",[profile.id,evidence.map(e=>e.id)])).rows;
       const entries=input.collection_id?(await db.query('SELECT knowledge_item_id,content_entity_id FROM collection_entries WHERE collection_id=$1 AND language_profile_id=$2',[input.collection_id,profile.id])).rows:[];
       const types=(await db.query('SELECT id,knowledge_type FROM knowledge_items WHERE language_id=$1',[profile.language_id])).rows;
       const candidates:Candidate[]=[];
       for(const lesson of source)for(const value of (lesson.payload.activities??[]) as Array<{contract?:unknown}>){
         const parsed=activityContractSchema.safeParse(value.contract);if(!parsed.success)continue;const activity=parsed.data;const resolved=resolveActivity(activity);
-        if(activity.variety!==lesson.variety||activity.response.kind==='none'||resolved.status!=='supported'||resolved.adapter.deferred_to_phase)continue;
+        if(prior&&(lesson.publication_id!==prior.publication||lesson.lesson_position>=prior.position
+          ||!prior.items.has(activity.id)||!isWarmupTarget(activity)))continue;
+        // Both published versions must explicitly allow shared English. A common
+        // lesson alone cannot authorize another variety's audio or speech policy.
+        const sharedText=activity.language==='en'&&lesson.payload.language==='en'&&lesson.payload.variety_scope==='common'
+          &&lesson.shared_items.includes(activity.id)&&!activity.presentation.media_refs.length&&activity.response.kind!=='speech';
+        if((activity.variety!==lesson.variety&&!sharedText)||activity.response.kind==='none'||resolved.status!=='supported'||resolved.adapter.deferred_to_phase)continue;
         for(const target of activity.learning.knowledge_refs)for(const mapping of activity.learning.evidence_map){
           if(input.skill&&mapping.skill!==input.skill)continue;
           if(input.collection_id&&!entries.some(e=>e.knowledge_item_id===target.knowledge_item_id||e.content_entity_id===target.knowledge_item_id||e.content_entity_id===activity.id||e.content_entity_id===lesson.lesson_id))continue;
@@ -57,14 +130,21 @@ export class ReviewRepository {
           const due=schedules.find(s=>s.knowledge_item_id===target.knowledge_item_id&&s.facet===mapping.facet);
           const unresolved=mistakes.some(m=>m.knowledge_item_id===target.knowledge_item_id&&m.facet===mapping.facet);
           if(input.mode==='mistakes'&&!unresolved)continue;
-          const observed=evidence.find(e=>e.knowledge_item_id===target.knowledge_item_id&&e.facet===mapping.facet);
+          const observed=evidence.find(e=>e.knowledge_item_id===target.knowledge_item_id&&e.facet===mapping.facet
+            &&(!prior||e.item_id===activity.id));
+          if(prior&&!observed)continue;
           candidates.push({knowledge_item_id:target.knowledge_item_id,facet:mapping.facet,skill:mapping.skill,item_id:activity.id,lesson_id:lesson.lesson_id,publication_id:lesson.publication_id,content_version_id:lesson.content_version_id,
             surface:reviewSurface(activity),
             due_at:due?.due_at?.toISOString()??null,unresolved,estimate:state?Number(state.estimate):0.5,uncertainty:state?Number(state.uncertainty):1,
             selected:Boolean(input.topic_id||input.collection_id||input.mode==='all'||input.mode==='words'||input.mode==='phrases'),fresh:!state,source_evidence_id:observed?.id??null});
         }
       }
-      const now=new Date();const selection=buildSession(candidates,now.toISOString(),input.cap);const id=randomUUID();
+      const now=new Date();
+      return {now,selection:buildSession(candidates,now.toISOString(),input.cap)};
+  }
+  private async create(db:pg.PoolClient,userId:string,profile:LearningProfile,input:ReviewInput,
+      requestHash:string,selection:Candidate[],now:Date){
+      const id=randomUUID();
       await db.query(`INSERT INTO review_sessions(id,user_id,language_profile_id,language_id,scheduler_version,model_version,filters,request_hash,state,item_count,eta_seconds,expires_at,completed_at)
         VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13)`,[id,userId,profile.id,profile.language_id,policy.scheduler_version,policy.model_version,input,requestHash,selection.length?'active':'completed',selection.length,selection.length*policy.seconds_per_item,
         new Date(now.getTime()+policy.session_minutes*60000),selection.length?null:now]);
@@ -74,7 +154,6 @@ export class ReviewRepository {
           VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12)`,[id,ordinal,userId,profile.id,profile.language_id,run.id,c.item_id,c.knowledge_item_id,c.facet,c.skill,c.reason,c.source_evidence_id??null]);
       }
       return this.view(db,id,userId);
-    });
   }
   async get(userId:string,id:string){assertUuid(id);return transaction(this.pool,async db=>{const s=await this.owned(db,id,userId);await this.expire(db,s.language_profile_id);return this.view(db,id,userId);});}
   async skip(userId:string,id:string,raw:unknown){assertUuid(id);const input=reviewSkipSchema.parse(raw);return transaction(this.pool,async db=>{

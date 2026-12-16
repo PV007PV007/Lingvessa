@@ -2,6 +2,7 @@ import { Body, Catch, Controller, Get, Header, HttpCode, HttpException, Inject, 
 import type { ArgumentsHost, ExceptionFilter } from '@nestjs/common';
 import { randomUUID } from 'node:crypto';
 import { z, ZodError } from 'zod';
+import { englishVarietySchema } from '../../../packages/activity-schemas/src/learner.js';
 import { ContractError, UUID_PATTERN, languageIds } from '../../../packages/domain/src/identity.js';
 import type { IdentityRepository } from '../../../infra/persistence/identity.js';
 import type { ContentRepository } from '../../../infra/persistence/content.js';
@@ -108,6 +109,15 @@ export class ProfileController {
     const principal = await this.identity.authenticate(tokenFrom(request)); this.identity.checkCsrf(principal, request.headers['x-csrf-token'] ?? '');
     const input = z.object({ language_id: uuid, variety: z.enum(['en-GB', 'en-US', 'cs-CZ']).optional() }).strict().parse(body);
     return { id: await this.identity.createProfile(principal, input.language_id, input.variety) };
+  }
+  @Put('language-profiles/variety')
+  @Header('Cache-Control', noStore)
+  async variety(@Req() request: Request, @Body() body: unknown) {
+    const principal=await this.identity.authenticate(tokenFrom(request));
+    this.identity.checkCsrf(principal,request.headers['x-csrf-token']??'');
+    const input=englishVarietySchema.parse(body);
+    await this.identity.selectVariety(principal,input.language_profile_id,input.variety);
+    return input;
   }
   @Put('active-language')
   @Header('Cache-Control', noStore)

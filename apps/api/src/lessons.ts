@@ -36,11 +36,18 @@ export class LessonRunsController {
     return this.lessons.list(principal.userId, profileId);
   }
 
+  @Get('assigned')
+  @Header('Cache-Control', 'private, no-store')
+  async assigned(@Req() request: Request) {
+    const principal = await this.identity.authenticate(tokenFrom(request));
+    return this.lessons.assigned(principal.userId);
+  }
+
   @Get(':id')
   @Header('Cache-Control', 'private, no-store')
   async get(@Req() request: Request, @Param('id') id: string) {
     const principal = await this.identity.authenticate(tokenFrom(request));
-    return this.lessons.get(principal.userId, uuid.parse(id));
+    return this.lessons.get(principal.userId, uuid.parse(id),request.query.include==='dialogue');
   }
 
   @Post(':id/attempts')

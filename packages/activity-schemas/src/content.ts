@@ -36,7 +36,7 @@ export const activityMetadataSchema = z.object({
     ctx.addIssue({ code: 'custom', path: ['contract'], message: 'Executable contract identity/type differs from activity metadata' });
 });
 export const contentSchema = z.object({
-  schema_version: z.literal('1.7'), entity_id: uuid, content_version_id: uuid,
+  schema_version: z.enum(['1.7','1.8']), entity_id: uuid, content_version_id: uuid,
   stable_code: code, version_code: version, language: z.enum(['en', 'cs']),
   kind: entityKind, title: z.string().min(1), variety_scope: z.enum(['common', 'en-GB', 'en-US', 'cs-CZ']),
   refs: z.array(referenceSchema),
@@ -54,6 +54,8 @@ export const contentSchema = z.object({
     ctx.addIssue({ code: 'custom', message: 'Duplicate relationship' });
   if (value.kind === 'lesson' && !value.activities) ctx.addIssue({ code: 'custom', message: 'Lesson activity metadata required' });
   for (const [index, activity] of (value.activities ?? []).entries()) {
+    if (activity.contract?.schema_version === '1.8' && value.schema_version !== '1.8')
+      ctx.addIssue({code:'custom', path:['activities',index], message:'New policy requires updated content'});
     if (activity.contract && (activity.contract.language !== value.language || activity.contract.content_version_id !== value.content_version_id))
       ctx.addIssue({ code: 'custom', path: ['activities', index, 'contract'], message: 'Executable activity is not pinned to lesson language/content version' });
   }
